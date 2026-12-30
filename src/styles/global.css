@@ -157,3 +157,5 @@ button, select { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print { .bar, .play { display: none !important; } }
 .live .first { visibility: hidden; }
+.notice { position: relative; z-index: 6; padding: 8px 20px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.7; text-align: center; }
+.soon { font-size: 20px; } .paused { margin-bottom: 24px; padding: 14px 18px; background: var(--grey); font-weight: 600; line-height: 1.7; } .go .next:disabled { cursor: not-allowed; }

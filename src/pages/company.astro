@@ -3,16 +3,16 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Rows from '../components/Rows.astro';
 import { image } from '../lib/images';
-import { info, site } from '../data/site';
+import { fullAddress, has, info, site } from '../data/site';
 const rows: [string, string][] = [
-  ['会社名', site.name + (site.nameNote ?? '')], ['代表者', info('representative')], ['所在地', `東京都豊島区 ${info('address')}`], ['電話番号', info('phone')], ['設立', info('founded')], ['資本金', info('capital')],
-  ['事業内容', '住宅リフォーム全般、リフォームとメンテナンス、省エネ設備の提案・設置・販売'], ['許可・登録', info('licenses')], ['対応エリア', `東京都 ${info('area')}、群馬県など関東`], ['受付時間', site.hours],
+  ['会社名', site.name + (site.nameNote ?? '')], ['代表者', info('representative')], ['所在地', fullAddress()], ['電話番号', info('phone')], ['設立', info('founded')], ['資本金', info('capital')],
+  ['事業内容', '住宅リフォーム全般、リフォームとメンテナンス、省エネ設備の提案・設置・販売'], ['許可・登録', info('licenses')], ['対応エリア', has('area') ? `東京都 ${info('area')}、群馬県など関東` : '東京都、群馬県など関東'], ['受付時間', site.hours],
 ];
 ---
 <Base title="会社案内" description="アフターホームは、住宅のリフォームとメンテナンスの会社です。" tone="#ece8e4">
   <section class="co-h"><h1 class="giant">住みやすさの、<br />その先へ。</h1><Image src={image('t07')} alt="朝の光が当たる2階建て住宅の模型" widths={[640, 1000, 1700]} sizes="82vw" loading="eager" /></section>
   <section class="co"><p class="big">アフターホームは、住宅のリフォームとメンテナンスの会社です。</p>
-    <div class="g"><p>在宅で過ごす時間が増え、自然災害や電気代の上昇への備えも必要になりました。家に求められる役割は、以前より増えています。私たちは設備と建物の両方から、お客様の大切な資産である住まいを守るお手伝いをします。</p><div><p>工事は、終わってからのお付き合いのほうが長くなります。「アフターホームでリフォームをしてよかった」と思っていただけるよう、引き渡し後の点検まで責任を持って対応いたします。</p><p>代表　{info('representative')}</p></div></div>
+    <div class="g"><p>在宅で過ごす時間が増え、自然災害や電気代の上昇への備えも必要になりました。家に求められる役割は、以前より増えています。私たちは設備と建物の両方から、お客様の大切な資産である住まいを守るお手伝いをします。</p><div><p>工事は、終わってからのお付き合いのほうが長くなります。「アフターホームでリフォームをしてよかった」と思っていただけるよう、引き渡し後の点検まで責任を持って対応いたします。</p>{has('representative') && <p>代表　{info('representative')}</p>}</div></div>
   </section>
   <section class="split"><h2 class="big">会社概要</h2><div><Rows rows={rows} /></div></section>
 </Base>

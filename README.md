@@ -1,6 +1,6 @@
 # アフターホーム 東京サイト
 
-リフォーム会社「アフターホーム」（仮称）の東京向けホームページです。Astro と React で作り、Cloudflare Workers の無料枠で動かす想定です。**まだ公開していません。**
+リフォーム会社「アフターホーム」（仮称）の東京向けホームページです。Astro と React で作り、Cloudflare Workers の無料枠で動かしています。
 
 ![分解した家](screenshots/トップ_分解後.jpg)
 
@@ -29,20 +29,24 @@ npm run check     # 型の確認
 | `model/` | 家の3D模型（Blender）と撮影用のプログラム |
 | `design/` `images/` `screenshots/` `scripts/` | 元になったデザイン案 |
 
-## 公開するまで
+## 公開の状態
+
+https://after-home.bright-broom.com で**暫定公開**しています。`main` に push すると、Cloudflare が自動でビルドして反映します。
+
+`src/data/site.ts` の `provisional` が `true` の間は、次のようになります。
+
+- 未定の項目は「準備中」と表示し、ページの上に暫定版の案内を出す
+- 検索に載せない（noindex）
+- お問い合わせフォームは送信できない（受付側でも止めています）
+
+## 本公開にするとき
 
 1. `src/data/site.ts` の `null` を埋める（電話番号、住所、代表者名、許可番号、保証年数など）。社名が決まったら `nameNote` を `null` にする。
-2. `src/data/content.ts` の施工事例を本物の写真と内容に替え、`sample` を `false` にする。今の3枚は生成画像です。
-3. 個人情報保護方針（`src/pages/privacy.astro`）は下書きです。内容を確認する。
+2. `src/data/content.ts` の施工例を本物の写真と内容に替え、`sample` を `false` にする。今の3枚は生成画像です。
+3. 個人情報保護方針（`src/pages/privacy.astro`）の内容を確認する。
 4. 問い合わせの受け取りを設定する（下）。
-5. 公開するアドレスを付けてデプロイする。
-
-```sh
-npx wrangler login
-SITE_URL=https://公開するアドレス npm run deploy
-```
-
-`SITE_URL` を付けたビルドは、未定の項目や見本の写真が残っていると止まります。付けないビルドは確認用で、検索に載らない設定（noindex）になります。
+5. アドレスを変えるなら、`astro.config.mjs` の `site` と `wrangler.jsonc` の `routes` を直す。
+6. `provisional` を `false` にする。未定の項目や見本の写真が残っていると、ビルドが止まって公開されません。
 
 ### 問い合わせをメールで受け取る
 
@@ -51,7 +55,7 @@ Cloudflare の Email Routing を使います。独自ドメインが Cloudflare 
 1. Cloudflare の管理画面でドメインの Email Routing を有効にし、受け取るアドレスを登録して確認メールを承認する。
 2. `wrangler.jsonc` の `send_email` と `vars` のコメントを外し、アドレスを書く。このリポジトリは公開されているので、受け取るアドレスを載せたくない場合は `MAIL_TO` を `npx wrangler secret put MAIL_TO` で登録し、`send_email` の `destination_address` は省く。
 
-設定するまで、フォームは「送信できませんでした」と表示します。受け付けたように見せることはありません。
+送り先を設定しないまま本公開にした場合、フォームは「送信できませんでした」と表示します。受け付けたように見せることはありません。
 
 ## 注意
 

@@ -1,6 +1,7 @@
 import { EmailMessage } from 'cloudflare:email';
 import { check, clean } from '../src/lib/contact.ts';
 import { compose } from './mail.ts';
+import { provisional } from '../src/data/site.ts';
 
 interface Env {
   ASSETS: Fetcher;
@@ -15,6 +16,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== '/api/contact') return url.pathname.startsWith('/api/') ? reply(404, { error: 'not_found' }) : env.ASSETS.fetch(request);
+    if (provisional) return reply(503, { error: 'paused' });
     if (request.method !== 'POST') return reply(405, { error: 'method' });
     if (request.headers.get('origin') !== url.origin) return reply(403, { error: 'origin' });
     if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, { error: 'type' });

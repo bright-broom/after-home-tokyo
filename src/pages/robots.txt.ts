@@ -1,2 +1,3 @@
 import type { APIRoute } from 'astro';
-export const GET: APIRoute = ({ site }) => new Response(`User-agent: *\nAllow: /\n${site ? `Sitemap: ${new URL('sitemap-index.xml', site)}\n` : ''}`);
+import { provisional } from '../data/site';
+export const GET: APIRoute = ({ site }) => new Response(`User-agent: *\nAllow: /\n${site && !provisional ? `Sitemap: ${new URL('sitemap-index.xml', site)}\n` : ''}`);

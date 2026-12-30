@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Tel from './Tel.astro';
 import { image } from '../lib/images';
 import { nav } from '../data/content';
-import { info, site } from '../data/site';
+import { fullAddress, site } from '../data/site';
 ---
 <section class="end">
   <h2 class="giant">お問い合わせ</h2>
@@ -13,6 +13,6 @@ import { info, site } from '../data/site';
   </div>
 </section>
 <footer class="foot">
-  <div><p>{site.name}<br />東京都豊島区 {info('address')}</p><nav aria-label="フッターメニュー">{[...nav, { label: '個人情報保護方針', href: '/privacy/' }].map((n) => <a href={n.href}>{n.label}</a>)}</nav></div>
+  <div><p>{site.name}<br />{fullAddress()}</p><nav aria-label="フッターメニュー">{[...nav, { label: '個人情報保護方針', href: '/privacy/' }].map((n) => <a href={n.href}>{n.label}</a>)}</nav></div>
   <p class="c">画像はイメージです。© After home</p>
 </footer>

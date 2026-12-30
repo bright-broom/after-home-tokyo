@@ -4,7 +4,7 @@ import { ages, check, clean, empty, limits, topics, type Errors, type Inquiry } 
 const steps: (keyof Inquiry)[][] = [['topics'], ['city', 'age', 'message'], ['name', 'email', 'tel']];
 const DONE = 3;
 
-export default function ContactForm({ phone }: { phone: string | null }) {
+export default function ContactForm({ phone, paused }: { phone: string | null; paused: boolean }) {
   const [v, setV] = useState<Inquiry>(empty), [step, setStep] = useState(0), [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false), [failed, setFailed] = useState(''), [trap, setTrap] = useState('');
   const head = useRef<HTMLElement>(null), form = useRef<HTMLFormElement>(null), moved = useRef(false);
@@ -20,6 +20,7 @@ export default function ContactForm({ phone }: { phone: string | null }) {
     const all = check(clean(v)), here = Object.fromEntries(Object.entries(all).filter(([k]) => steps[step].includes(k as keyof Inquiry))) as Errors;
     if (Object.keys(here).length) return setErrors(here);
     if (step < 2) return go(step + 1);
+    if (paused) return;
     setBusy(true); setFailed('');
     try {
       const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...clean(v), website: trap }) });
@@ -40,6 +41,7 @@ export default function ContactForm({ phone }: { phone: string | null }) {
 
   return (
     <form ref={form} onSubmit={submit} noValidate>
+      {paused && <p className="paused">ただいま開設の準備中です。入力の流れはお試しいただけますが、まだ送信はできません。</p>}
       <p className="where">{step + 1} / 3</p>
       {step === 0 && <fieldset aria-describedby={errors.topics ? 'topics-e' : undefined}>
         <legend className="big" tabIndex={-1} ref={head as React.Ref<HTMLLegendElement>}>ご相談の内容をお選びください</legend>
@@ -57,7 +59,7 @@ export default function ContactForm({ phone }: { phone: string | null }) {
       </div></>}
       <div className="trap" aria-hidden="true"><label>この欄は空のままにしてください<input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label></div>
       {failed && <p className="err" role="alert">{failed}</p>}
-      <div className="go">{step > 0 && <button type="button" onClick={() => go(step - 1)} disabled={busy}>戻る</button>}<button type="submit" className="next" disabled={busy}>{busy ? '送信しています' : step === 2 ? '送信する' : '次へ'}</button></div>
+      <div className="go">{step > 0 && <button type="button" onClick={() => go(step - 1)} disabled={busy}>戻る</button>}<button type="submit" className="next" disabled={busy || (paused && step === 2)}>{paused && step === 2 ? '準備中のため送信できません' : busy ? '送信しています' : step === 2 ? '送信する' : '次へ'}</button></div>
     </form>
   );
 }

@@ -7,18 +7,18 @@ import '@fontsource/dosis/latin-600.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import End from '../components/End.astro';
-import { missing, site, telHref } from '../data/site';
+import { missing, provisional, site, telHref } from '../data/site';
 import { works } from '../data/content';
 
 interface Props { title?: string; description?: string; tone?: string; clear?: boolean; end?: boolean; noindex?: boolean }
 const { title, description = site.description, tone = '#ffffff', clear = false, end = true, noindex = false } = Astro.props;
-const live = !!Astro.site;
+const live = !provisional;
 if (live && import.meta.env.PROD) {
-  const left = [...missing(), ...(site.nameNote ? ['社名の「（仮称）」'] : []), ...(works.some((w) => w.sample || w.facts.some((f) => f[1].startsWith('['))) ? ['施工事例の写真と内容'] : [])];
-  if (left.length) throw new Error(`公開用のビルドを止めました。未定の項目が残っています：${left.join('、')}（src/data/ を編集してください）`);
+  const left = [...missing(), ...(site.nameNote ? ['社名の「（仮称）」'] : []), ...(works.some((w) => w.sample) ? ['施工事例の写真と内容'] : [])];
+  if (left.length) throw new Error(`本公開のビルドを止めました。未定の項目が残っています：${left.join('、')}（src/data/ を編集してください）`);
 }
 const full = title ? `${title} | ${site.name}` : `${site.name} | 住まいのリフォームとメンテナンス`;
-const url = live ? new URL(Astro.url.pathname, Astro.site).href : null;
+const url = new URL(Astro.url.pathname, Astro.site).href;
 const tel = telHref();
 ---
 <!doctype html>
@@ -29,15 +29,16 @@ const tel = telHref();
     <title>{full}</title>
     <meta name="description" content={description} />
     {(!live || noindex) && <meta name="robots" content="noindex" />}
-    {url && !noindex && <link rel="canonical" href={url} />}
+    {live && !noindex && <link rel="canonical" href={url} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content={clear ? '#ffffff' : tone} />
     <meta property="og:type" content="website" /><meta property="og:locale" content="ja_JP" /><meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={full} /><meta property="og:description" content={description} />
-    {url && <><meta property="og:url" content={url} /><meta property="og:image" content={new URL('/og.jpg', Astro.site).href} /><meta name="twitter:card" content="summary_large_image" /></>}
+    <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/og.jpg', Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip" href="#main">本文へ移動</a>
+    {provisional && <p class="notice">開設準備中の暫定版です。掲載内容は変わることがあります。</p>}
     <Header tone={tone} clear={clear} />
     <main id="main"><slot /></main>
     {end && <End />}

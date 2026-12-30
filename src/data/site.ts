@@ -1,5 +1,10 @@
-// 会社の情報。null は未定で、画面では [ ] で表示される。
-// SITE_URL を設定した公開用のビルドは、null が残っていると止まる。
+/**
+ * 暫定公開中は true。未定の項目を「準備中」と表示し、検索に載せず、お問い合わせの送信を止める。
+ * false にすると本公開になり、未定の項目や見本の写真が残っているとビルドが止まる。
+ */
+export const provisional = true;
+
+// 会社の情報。null は未定
 export const site = {
   name: 'アフターホーム',
   nameNote: '（仮称）' as string | null,
@@ -23,7 +28,8 @@ const pending = {
 
 export type PendingKey = keyof typeof pending;
 export const has = (key: PendingKey) => pending[key][0] !== null;
-/** 決まっていればその値、未定なら [項目名] */
-export const info = (key: PendingKey): string => pending[key][0] ?? `[${pending[key][1]}]`;
+/** 決まっていればその値、未定なら「準備中」 */
+export const info = (key: PendingKey): string => pending[key][0] ?? '準備中';
+export const fullAddress = () => (has('address') ? `東京都豊島区${info('address')}` : '東京都豊島区（番地は準備中）');
 export const missing = () => (Object.keys(pending) as PendingKey[]).filter((k) => !has(k)).map((k) => pending[k][1]);
 export const telHref = () => (has('phone') ? `tel:${info('phone').replace(/[^\d+]/g, '')}` : null);

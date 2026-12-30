@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import Rows from '../components/Rows.astro';
 import Faq from '../components/Faq.astro';
 import { flow, flowFaq, visitRules } from '../data/content';
-import { info } from '../data/site';
+import { has, info } from '../data/site';
 const care: [string, string][] = [
-  ['蓄電池の延長保証', `メーカー保証に延長保証を組み合わせます。保証期間は合計 ${info('batteryWarranty')} です。機種ごとの条件は、契約前に書面でお渡しします。`],
-  ['会員保証', `エコキュートの修理費用を1回 ${info('repairLimit')} まで負担します。エコキュートやIHの買い替えは会員価格でご案内します。`],
+  ['蓄電池の延長保証', `メーカー保証に延長保証を組み合わせます。${has('batteryWarranty') ? `保証期間は合計 ${info('batteryWarranty')} です。` : ''}機種ごとの期間と条件は、契約前に書面でお渡しします。`],
+  ['会員保証', `エコキュートの修理費用を${has('repairLimit') ? `1回 ${info('repairLimit')} まで` : '、定めた上限額まで'}負担します。${has('repairLimit') ? '' : '上限額は準備中です。'}エコキュートやIHの買い替えは会員価格でご案内します。`],
   ['浄水のフィルター交換', '2年に一度ご案内し、交換後に水質検査を行います。'],
 ];
 ---

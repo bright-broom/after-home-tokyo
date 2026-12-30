@@ -2,8 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
-// 公開するときのアドレス。決まるまでは SITE_URL を設定しない（検索に載らない状態になる）
-const url = process.env.SITE_URL;
+import { provisional } from './src/data/site.ts';
 
 // 古いブラウザ用の書体（woff）を外して、CSSと配信ファイルを半分にする
 const woff2Only = {
@@ -12,9 +11,9 @@ const woff2Only = {
 };
 
 export default defineConfig({
-  site: url,
+  site: 'https://after-home.bright-broom.com',
   trailingSlash: 'always',
-  integrations: [react(), ...(url ? [sitemap()] : [])],
+  integrations: [react(), ...(provisional ? [] : [sitemap()])],
   prefetch: true,
   // 書体の小さなファイルをCSSに埋め込まない（最初の表示が重くなるため）
   vite: { plugins: [woff2Only], build: { assetsInlineLimit: 0 } },
