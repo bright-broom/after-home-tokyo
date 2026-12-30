@@ -1,25 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
-import { ages, check, clean, empty, limits, topics, type Errors, type Inquiry } from '../lib/contact';
+import { check, clean, empty, isKind, kinds, person, spec, type Errors, type FieldKey, type Inquiry, type Kind } from '../lib/contact';
 
-const steps: (keyof Inquiry)[][] = [['topics'], ['city', 'age', 'message'], ['name', 'email', 'tel']];
-const DONE = 3;
+const DONE = 4;
 
-export default function ContactForm({ phone, paused }: { phone: string | null; paused: boolean }) {
-  const [v, setV] = useState<Inquiry>(empty), [step, setStep] = useState(0), [errors, setErrors] = useState<Errors>({});
+export default function ContactForm({ phone, paused, fixed }: { phone: string | null; paused: boolean; fixed?: Kind }) {
+  const [v, setV] = useState<Inquiry>(() => empty(fixed ?? 'home')), [step, setStep] = useState(0), [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false), [failed, setFailed] = useState(''), [trap, setTrap] = useState('');
-  const head = useRef<HTMLElement>(null), form = useRef<HTMLFormElement>(null), moved = useRef(false);
+  const head = useRef<HTMLElement>(null), form = useRef<HTMLFormElement>(null), last = useRef(0);
+  const kind = kinds[v.kind], steps: (FieldKey | 'topics' | 'agree')[][] = [['topics'], [...kind.fields], person, ['agree']];
 
-  useEffect(() => { if (moved.current) { head.current?.focus({ preventScroll: true }); head.current?.scrollIntoView({ block: 'nearest' }); } moved.current = true; }, [step]);
+  // 各ページのボタンから用件を選んだ状態で開く（例：/contact/?kind=land）
+  useEffect(() => { const k = new URLSearchParams(location.search).get('kind'); if (!fixed && isKind(k)) setV(empty(k)); }, []);
+  useEffect(() => { if (last.current !== step) { head.current?.focus({ preventScroll: true }); head.current?.scrollIntoView({ block: 'center' }); } last.current = step; }, [step]);
   useEffect(() => { if (Object.keys(errors).length) form.current?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus(); }, [errors]);
 
-  const put = (k: keyof Inquiry) => (e: { target: { value: string } }) => { setV({ ...v, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
   const go = (n: number) => { setErrors({}); setFailed(''); setStep(n); };
+  const put = (k: FieldKey, s: string) => { setV({ ...v, values: { ...v.values, [k]: s } }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
 
   async function submit(e: { preventDefault(): void }) {
     e.preventDefault();
-    const all = check(clean(v)), here = Object.fromEntries(Object.entries(all).filter(([k]) => steps[step].includes(k as keyof Inquiry))) as Errors;
+    const all = check(clean(v)), here = Object.fromEntries(Object.entries(all).filter(([k]) => (steps[step] as string[]).includes(k))) as Errors;
     if (Object.keys(here).length) return setErrors(here);
-    if (step < 2) return go(step + 1);
+    if (step < 3) return go(step + 1);
     if (paused) return;
     setBusy(true); setFailed('');
     try {
@@ -34,32 +36,36 @@ export default function ContactForm({ phone, paused }: { phone: string | null; p
     finally { setBusy(false); }
   }
 
-  const field = (k: 'city' | 'name' | 'email' | 'tel', label: string, type: string, auto: string) => (
-    <div><label htmlFor={k}>{label}</label><input id={k} type={type} autoComplete={auto} maxLength={limits[k]} value={v[k]} onChange={put(k)} required={k !== 'tel'} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `${k}-e` : undefined} />{errors[k] && <p className="err" id={`${k}-e`}>{errors[k]}</p>}</div>
-  );
-  if (step === DONE) return <div role="status"><h2 className="big" tabIndex={-1} ref={head as React.Ref<HTMLHeadingElement>}>お問い合わせを<br />受け付けました</h2><p>原則24時間以内に、メールでご返信します。休日にいただいた場合は、翌営業日より順次対応いたします。</p></div>;
+  const field = (k: FieldKey) => {
+    const f = spec(k), bad = errors[k], common = { id: k, value: v.values[k] ?? '', 'aria-invalid': !!bad, 'aria-describedby': bad ? `${k}-e` : undefined, onChange: (e: { target: { value: string } }) => put(k, e.target.value) };
+    return <div key={k}><label htmlFor={k}>{f.label}</label>
+      {f.options ? <select {...common}>{f.options.map((o) => <option key={o}>{o}</option>)}</select>
+        : f.long ? <textarea {...common} rows={3} maxLength={f.max} />
+        : <input {...common} type={f.type ?? 'text'} autoComplete={f.auto} maxLength={f.max} required={!!f.required} />}
+      {bad && <p className="err" id={`${k}-e`}>{bad}</p>}</div>;
+  };
+  const title = (s: string) => <h2 className="big" tabIndex={-1} ref={head as React.Ref<HTMLHeadingElement>}>{s}</h2>;
+  if (step === DONE) return <div role="status">{title('お問い合わせを受け付けました')}<p>原則24時間以内に、メールでご返信します。休日にいただいた場合は、翌営業日より順次対応いたします。</p></div>;
 
   return (
     <form ref={form} onSubmit={submit} noValidate>
       {paused && <p className="paused">ただいま開設の準備中です。入力の流れはお試しいただけますが、まだ送信はできません。</p>}
-      <p className="where">{step + 1} / 3</p>
+      {!fixed && step === 0 && <div className="kind"><label htmlFor="kind">ご用件</label><select id="kind" value={v.kind} onChange={(e) => { setV(empty(e.target.value as Kind)); setErrors({}); }}>{Object.entries(kinds).map(([k, x]) => <option key={k} value={k}>{x.label}</option>)}</select></div>}
+      <p className="where">{step + 1} / 4{!fixed && step > 0 && `　${kind.label}`}</p>
       {step === 0 && <fieldset aria-describedby={errors.topics ? 'topics-e' : undefined}>
-        <legend className="big" tabIndex={-1} ref={head as React.Ref<HTMLLegendElement>}>ご相談の内容をお選びください</legend>
-        <div className="topics">{topics.map((t, n) => <label key={t}>{t}<input type="checkbox" checked={v.topics.includes(t)} aria-invalid={n === 0 && !!errors.topics} onChange={(e) => { setV({ ...v, topics: e.target.checked ? [...v.topics, t] : v.topics.filter((x) => x !== t) }); setErrors({}); }} /></label>)}</div>
+        <legend className="big" tabIndex={-1} ref={head as React.Ref<HTMLLegendElement>}>{kind.ask}</legend>
+        <div className="topics">{kind.topics.map((t, n) => <label key={t}>{t}<input type="checkbox" checked={v.topics.includes(t)} aria-invalid={n === 0 && !!errors.topics} onChange={(e) => { setV({ ...v, topics: e.target.checked ? [...v.topics, t] : v.topics.filter((x) => x !== t) }); setErrors({}); }} /></label>)}</div>
         {errors.topics ? <p className="err" id="topics-e">{errors.topics}</p> : <p style={{ marginTop: 12, fontSize: 15 }}>複数選べます。</p>}
       </fieldset>}
-      {step === 1 && <><h2 className="big" tabIndex={-1} ref={head as React.Ref<HTMLHeadingElement>}>お住まいについて</h2><div className="fields">
-        {field('city', '市区町村', 'text', 'address-level2')}
-        <div><label htmlFor="age">築年数（おおよそ）</label><select id="age" value={v.age} onChange={put('age')}>{ages.map((a) => <option key={a}>{a}</option>)}</select></div>
-        <div><label htmlFor="message">ご相談内容（任意）</label><textarea id="message" rows={3} maxLength={limits.message} value={v.message} onChange={put('message')} aria-invalid={!!errors.message} />{errors.message && <p className="err">{errors.message}</p>}</div>
-      </div></>}
-      {step === 2 && <><h2 className="big" tabIndex={-1} ref={head as React.Ref<HTMLHeadingElement>}>ご連絡先</h2><div className="fields">
-        {field('name', 'お名前', 'text', 'name')}{field('email', 'メールアドレス', 'email', 'email')}{field('tel', '電話番号（任意）', 'tel', 'tel')}
-        <p className="small">ご入力いただいた情報は、お問い合わせへの回答とサービス向上のために使用します。<a href="/privacy/" target="_blank" rel="noopener">個人情報保護方針（別のタブで開く）</a></p>
-      </div></>}
+      {step === 1 && <>{title(kind.about)}<div className="fields">{kind.fields.map(field)}</div></>}
+      {step === 2 && <>{title('ご連絡先')}<div className="fields">{person.map(field)}</div></>}
+      {step === 3 && <>{title('入力内容のご確認')}
+        <dl className="review"><div><dt>ご用件</dt><dd>{kind.label}：{v.topics.join('、')}</dd></div>{[...kind.fields, ...person].map((k) => <div key={k}><dt>{spec(k).label.replace('（任意）', '')}</dt><dd>{v.values[k] || '記入なし'}</dd></div>)}</dl>
+        <label className="agree"><input type="checkbox" checked={v.agree} aria-invalid={!!errors.agree} aria-describedby={errors.agree ? 'agree-e' : undefined} onChange={(e) => { setV({ ...v, agree: e.target.checked }); setErrors({}); }} /><span><a href="/privacy/" target="_blank" rel="noopener">個人情報保護方針（別のタブで開く）</a>に同意します</span></label>
+        {errors.agree && <p className="err" id="agree-e">{errors.agree}</p>}</>}
       <div className="trap" aria-hidden="true"><label>この欄は空のままにしてください<input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label></div>
       {failed && <p className="err" role="alert">{failed}</p>}
-      <div className="go">{step > 0 && <button type="button" onClick={() => go(step - 1)} disabled={busy}>戻る</button>}<button type="submit" className="next" disabled={busy || (paused && step === 2)}>{paused && step === 2 ? '準備中のため送信できません' : busy ? '送信しています' : step === 2 ? '送信する' : '次へ'}</button></div>
+      <div className="go">{step > 0 && <button type="button" onClick={() => go(step - 1)} disabled={busy}>戻る</button>}<button type="submit" className="next" disabled={busy || (paused && step === 3)}>{paused && step === 3 ? '準備中のため送信できません' : busy ? '送信しています' : step === 3 ? '送信する' : step === 2 ? '確認へ進む' : '次へ'}</button></div>
     </form>
   );
 }

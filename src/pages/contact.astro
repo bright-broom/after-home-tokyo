@@ -4,9 +4,9 @@ import ContactForm from '../components/ContactForm';
 import Tel from '../components/Tel.astro';
 import { has, info, provisional } from '../data/site';
 ---
-<Base title="お問い合わせ" description="住まいの工事と点検のご相談、現地調査とお見積もりのご依頼はこちらから。現地調査とお見積もりは無料です。" tone="#dccac6" end={false}>
+<Base title="お問い合わせ" description="住まいの工事と点検、法人・土地のご相談、代理店、採用、取材のお問い合わせはこちらから。住まいの現地調査とお見積もりは無料です。" tone="#dccac6" end={false}>
   <div class="contact">
-    <section class="info"><h1 class="giant">お問い<br />合わせ</h1><div><p>{provisional ? 'お問い合わせの受付は準備中です。始まり次第、このページから送信いただけます。' : '原則24時間以内にご返信します。休日にいただいた場合は、翌営業日より順次対応いたします。'}</p><Tel /></div></section>
+    <section class="info"><h1 class="giant">お問い<br />合わせ</h1><div><p>{provisional ? 'お問い合わせの受付は準備中です。始まり次第、このページから送信いただけます。' : '原則24時間以内にご返信します。休日にいただいた場合は、翌営業日より順次対応いたします。'}</p><Tel /><p class="small" style="margin-top: 14px; color: inherit">LINEでのご相談窓口は準備中です。</p></div></section>
     <section class="form" aria-label="お問い合わせフォーム"><noscript><p>フォームの送信にはJavaScriptが必要です。</p></noscript><ContactForm client:load paused={provisional} phone={has('phone') ? info('phone') : null} /></section>
   </div>
 </Base>

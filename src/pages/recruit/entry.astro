@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm';
+import { has, info, provisional } from '../../data/site';
+---
+<Base title="応募フォーム" description="採用へのご応募と、応募前のご相談はこちらから。" tone="#dccac6" end={false}>
+  <div class="contact">
+    <section class="info"><h1 class="giant"><span class="nb">応募</span><span class="nb">フォーム</span></h1><div><p>{provisional ? '募集の開始は準備中です。始まり次第、このページから送信いただけます。' : '担当者から、メールでご連絡します。'}</p><p style="margin-top: 14px"><a href="/recruit/">採用情報に戻る</a></p></div></section>
+    <section class="form" aria-label="応募フォーム"><noscript><p>フォームの送信にはJavaScriptが必要です。</p></noscript><ContactForm client:load fixed="recruit" paused={provisional} phone={has('phone') ? info('phone') : null} /></section>
+  </div>
+</Base>

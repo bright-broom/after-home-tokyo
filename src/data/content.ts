@@ -1,8 +1,11 @@
 export const nav = [
   { label: 'サービス', href: '/services/' },
   { label: '施工例', href: '/works/' },
-  { label: '工事の流れと保証', href: '/flow/' },
+  { label: '流れと保証', href: '/flow/' },
+  { label: '法人・土地', href: '/business/' },
   { label: '会社案内', href: '/company/' },
+  { label: 'お知らせ', href: '/news/' },
+  { label: '採用情報', href: '/recruit/' },
 ];
 
 export const lead = '太陽光・蓄電池、外壁、屋根、水まわり、外構。住まいの工事と点検を承ります。';
@@ -86,7 +89,7 @@ export const works = [
   { kind: 'water', image: 'i-wwater', sample: true, alt: '外壁の横に設置した全館用の浄水装置', name: 'オール浄水装置の設置', text: '給水の元に浄水装置を設置する工事です。', facts: [['設備', 'Living Plus']] as [string, string][] },
   { kind: 'yard', image: 'i-wyard', sample: true, alt: '砂利を敷いて整地した駐車スペース', name: 'ガレージの砂利敷き整地', text: 'ガレージの地面を整え、砂利を敷く工事です。', facts: [] as [string, string][] },
 ];
-export const workKinds = [['all', 'すべて'], ['solar', '太陽光・蓄電池'], ['water', '浄水'], ['yard', '外構']] as const;
+export const workKinds = [['all', 'すべて'], ['solar', '太陽光・蓄電池'], ['heat', 'エコキュート・IH'], ['water', '浄水'], ['wall', '外壁・屋根'], ['yard', '外構'], ['business', '法人・産業用']] as const;
 
 export const alts: Record<string, string> = {
   solar: '屋根に太陽光パネルを載せた住宅模型', heat: '外壁の横に蓄電池、エコキュート、浄水装置を並べた住宅模型', water: '住宅模型の台所。蛇口から水が流れている',

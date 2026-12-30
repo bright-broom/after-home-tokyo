@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Points from '../../components/Points.astro';
+import Rows from '../../components/Rows.astro';
+import Savings from '../../components/Savings';
+import { solarCautions, solarChecks, solarMerits, subsidyLinks } from '../../data/more';
+const index = [['#how', '仕組み'], ['#battery', '蓄電池は必要か'], ['#save', 'どのくらい減るか'], ['#merit', 'よい点'], ['#care', '注意する点'], ['#subsidy', '補助金'], ['#check', '確認すること']];
+---
+<Base title="太陽光の検討ガイド" description="太陽光発電の仕組み、蓄電池の要否、よい点と注意する点、補助金、契約の前に確認することをまとめました。" tone="#eef1f2">
+  <section class="title"><h1 class="giant"><span class="nb">太陽光の</span><span class="nb">検討ガイド</span></h1><p>契約の前に知っておきたいことを、よい点と注意する点の両方からまとめました。</p><nav class="jumpto" aria-label="このページの内容">{index.map(([h, t]) => <a href={h}>{t}</a>)}</nav></section>
+  <section class="split" id="how"><h2 class="big">太陽光発電の<br />仕組み</h2><div><p class="lead">屋根のパネルが光を直流の電気に変え、パワーコンディショナーが家で使える交流に変えます。電気はまず家で使われ、余った分は蓄電池にためるか、電力会社などに売ります。足りない分は、これまでどおり買います。</p></div></section>
+  <section class="split pale" id="battery"><h2 class="big">蓄電池は<br />必要か</h2><div><Rows rows={[['あると役立つ家', '夕方から夜に電気を多く使う、売電の期間が終わる、停電が長引いたときに備えたい、という場合です。'], ['なくてもよい家', '昼に在宅していて、発電した電気をその場で使いきれる場合です。後から足すこともできます。'], ['費用の考え方', '電気代の節約だけで費用を回収できるとは限りません。停電への備えとしての価値も含めて判断します。']]} /></div></section>
+  <section class="split" id="save"><h2 class="big">どのくらい<br />減るか</h2><div><p class="lead" style="margin-bottom: 28px">お手元の見積書の数字を入れると、減る電気代と回収までの年数の目安が出ます。</p><Savings client:visible start={{ kwh: '5000', use: '40', yen: '31', cost: '130' }} /></div></section>
+  <section class="sec pale" id="merit"><h2 class="big">よい点</h2><Points items={solarMerits} /></section>
+  <section class="sec ink" id="care"><h2 class="big">注意する点</h2><Points items={solarCautions} /></section>
+  <section class="split" id="subsidy"><h2 class="big">補助金</h2><div><p class="lead">国、都県、市区町村がそれぞれ行っています。金額と条件は年度ごとに変わり、予算がなくなると終わります。契約の前に申し込みが必要な制度が多いため、契約の日を決める前に確認してください。</p><ul class="ext">{subsidyLinks.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.name}<span class="sr">（別のタブで開く）</span></a><p>{l.text}</p></li>)}</ul></div></section>
+  <section class="sec pale" id="check"><h2 class="big">契約の前に確認すること</h2><p class="lead">確認できたものに印を付けられます。印はこのページを閉じると消えます。紙に残す場合は印刷してください。</p><div class="checks">{solarChecks.map((c) => <fieldset><legend>{c.name}</legend>{c.items.map((i) => <label><input type="checkbox" /><span>{i}</span></label>)}</fieldset>)}</div><button class="btn line" type="button" id="print">このページを印刷する</button></section>
+  <section class="more"><h2>取り扱いメーカーと、設置の進め方</h2><a class="text" href="/solar/">太陽光・蓄電池のページへ</a></section>
+</Base>
+<script>document.querySelector('#print')!.addEventListener('click', () => print());</script>

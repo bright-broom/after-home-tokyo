@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Points from '../components/Points.astro';
+import Rows from '../components/Rows.astro';
+import { partnerFlow, partnerRules, partnerTypes } from '../data/more';
+---
+<Base title="代理店・協力会社の募集" description="個人事業主、法人、施工会社の方へ。受け持つ範囲、条件、訪問のルールをご案内します。" tone="#eef1f2">
+  <Hero img="heat" alt="外壁の横に蓄電池、エコキュート、浄水装置を並べた住宅模型" lead="ご紹介、ご提案、施工。受け持つ範囲を決めて、一緒に工事をお届けする方を探しています。" soon="募集の開始は準備中です。"><span class="nb">代理店・</span><span class="nb">協力会社</span></Hero>
+  {partnerTypes.map((p, i) => <section class:list={['sec', { pale: i % 2 }]} id={p.id}><h2 class="big">{p.name}</h2><p class="lead">{p.text}</p><Points items={p.points} /></section>)}
+  <section class="split ink"><h2 class="big">先にお伝え<br />すること</h2><div><Rows rows={partnerRules} /></div></section>
+  <section class="sec"><h2 class="big">始めるまで</h2><Points items={partnerFlow} n /></section>
+  <section class="more"><h2>提携の事例は準備中です</h2><p><a class="text" href="/services/">扱う工事を見る</a><a class="text" href="/flow/">保証と訪問のルールを見る</a></p><a class="btn" href="/contact/?kind=partner">代理店・協力会社のお問い合わせ</a></section>
+</Base>

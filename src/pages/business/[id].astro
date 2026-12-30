@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Points from '../../components/Points.astro';
+import Rows from '../../components/Rows.astro';
+import Faq from '../../components/Faq.astro';
+import Savings from '../../components/Savings';
+import { businesses, type Business } from '../../data/more';
+export const getStaticPaths = () => businesses.map((b) => ({ params: { id: b.id }, props: { b } }));
+const { b } = Astro.props as { b: Business };
+---
+<Base title={b.name} description={b.lead} tone="#eef1f2">
+  <Hero img={b.image} alt={b.alt} lead={b.lead} soon="この事業の受付は準備中です。"><span class="nb">{b.name}</span></Hero>
+  <section class="split"><h2 class="big">どんな仕組みか</h2><div><p class="lead">{b.what}</p></div></section>
+  <section class="sec pale"><h2 class="big">できること</h2><Points items={b.points} /></section>
+  <section class="split"><h2 class="big">合う場面</h2><div><Rows rows={b.scenes} /></div></section>
+  <section class="split ink"><h2 class="big">{b.calc ? '導入の方法' : '先に確かめること'}</h2><div><Rows rows={b.checks} /></div></section>
+  {b.calc && <section class="split pale"><h2 class="big">減る電気代を<br />計算する</h2><div><Savings client:visible start={{ kwh: '50000', use: '80', yen: '25', cost: '1000' }} /></div></section>}
+  <Faq items={b.faq} />
+  <section class="more"><h2>ほかの法人・土地のご相談</h2><p>{businesses.filter((x) => x.id !== b.id).map((x) => <a class="text" href={`/business/${x.id}/`}>{x.name}</a>)}<a class="text" href="/land/">土地の活用</a></p><a class="btn" href="/contact/?kind=business">法人のお問い合わせ</a></section>
+</Base>

@@ -1,8 +1,0 @@
----
-import { getImage } from 'astro:assets';
-import DayHouse from './DayHouse';
-import { image } from '../lib/images';
-const one = async (n: string) => { const r = await getImage({ src: image(n), widths: [640, 1000, 1700], sizes: '70vw' }); return { src: r.src, srcSet: r.srcSet.attribute }; };
-const [noon, morning, evening, night] = await Promise.all(['t12', 't07', 't17', 't21'].map(one));
----
-<DayHouse client:visible pics={{ noon, morning, evening, night }} />

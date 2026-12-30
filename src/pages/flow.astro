@@ -15,5 +15,6 @@ const care: [string, string][] = [
   <section class="long"><ol>{flow.map((f, i) => <li><span class="n">{i + 1}</span><h2 class="big">{f.name}</h2><p>{f.text}</p><img src={`/frames/m/s${String(f.frame).padStart(2, '0')}.webp`} alt="" width="720" height="900" loading="lazy" decoding="async" /></li>)}</ol></section>
   <section class="split ink"><h2 class="big">保証と点検</h2><div><Rows rows={care} /></div></section>
   <section class="split"><h2 class="big">訪問販売について</h2><div><Rows rows={visitRules} /></div></section>
+  <section class="more"><h2>会員向けの点検</h2><a class="text" href="/support/">点検サポートの内容を見る</a></section>
   <Faq items={flowFaq} />
 </Base>

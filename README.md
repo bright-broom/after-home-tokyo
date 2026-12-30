@@ -39,6 +39,13 @@ https://after-home.bright-broom.com で**暫定公開**しています。`main` 
 - 検索に載せない（noindex）
 - お問い合わせフォームは送信できない（受付側でも止めています）
 
+## 内容を変えるとき
+
+- お知らせ：`src/data/more.ts` の `news` の先頭に1件足すと、一覧、個別ページ、トップに出ます。
+- 採用の条件、代理店、法人・土地、点検サポート、検討ガイド：同じ `src/data/more.ts`
+- 問い合わせの用件と項目：`src/lib/contact.ts` の `kinds`（画面と受付側の両方に効きます）
+- 工場、土地、蓄電所、採用の絵：`model/sites.py`
+
 ## 本公開にするとき
 
 1. `src/data/site.ts` の `null` を埋める（電話番号、住所、代表者名、許可番号、保証年数など）。社名が決まったら `nameNote` を `null` にする。

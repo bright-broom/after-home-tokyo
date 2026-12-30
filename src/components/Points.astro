@@ -1,0 +1,5 @@
+---
+const { items, n } = Astro.props as { items: readonly (readonly [string, string])[]; n?: boolean };
+const Tag = n ? 'ol' : 'ul';
+---
+<Tag class:list={['pts', { n }]}>{items.map(([h, t], i) => <li>{n && <span class="no">{i + 1}</span>}<h3>{h}</h3><p>{t}</p></li>)}</Tag>

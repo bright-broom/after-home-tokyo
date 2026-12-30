@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Points from '../components/Points.astro';
+import Rows from '../components/Rows.astro';
+import { supportItems, supportTerms } from '../data/more';
+---
+<Base title="点検サポート" description="屋根と太陽光設備の点検、異常があったときの訪問、写真つきの報告を行う会員向けのサポートです。" tone="#eef1f2">
+  <Hero img="roof" alt="金属屋根の端と軒の木を見せた住宅模型" lead="屋根と太陽光設備を定期的に確認し、異常があったときに伺う会員向けのサポートです。" soon="会員の受付は準備中です。"><span class="nb">点検</span><span class="nb">サポート</span></Hero>
+  <section class="sec"><h2 class="big">サポートの内容</h2><Points items={supportItems} /></section>
+  <section class="split pale"><h2 class="big">会費と規約</h2><div><Rows rows={supportTerms} /></div></section>
+  <section class="more"><h2>工事をしたお客様の保証と点検</h2><a class="text" href="/flow/">工事の流れと保証を見る</a></section>
+</Base>

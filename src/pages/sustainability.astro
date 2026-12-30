@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Rows from '../components/Rows.astro';
+import { esg, goals } from '../data/more';
+---
+<Base title="サステナビリティ" description="住まいの工事を通じたSDGsへの取り組みと、環境、社会、企業統治の方針です。" tone="#eef1f2">
+  <Hero img="yard" alt="カーポートとウッドデッキのある住宅模型の前庭" lead="今ある家を直しながら長く使うことを、仕事の中心に置きます。"><span class="nb">家を長く、</span><span class="nb">使う。</span></Hero>
+  <section class="sec" id="sdgs"><h2 class="big">SDGsへの取り組み</h2><ul class="goals">{goals.map((g) => <li><span class="no">{g.n}</span><div><h3>{g.name}</h3><p>{g.text}</p></div></li>)}</ul><p class="small">数字はSDGs（持続可能な開発目標）の目標の番号です。</p></section>
+  {esg.map((e, i) => <section class:list={['split', { pale: i === 0, ink: i === 2 }]} id={e.id}><h2 class="big">{e.name}</h2><div><Rows rows={e.items} /></div></section>)}
+  <section class="more"><h2>活動の記録</h2><p>地域での活動は、始まりしだいお知らせに掲載します。</p><a class="text" href="/news/">お知らせを見る</a></section>
+</Base>
