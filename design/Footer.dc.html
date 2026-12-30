@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>お問い合わせとフッター</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600&family=LINE+Seed+JP:wght@100;400;700;800&display=swap">
+<style>body{margin:0}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</helmet>
+<div style="word-break: auto-phrase; font-feature-settings: 'palt'; font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; color: #10245a; background: #ffffff">
+<section style="background: #a2d4f5; overflow: hidden">
+<div style="padding: clamp(72px, 9vw, 160px) clamp(20px, 4vw, 64px) 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 5vw">
+<div style="flex: 1 1 min(100%, 480px); min-width: 0"><h2 style="margin: 0; font-size: clamp(48px, 9vw, 184px); font-weight: 400; line-height: 1.14; letter-spacing: -0.06em">お問い合わせ</h2><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; margin-top: 14px; font-size: 17px">現地調査とお見積もりは無料です。資料のご請求だけでも承ります。</p></div>
+<div style="flex: 0 1 380px; min-width: 0"><p style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.4">[東京の電話番号]</p><p style="margin: 0 0 20px; font-size: 15px; line-height: 1.8">受付時間　平日9:00〜18:00</p><a href="Contact.dc.html" style="display: inline-block; border-radius: 40px; box-sizing: border-box; padding: 19px 30px; background: #10245a; color: #ffffff; font-size: 16px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; width: 100%">お問い合わせフォーム</a></div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 45vw; margin-top: 3vw; overflow: hidden">
+<div style="position: absolute; left: 2.6vw; top: 0; font-family: Dosis, 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-size: 22.6vw; font-weight: 600; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; color: #ffffff">After home</div>
+<img src="/_blob/42daa8f6ac5c246b9f21d8dec650b29b" alt="" style="position: absolute; left: 0; top: 13.6vw; display: block; width: 100%; aspect-ratio: 2036 / 1144">
+</div>
+</section>
+<footer style="position: relative; background: #10245a; color: #ffffff; padding: 48px clamp(20px, 4vw, 64px) 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 72px; justify-content: space-between">
+<p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; font-size: 15px">アフターホーム<br>東京都豊島区 [池袋オフィスの住所]</p>
+<nav aria-label="フッターメニュー" style="display: flex; flex-wrap: wrap; gap: 0 28px"><a href="Services.dc.html" style="padding: 11px 0; font-size: 15px; color: #ffffff; text-decoration: none">サービス</a><a href="Works.dc.html" style="padding: 11px 0; font-size: 15px; color: #ffffff; text-decoration: none">施工事例</a><a href="Flow.dc.html" style="padding: 11px 0; font-size: 15px; color: #ffffff; text-decoration: none">工事の流れと保証</a><a href="Company.dc.html" style="padding: 11px 0; font-size: 15px; color: #ffffff; text-decoration: none">会社案内</a><a href="Contact.dc.html" style="padding: 11px 0; font-size: 15px; color: #ffffff; text-decoration: none">個人情報保護方針</a></nav>
+</div>
+<p style="margin: 24px 0 0; font-size: 13px; color: #b9c6e4">画像はイメージです。© After home</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"compact":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return { compact: this.props.compact ?? false, wide: !(this.props.compact ?? false) }; }
+}
+</script>
+</body>
+</html>

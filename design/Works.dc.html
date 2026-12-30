@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>施工事例</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600&family=LINE+Seed+JP:wght@100;400;700;800&display=swap">
+<style>body{margin:0}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</helmet>
+<div style="word-break: auto-phrase; font-feature-settings: 'palt'; font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; color: #10245a; background: #ffffff">
+<dc-import name="Header" compact="{{ compact }}" tone="white" hint-size="100%,76px"></dc-import>
+<main>
+<section style="padding: clamp(40px, 6vw, 110px) clamp(20px, 4vw, 64px) clamp(24px, 3vw, 48px)">
+<h1 style="margin: 0; font-size: clamp(48px, 9vw, 184px); font-weight: 400; line-height: 1.14; letter-spacing: -0.06em; font-size: clamp(66px, 16vw, 310px); line-height: 1.05; letter-spacing: -0.09em; white-space: nowrap">施工事例</h1>
+<div role="group" aria-label="工事の種類" style="display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: clamp(20px, 3vw, 48px)"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="min-height: 48px; padding: 0; border: 0; border-bottom: 5px solid {{ k.line }}; background: transparent; color: {{ k.fg }}; font-family: inherit; font-size: clamp(18px, 1.7vw, 28px); font-weight: 700; cursor: pointer">{{ k.name }}</button></sc-for></div>
+</section>
+<sc-if value="{{ showSolar }}" hint-placeholder-val="{{ true }}">
+<article style="margin: 0 0 clamp(64px, 8vw, 140px) 0">
+<div style="position: relative"><img src="/_blob/8a1796362aef888e5875810af8e4f50f" alt="屋根に太陽光パネル、外壁の横に蓄電池がある白い住宅" style="display: block; width: 100%; height: clamp(280px, 56vw, 1000px); object-fit: cover"><span style="position: absolute; left: 0; top: 0; padding: 7px 14px; background: #ffffff; font-size: 13px; font-weight: 700">イメージ写真</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 5vw; padding: 22px 20px 0 clamp(20px, 4vw, 64px)"><div style="flex: 1.4 1 340px; min-width: 0"><h2 style="margin: 0; font-size: clamp(31px, 4.6vw, 90px); font-weight: 400; line-height: 1.3; letter-spacing: -0.045em; font-size: clamp(30px, 3.9vw, 74px)">太陽光・蓄電池の設置</h2><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; margin-top: 8px">屋根に太陽光パネル、屋外に蓄電池を設置しました。</p></div><dl style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 15px; line-height: 1.8"><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">地域</dt><dd style="margin: 0">[施工した地域]</dd></div><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">工期</dt><dd style="margin: 0">[日数]</dd></div><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">設備</dt><dd style="margin: 0">[メーカーと容量]</dd></div></dl></div>
+</article>
+</sc-if>
+<sc-if value="{{ showWater }}" hint-placeholder-val="{{ true }}">
+<article style="margin: 0 0 clamp(64px, 8vw, 140px) clamp(20px, 33vw, 640px)">
+<div style="position: relative"><img src="/_blob/4aed8cd54ebc479373077eb11cc68aaf" alt="外壁の横に設置した全館用の浄水装置" style="display: block; width: 100%; height: clamp(260px, 44vw, 820px); object-fit: cover"><span style="position: absolute; left: 0; top: 0; padding: 7px 14px; background: #ffffff; font-size: 13px; font-weight: 700">イメージ写真</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 5vw; padding: 22px 20px 0 0"><div style="flex: 1.4 1 340px; min-width: 0"><h2 style="margin: 0; font-size: clamp(31px, 4.6vw, 90px); font-weight: 400; line-height: 1.3; letter-spacing: -0.045em; font-size: clamp(30px, 3.9vw, 74px)">オール浄水装置の設置</h2><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; margin-top: 8px">給水の元に浄水装置を設置しました。</p></div><dl style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 15px; line-height: 1.8"><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">地域</dt><dd style="margin: 0">[施工した地域]</dd></div><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">工期</dt><dd style="margin: 0">[日数]</dd></div><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">設備</dt><dd style="margin: 0">Living Plus</dd></div></dl></div>
+</article>
+</sc-if>
+<sc-if value="{{ showYard }}" hint-placeholder-val="{{ true }}">
+<article style="margin: 0 0 clamp(64px, 8vw, 140px) 0">
+<div style="position: relative"><img src="/_blob/a4b788f02225916e948f8a7226fa129f" alt="砂利を敷いて整地した駐車スペース" style="display: block; width: 100%; height: clamp(280px, 50vw, 900px); object-fit: cover"><span style="position: absolute; left: 0; top: 0; padding: 7px 14px; background: #ffffff; font-size: 13px; font-weight: 700">イメージ写真</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 5vw; padding: 22px 20px 0 clamp(20px, 4vw, 64px)"><div style="flex: 1.4 1 340px; min-width: 0"><h2 style="margin: 0; font-size: clamp(31px, 4.6vw, 90px); font-weight: 400; line-height: 1.3; letter-spacing: -0.045em; font-size: clamp(30px, 3.9vw, 74px)">ガレージの砂利敷き整地</h2><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; margin-top: 8px">ガレージの地面を整え、砂利を敷きました。</p></div><dl style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 15px; line-height: 1.8"><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">地域</dt><dd style="margin: 0">[施工した地域]</dd></div><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">工期</dt><dd style="margin: 0">[日数]</dd></div><div style="display: flex; gap: 20px; padding: 9px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 3em; font-weight: 700">範囲</dt><dd style="margin: 0">[面積]</dd></div></dl></div>
+</article>
+</sc-if>
+</main>
+<dc-import name="Footer" hint-size="100%,900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"compact":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":4000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { k: 'all' }; }
+  renderVals() { const k = this.state.k, show = (n) => k === 'all' || k === n;
+    return { compact: this.props.compact ?? false, wide: !(this.props.compact ?? false), showSolar: show('solar'), showWater: show('water'), showYard: show('yard'),
+      kinds: [['all', 'すべて'], ['solar', '太陽光・蓄電池'], ['water', '浄水'], ['yard', '外構']].map(([id, name]) => ({ name, on: id === k, line: id === k ? '#10245a' : 'transparent', fg: id === k ? '#10245a' : '#5a6890', pick: () => this.setState({ k: id }) })) }; }
+}
+</script>
+</body>
+</html>

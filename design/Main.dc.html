@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>トップページ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600&family=LINE+Seed+JP:wght@100;400;700;800&display=swap">
+<style>body{margin:0}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}.ah-links:hover a{opacity:.22}.ah-links a:hover,.ah-links a:focus-visible{opacity:1!important}.ah-pin{transition:transform .25s}.ah-pin:hover{transform:scale(1.25)}.ah-pin::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:ah-ping 2.6s ease-out infinite}@keyframes ah-ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}@keyframes ah-rise{from{transform:translateY(75%)}to{transform:none}}@keyframes ah-in{from{transform:translateY(100%)}to{transform:none}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</helmet>
+<div style="word-break: auto-phrase; font-feature-settings: 'palt'; font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; color: #10245a; background: #ffffff">
+<dc-import name="Header" compact="{{ compact }}" tone="sky" hint-size="100%,76px"></dc-import>
+<main>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<section style="background: #a2d4f5; overflow: hidden" onMouseMove="{{ move }}">
+<div style="position: relative; padding-top: 5.8vw; overflow: hidden">
+<div style="position: relative; transform-origin: {{ org }}; transform: {{ cam }}; transition: transform 1.1s cubic-bezier(.6,0,.2,1)">
+<img src="/_blob/ed6bcfa16c046be2fc88f7d9a9972229" alt="2階建て住宅の断面のイラスト。屋根の太陽光パネル、寝室、浴室、居間、台所、カーポート、蓄電池、給湯器が見える" style="display: block; width: 100%; aspect-ratio: 2036 / 1144">
+<div style="position: absolute; left: 0; right: 0; top: -1px; height: 3vw; background: linear-gradient(#a2d4f5, rgba(162, 212, 245, 0))"></div>
+<div ref="{{ titleRef }}" style="position: absolute; left: 3.7vw; top: -5vw; transition: transform .5s cubic-bezier(.2,.8,.2,1)"><h1 style="margin: 0; font-size: 9.9vw; font-weight: 400; line-height: 1.1; letter-spacing: -0.06em; white-space: nowrap; animation: ah-rise 1.2s cubic-bezier(.2,.8,.2,1)">住みたい未来を創る。</h1></div>
+<img src="/_blob/42daa8f6ac5c246b9f21d8dec650b29b" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block; width: 100%; aspect-ratio: 2036 / 1144; pointer-events: none">
+<sc-for list="{{ pins }}" as="p" hint-placeholder-count="6"><button type="button" onClick="{{ p.pick }}" aria-label="{{ p.short }}を見る" class="ah-pin" style="position: absolute; left: {{ p.x }}; top: {{ p.y }}; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .55); cursor: pointer"><span style="display: block; width: 18px; height: 18px; margin: 15px; border-radius: 50%; background: #10245a"></span></button></sc-for>
+</div>
+<img src="/_blob/220f400f448a330adcbe23e18d0fba5d" alt="瓦を補修中の屋根のイラスト" aria-hidden="{{ d.roof.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.roof.z }}; clip-path: {{ d.roof.clip }}; transition: {{ d.roof.tr }}">
+<img src="/_blob/3cd5ae423f25e34a5ce99adf26cdd8c6" alt="屋根に並んだ太陽光パネルのイラスト" aria-hidden="{{ d.solar.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.solar.z }}; clip-path: {{ d.solar.clip }}; transition: {{ d.solar.tr }}">
+<img src="/_blob/64d0eb2db189012b13463f1729f3388b" alt="足場を組んで外壁を塗り替えている家のイラスト" aria-hidden="{{ d.wall.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.wall.z }}; clip-path: {{ d.wall.clip }}; transition: {{ d.wall.tr }}">
+<img src="/_blob/6ec1fda824ff9f8478298e91602d89ba" alt="家の横に設置したエコキュートのイラスト" aria-hidden="{{ d.heat.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.heat.z }}; clip-path: {{ d.heat.clip }}; transition: {{ d.heat.tr }}">
+<img src="/_blob/61c233c8708d39f47d0e1c1f43632454" alt="蛇口からコップに水を注ぐイラスト" aria-hidden="{{ d.water.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.water.z }}; clip-path: {{ d.water.clip }}; transition: {{ d.water.tr }}">
+<img src="/_blob/5ff804087c5b3a62984fe6485e77e735" alt="カーポートとフェンスのある前庭のイラスト" aria-hidden="{{ d.yard.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.yard.z }}; clip-path: {{ d.yard.clip }}; transition: {{ d.yard.tr }}">
+
+<div style="position: absolute; z-index: 5; left: 4vw; top: 41%; width: 26vw; min-width: 270px; opacity: {{ homeO }}; pointer-events: {{ homeP }}; transition: opacity .4s">
+<p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; font-size: clamp(16px, 1.35vw, 24px); font-weight: 700">太陽光・蓄電池、外壁、屋根、水まわり、外構。住まいの工事と点検を承ります。</p>
+<a href="Contact.dc.html" style="display: inline-block; border-radius: 40px; box-sizing: border-box; padding: 19px 30px; background: #10245a; color: #ffffff; font-size: 16px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; margin-top: 24px">無料で相談する</a>
+</div>
+<sc-if value="{{ zoomed }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="position: absolute; z-index: 6; left: 0; bottom: 0; box-sizing: border-box; width: clamp(420px, 46vw, 860px); padding: 2.6vw 3vw 2vw clamp(20px, 4vw, 64px); background: #ffffff; animation: ah-in .7s .35s cubic-bezier(.2,.8,.2,1) both"><p style="margin: 0; font-size: clamp(31px, 4.6vw, 90px); font-weight: 400; line-height: 1.3; letter-spacing: -0.045em">{{ now.name }}</p><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; margin: 8px 0 4px">{{ now.text }}</p><a href="{{ now.to }}" style="display: inline-block; padding: 12px 0; color: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px">くわしく見る</a></div>
+</sc-if>
+</div>
+<div role="group" aria-label="家の中を見る" style="display: flex; background: #ffffff"><sc-for list="{{ rail }}" as="p" hint-placeholder-count="7"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="flex: 1 0 auto; min-height: 76px; padding: 0 18px; border: 0; border-top: 6px solid {{ p.line }}; background: {{ p.bg }}; color: #10245a; font-family: inherit; font-size: 16px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .25s">{{ p.short }}</button></sc-for></div>
+</section>
+</sc-if>
+<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+<section style="background: #a2d4f5; overflow: hidden">
+<h1 style="margin: 0; position: relative; z-index: 2; padding: 14px 20px 0; font-size: 20vw; font-weight: 400; line-height: 1.1; letter-spacing: -0.08em">住みたい<br>未来を<br>創る。</h1>
+<div style="position: relative; margin-top: -16vw; height: 113vw; overflow: hidden">
+<img src="/_blob/ed6bcfa16c046be2fc88f7d9a9972229" alt="2階建て住宅の断面のイラスト。屋根の太陽光パネル、寝室、浴室、居間、台所、カーポート、蓄電池、給湯器が見える" style="position: absolute; right: -13vw; bottom: 0; display: block; width: 178vw; max-width: none; aspect-ratio: 2036 / 1144; -webkit-mask-image: linear-gradient(transparent 0, #000 9%); mask-image: linear-gradient(transparent 0, #000 9%)">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; top: 18vw; isolation: isolate; pointer-events: none">
+<img src="/_blob/220f400f448a330adcbe23e18d0fba5d" alt="瓦を補修中の屋根のイラスト" aria-hidden="{{ d.roof.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.roof.z }}; clip-path: {{ d.roof.clip }}; transition: {{ d.roof.tr }}">
+<img src="/_blob/3cd5ae423f25e34a5ce99adf26cdd8c6" alt="屋根に並んだ太陽光パネルのイラスト" aria-hidden="{{ d.solar.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.solar.z }}; clip-path: {{ d.solar.clip }}; transition: {{ d.solar.tr }}">
+<img src="/_blob/64d0eb2db189012b13463f1729f3388b" alt="足場を組んで外壁を塗り替えている家のイラスト" aria-hidden="{{ d.wall.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.wall.z }}; clip-path: {{ d.wall.clip }}; transition: {{ d.wall.tr }}">
+<img src="/_blob/6ec1fda824ff9f8478298e91602d89ba" alt="家の横に設置したエコキュートのイラスト" aria-hidden="{{ d.heat.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.heat.z }}; clip-path: {{ d.heat.clip }}; transition: {{ d.heat.tr }}">
+<img src="/_blob/61c233c8708d39f47d0e1c1f43632454" alt="蛇口からコップに水を注ぐイラスト" aria-hidden="{{ d.water.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.water.z }}; clip-path: {{ d.water.clip }}; transition: {{ d.water.tr }}">
+<img src="/_blob/5ff804087c5b3a62984fe6485e77e735" alt="カーポートとフェンスのある前庭のイラスト" aria-hidden="{{ d.yard.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: {{ d.yard.z }}; clip-path: {{ d.yard.clip }}; transition: {{ d.yard.tr }}">
+</div>
+</div>
+<div role="group" aria-label="家の中を見る" style="display: flex; overflow-x: auto; scrollbar-width: none; background: #ffffff"><sc-for list="{{ rail }}" as="p" hint-placeholder-count="7"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="flex: 1 0 auto; min-height: 76px; padding: 0 18px; border: 0; border-top: 6px solid {{ p.line }}; background: {{ p.bg }}; color: #10245a; font-family: inherit; font-size: 16px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .25s">{{ p.short }}</button></sc-for></div>
+<div aria-live="polite" style="background: #ffffff; padding: 26px 20px 34px; min-height: 210px"><sc-if value="{{ zoomed }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: clamp(31px, 4.6vw, 90px); font-weight: 400; line-height: 1.3; letter-spacing: -0.045em">{{ now.name }}</p><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; margin: 8px 0 4px">{{ now.text }}</p><a href="{{ now.to }}" style="display: inline-block; padding: 12px 0; color: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px">くわしく見る</a></sc-if>
+<sc-if value="{{ home }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; font-size: 17px">太陽光・蓄電池、外壁、屋根、水まわり、外構。住まいの工事と点検を承ります。</p><a href="Contact.dc.html" style="display: inline-block; border-radius: 40px; box-sizing: border-box; padding: 19px 30px; background: #10245a; color: #ffffff; font-size: 16px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; width: 100%; margin-top: 20px">無料で相談する</a></sc-if>
+</div>
+</section>
+</sc-if>
+<section style="padding: clamp(88px, 11vw, 200px) clamp(20px, 4vw, 64px)">
+<h2 style="margin: 0 0 1.4vw; font-size: clamp(17px, 1.5vw, 26px); font-weight: 700">承っている工事</h2>
+<p class="ah-links" style="margin: 0; font-size: clamp(42px, 8vw, 164px); font-weight: 400; line-height: 1.22; letter-spacing: -0.055em"><a href="Solar.dc.html" style="display: inline-block; white-space: nowrap; margin-right: -0.22em; color: #10245a; text-decoration: none; transition: opacity .25s">太陽光、</a> <a href="Solar.dc.html" style="display: inline-block; white-space: nowrap; margin-right: -0.22em; color: #10245a; text-decoration: none; transition: opacity .25s">蓄電池、</a> <a href="Services.dc.html" style="display: inline-block; white-space: nowrap; margin-right: -0.22em; color: #10245a; text-decoration: none; transition: opacity .25s">エコキュート、</a> <a href="Services.dc.html" style="display: inline-block; white-space: nowrap; margin-right: -0.22em; color: #10245a; text-decoration: none; transition: opacity .25s">オール電化、</a> <a href="Services.dc.html" style="display: inline-block; white-space: nowrap; margin-right: -0.22em; color: #10245a; text-decoration: none; transition: opacity .25s">浄水、</a> <a href="Services.dc.html" style="display: inline-block; white-space: nowrap; margin-right: -0.22em; color: #10245a; text-decoration: none; transition: opacity .25s">外壁、</a> <a href="Services.dc.html" style="display: inline-block; white-space: nowrap; margin-right: -0.22em; color: #10245a; text-decoration: none; transition: opacity .25s">屋根、</a> <a href="Services.dc.html" style="display: inline-block; white-space: nowrap; margin-right: -0.22em; color: #10245a; text-decoration: none; transition: opacity .25s">外構。</a></p>
+</section>
+<dc-import name="DayHouse" compact="{{ compact }}" hint-size="100%,860px"></dc-import>
+<section style="background: #eaf4fb; padding: clamp(80px, 10vw, 180px) clamp(20px, 4vw, 64px)">
+<h2 style="margin: 0 0 1vw; font-size: clamp(17px, 1.5vw, 26px); font-weight: 700"><label for="ah-ask">お困りのことを選んでください</label></h2>
+<div style="position: relative; border-bottom: 3px solid #10245a"><select id="ah-ask" onChange="{{ choose }}" style="display: block; width: 100%; height: 2em; padding: 0 1.1em 0 0; border: 0; border-radius: 0; background: transparent; color: #10245a; font-family: inherit; font-size: clamp(21px, 5vw, 100px); font-weight: 400; letter-spacing: -0.05em; appearance: none; -webkit-appearance: none; cursor: pointer"><option value="0" style="font-size: 18px">電気代が上がって困っている</option><option value="1" style="font-size: 18px">蓄電池やパワコンが10年近くたつ</option><option value="2" style="font-size: 18px">お湯の出が悪い、給湯器が古い</option><option value="3" style="font-size: 18px">火を使わないキッチンにしたい</option><option value="4" style="font-size: 18px">水のにおいや味が気になる</option><option value="5" style="font-size: 18px">外壁を触ると白い粉がつく</option><option value="6" style="font-size: 18px">瓦のズレや雨どいが心配</option><option value="7" style="font-size: 18px">駐車場や庭を使いやすくしたい</option></select><svg viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 0; top: 50%; width: clamp(24px, 4vw, 72px); transform: translateY(-50%); pointer-events: none" fill="none" stroke="#10245a" stroke-width="1.6"><path d="M4 8l8 8 8-8"></path></svg></div>
+<div aria-live="polite" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 4vw; margin-top: clamp(24px, 2.6vw, 48px)"><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; flex: 1 1 340px; max-width: 36em; font-size: 18px"><b>{{ ans.t }}</b><br>{{ ans.d }}</p><a href="{{ ans.to }}" style="display: inline-block; border-radius: 40px; box-sizing: border-box; padding: 19px 30px; background: #10245a; color: #ffffff; font-size: 16px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none">この工事を見る</a></div>
+</section>
+<dc-import name="WallColor" compact="{{ compact }}" hint-size="100%,660px"></dc-import>
+<section style="padding: clamp(80px, 10vw, 180px) 0 clamp(40px, 5vw, 90px) clamp(20px, 4vw, 64px); overflow: hidden">
+<h2 style="margin: 0; font-size: clamp(48px, 9vw, 184px); font-weight: 400; line-height: 1.14; letter-spacing: -0.06em; font-size: clamp(40px, 8vw, 164px); padding-right: 20px">工事のあとの家を、<br>3Dで確かめる。</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 4vw; margin-top: clamp(32px, 4.4vw, 80px)">
+<div style="flex: 1 1 280px; min-width: 0; padding-right: 20px"><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; font-size: 17px">図面や写真をもとに、ご自宅の3Dを作成します。季節や時刻ごとの日当たり、パネルの置き方、カーポートの位置、外壁の色を、契約の前にご覧いただけます。</p><p style="margin: 0; font-size: 16px; font-weight: 400; line-height: 1.95; margin-top: 18px; font-size: 14px; color: #4a5880">発電量は推定値です。計算の根拠は書面でお渡しします。画面はサンプルの家（架空）です。</p></div>
+<img src="/_blob/7b4676a64cdf75b293023ca04d3844e0" alt="家の3Dに太陽光パネルと外構を配置し、13時の日当たりを表示した画面" style="display: block; flex: 3 1 min(100%, 560px); min-width: 0; width: 100%; height: auto">
+</div>
+</section>
+<section style="padding: clamp(80px, 11vw, 190px) 0 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 32px; padding: 0 clamp(20px, 4vw, 64px); margin-bottom: clamp(24px, 3vw, 52px)"><h2 style="margin: 0; font-size: clamp(48px, 9vw, 184px); font-weight: 400; line-height: 1.14; letter-spacing: -0.06em; font-size: clamp(50px, 7.6vw, 150px)">施工事例</h2><a href="Works.dc.html" style="display: inline-block; padding: 12px 0; color: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px">すべて見る</a></div>
+<div tabindex="0" role="region" aria-label="施工事例の一覧" style="display: flex; gap: clamp(12px, 1.6vw, 28px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: clamp(20px, 4vw, 64px); padding: 0 clamp(20px, 4vw, 64px) 18px">
+<article style="flex: 0 0 {{ w1 }}; scroll-snap-align: start"><div style="position: relative"><img src="/_blob/8a1796362aef888e5875810af8e4f50f" alt="屋根に太陽光パネル、外壁の横に蓄電池がある白い住宅" style="display: block; width: 100%; height: {{ wh }}; object-fit: cover"><span style="position: absolute; left: 0; top: 0; padding: 7px 14px; background: #ffffff; font-size: 13px; font-weight: 700">イメージ写真</span></div><h3 style="margin: 0; font-size: clamp(22px, 2.1vw, 34px); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; margin-top: 16px">太陽光・蓄電池の設置</h3></article>
+<article style="flex: 0 0 {{ w2 }}; scroll-snap-align: start"><div style="position: relative"><img src="/_blob/4aed8cd54ebc479373077eb11cc68aaf" alt="外壁の横に設置した全館用の浄水装置" style="display: block; width: 100%; height: {{ wh }}; object-fit: cover"><span style="position: absolute; left: 0; top: 0; padding: 7px 14px; background: #ffffff; font-size: 13px; font-weight: 700">イメージ写真</span></div><h3 style="margin: 0; font-size: clamp(22px, 2.1vw, 34px); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; margin-top: 16px">オール浄水装置の設置</h3></article>
+<article style="flex: 0 0 {{ w1 }}; scroll-snap-align: start"><div style="position: relative"><img src="/_blob/a4b788f02225916e948f8a7226fa129f" alt="砂利を敷いて整地した駐車スペース" style="display: block; width: 100%; height: {{ wh }}; object-fit: cover"><span style="position: absolute; left: 0; top: 0; padding: 7px 14px; background: #ffffff; font-size: 13px; font-weight: 700">イメージ写真</span></div><h3 style="margin: 0; font-size: clamp(22px, 2.1vw, 34px); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; margin-top: 16px">ガレージの砂利敷き整地</h3></article>
+</div>
+</section>
+<section style="padding: clamp(80px, 11vw, 190px) 0 0">
+<div style="position: relative; z-index: 1; width: fit-content; padding: 0 clamp(20px, 4vw, 64px)"><h2 style="margin: 0; font-size: clamp(48px, 9vw, 184px); font-weight: 400; line-height: 1.14; letter-spacing: -0.06em; font-size: clamp(48px, 8vw, 164px)">工事の流れ</h2><a href="Flow.dc.html" style="display: inline-block; padding: 12px 0; color: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px">流れと保証をくわしく見る</a></div>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<ol style="margin: -11.5vw 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end"><li style="box-sizing: border-box; height: calc(210px + 0.0vw); padding: 18px 14px 0 4vw; background: #dcf0fb"><span style="display: block; font-size: 17px; font-weight: 700; line-height: 1.4">1</span><span style="display: block; margin-top: 6px; font-size: clamp(19px, 1.75vw, 32px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.4; white-space: nowrap">ご相談</span><span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.75">電話またはフォームで承ります</span></li>
+<li style="box-sizing: border-box; height: calc(210px + 3.6vw); padding: 18px 14px 0 18px; background: #c8e7f9"><span style="display: block; font-size: 17px; font-weight: 700; line-height: 1.4">2</span><span style="display: block; margin-top: 6px; font-size: clamp(19px, 1.75vw, 32px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.4; white-space: nowrap">現地調査</span><span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.75">ご希望の日時に伺います</span></li>
+<li style="box-sizing: border-box; height: calc(210px + 7.2vw); padding: 18px 14px 0 18px; background: #b4def7"><span style="display: block; font-size: 17px; font-weight: 700; line-height: 1.4">3</span><span style="display: block; margin-top: 6px; font-size: clamp(19px, 1.75vw, 32px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.4; white-space: nowrap">お見積もり</span><span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.75">ここまで無料です</span></li>
+<li style="box-sizing: border-box; height: calc(210px + 10.8vw); padding: 18px 14px 0 18px; background: #a2d4f5"><span style="display: block; font-size: 17px; font-weight: 700; line-height: 1.4">4</span><span style="display: block; margin-top: 6px; font-size: clamp(19px, 1.75vw, 32px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.4; white-space: nowrap">ご契約</span><span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.75">内容と金額をご確認のうえで</span></li>
+<li style="box-sizing: border-box; height: calc(210px + 14.4vw); padding: 18px 14px 0 18px; background: #8cc4ec"><span style="display: block; font-size: 17px; font-weight: 700; line-height: 1.4">5</span><span style="display: block; margin-top: 6px; font-size: clamp(19px, 1.75vw, 32px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.4; white-space: nowrap">着工</span><span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.75">近隣へご挨拶してから始めます</span></li>
+<li style="box-sizing: border-box; height: calc(210px + 18.0vw); padding: 18px 14px 0 18px; background: #74b2e2"><span style="display: block; font-size: 17px; font-weight: 700; line-height: 1.4">6</span><span style="display: block; margin-top: 6px; font-size: clamp(19px, 1.75vw, 32px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.4; white-space: nowrap">完工</span><span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.75">お立ち会いで仕上がりを確認します</span></li>
+<li style="box-sizing: border-box; height: calc(210px + 21.6vw); padding: 18px 14px 0 18px; background: #5b9fd8"><span style="display: block; font-size: 17px; font-weight: 700; line-height: 1.4">7</span><span style="display: block; margin-top: 6px; font-size: clamp(19px, 1.75vw, 32px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.4; white-space: nowrap">定期点検</span><span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.75">お引き渡し後も伺います</span></li>
+</ol>
+</sc-if>
+<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+<ol style="margin: 28px 0 0; padding: 0; list-style: none"><li style="margin-left: 27.6vw; padding: 16px 20px; background: #dcf0fb"><span style="display: block; font-size: 22px; line-height: 1.5; letter-spacing: -0.03em"><b style="display: inline-block; width: 1.4em; font-size: 16px">1</b>ご相談</span><span style="display: block; font-size: 15px; line-height: 1.7">電話またはフォームで承ります</span></li>
+<li style="margin-left: 23.0vw; padding: 16px 20px; background: #c8e7f9"><span style="display: block; font-size: 22px; line-height: 1.5; letter-spacing: -0.03em"><b style="display: inline-block; width: 1.4em; font-size: 16px">2</b>現地調査</span><span style="display: block; font-size: 15px; line-height: 1.7">ご希望の日時に伺います</span></li>
+<li style="margin-left: 18.4vw; padding: 16px 20px; background: #b4def7"><span style="display: block; font-size: 22px; line-height: 1.5; letter-spacing: -0.03em"><b style="display: inline-block; width: 1.4em; font-size: 16px">3</b>お見積もり</span><span style="display: block; font-size: 15px; line-height: 1.7">ここまで無料です</span></li>
+<li style="margin-left: 13.8vw; padding: 16px 20px; background: #a2d4f5"><span style="display: block; font-size: 22px; line-height: 1.5; letter-spacing: -0.03em"><b style="display: inline-block; width: 1.4em; font-size: 16px">4</b>ご契約</span><span style="display: block; font-size: 15px; line-height: 1.7">内容と金額をご確認のうえで</span></li>
+<li style="margin-left: 9.2vw; padding: 16px 20px; background: #8cc4ec"><span style="display: block; font-size: 22px; line-height: 1.5; letter-spacing: -0.03em"><b style="display: inline-block; width: 1.4em; font-size: 16px">5</b>着工</span><span style="display: block; font-size: 15px; line-height: 1.7">近隣へご挨拶してから始めます</span></li>
+<li style="margin-left: 4.6vw; padding: 16px 20px; background: #74b2e2"><span style="display: block; font-size: 22px; line-height: 1.5; letter-spacing: -0.03em"><b style="display: inline-block; width: 1.4em; font-size: 16px">6</b>完工</span><span style="display: block; font-size: 15px; line-height: 1.7">お立ち会いで仕上がりを確認します</span></li>
+<li style="margin-left: 0.0vw; padding: 16px 20px; background: #5b9fd8"><span style="display: block; font-size: 22px; line-height: 1.5; letter-spacing: -0.03em"><b style="display: inline-block; width: 1.4em; font-size: 16px">7</b>定期点検</span><span style="display: block; font-size: 15px; line-height: 1.7">お引き渡し後も伺います</span></li>
+</ol>
+</sc-if>
+</section>
+<section style="background: #ffffff; color: #10245a; padding: clamp(72px, 9vw, 160px) clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 4vw">
+<h2 style="margin: 0; font-size: clamp(31px, 4.6vw, 90px); font-weight: 400; line-height: 1.3; letter-spacing: -0.045em; flex: 1 1 300px; min-width: 0">訪問販売について</h2>
+<div style="flex: 2 1 min(100%, 560px); min-width: 0">
+<dl style="margin: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 2px 32px; padding: 20px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 220px; font-size: 17px; font-weight: 700; line-height: 1.8">会社名と目的</dt><dd style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 16px; font-weight: 400; line-height: 1.9">訪問の際は、はじめに会社名、担当者名、ご用件をお伝えします。</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 32px; padding: 20px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 220px; font-size: 17px; font-weight: 700; line-height: 1.8">お断りいただいた場合</dt><dd style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 16px; font-weight: 400; line-height: 1.9">契約をお断りになった方に、続けて、または改めて勧誘することはいたしません。</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 32px; padding: 20px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 220px; font-size: 17px; font-weight: 700; line-height: 1.8">お見積もりの比較</dt><dd style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 16px; font-weight: 400; line-height: 1.9">他社との相見積もりで構いません。お見積もりの修正にも対応します。</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 32px; padding: 20px 0; border-top: 1px solid #10245a"><dt style="flex: 0 0 220px; font-size: 17px; font-weight: 700; line-height: 1.8">クーリング・オフ</dt><dd style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 16px; font-weight: 400; line-height: 1.9">訪問販売によるご契約は、契約書面を受け取った日から8日以内であれば解除できます。</dd></div>
+</dl>
+</div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"compact":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":7600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props); this.state = { on: null, prev: null, q: 0 }; this.el = null;
+    this.titleRef = (el) => { this.el = el; };
+    this.move = (e) => {
+      if (!this.el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+      this.el.style.transform = 'translate(' + (-x * 26).toFixed(1) + 'px,' + (-y * 14).toFixed(1) + 'px)';
+    };
+  }
+  renderVals() { const compact = this.props.compact ?? false, { on, prev, q } = this.state;
+    const all = [{"id": "roof", "short": "屋根", "x": "51%", "y": "23%", "name": "屋根の修繕", "text": "瓦のズレや割れ、塗装のはがれ、雨どいの詰まりを直します。台風のあとの点検も承ります。", "to": "Services.dc.html"}, {"id": "solar", "short": "太陽光・蓄電池", "x": "69%", "y": "18.5%", "name": "太陽光・蓄電池", "text": "昼につくった電気をためて、夜や停電のときに使えます。古い蓄電池の入れ替えも承ります。", "to": "Solar.dc.html"}, {"id": "wall", "short": "外壁", "x": "91%", "y": "49%", "name": "外壁リフォーム", "text": "塗り替え、目地の補修、張り替えに対応します。色は家の画像に当てはめて選べます。", "to": "Services.dc.html"}, {"id": "heat", "short": "給湯・電化", "x": "94%", "y": "72%", "name": "エコキュート・電化", "text": "給湯器の交換、IHへの切り替え、水抜きなどの点検を行います。", "to": "Services.dc.html"}, {"id": "water", "short": "浄水", "x": "74%", "y": "71%", "name": "オール浄水・UFB", "text": "給水の元に装置を付け、台所、浴室、洗濯で使う水をまとめて浄水します。", "to": "Services.dc.html"}, {"id": "yard", "short": "外構", "x": "36%", "y": "60%", "name": "外構・お庭", "text": "カーポート、フェンス、人工芝、駐車場の砂利敷きなど、家のまわりを整えます。", "to": "Services.dc.html"}], Q = [{"t": "太陽光・蓄電池", "to": "Solar.dc.html", "d": "昼につくった電気を家で使い、買う電気を減らします。昼と夜の使用量を伺って、容量をご提案します。"}, {"t": "蓄電池の入れ替え", "to": "Solar.dc.html", "d": "蓄電池は約10年、パワーコンディショナーは10〜15年が交換の目安です。点検のうえ、使い続ける案も含めてご提案します。"}, {"t": "エコキュート", "to": "Services.dc.html", "d": "エコキュートの設置と交換を行います。工事は1〜2日です。"}, {"t": "オール電化・IH", "to": "Services.dc.html", "d": "IHクッキングヒーターへの交換と、オール電化への切り替えを承ります。"}, {"t": "オール浄水", "to": "Services.dc.html", "d": "給水の元に浄水装置を付け、家じゅうの水の残留塩素を減らします。設置は1日ほどで終わります。"}, {"t": "外壁リフォーム", "to": "Services.dc.html", "d": "塗装の傷みのサインです。壁の種類と傷み具合を見て、塗り替えか補修かをご提案します。"}, {"t": "屋根の修繕", "to": "Services.dc.html", "d": "ズレや割れの補修、雨どいの修理を行います。工事前後の写真を報告書にしてお渡しします。"}, {"t": "外構・お庭", "to": "Services.dc.html", "d": "カーポート、フェンス、人工芝、砂利敷きなどを、ご予算に合わせてご提案します。"}], a = all.find((x) => x.id === on);
+    const go = (id) => () => { if (id !== this.state.on) this.setState({ on: id, prev: this.state.on }); };
+    return { compact, wide: !compact, w1: compact ? '86%' : '62%', w2: compact ? '66%' : '34%', wh: compact ? '64vw' : '39vw',
+      move: this.move, titleRef: this.titleRef, now: a ?? all[1], home: !a, zoomed: !!a, homeO: a ? 0 : 1, homeP: a ? 'none' : 'auto',
+      org: (a ?? all.find((x) => x.id === prev) ?? all[1]).x + ' ' + (a ?? all.find((x) => x.id === prev) ?? all[1]).y, cam: a ? 'scale(2.6)' : 'scale(1)',
+      d: Object.fromEntries(all.map((x) => { const o = x.id === on, p = x.id === prev && on; return [x.id, { hide: !o, z: o ? 4 : x.id === prev ? 3 : 1, clip: 'circle(' + (o || p ? '150%' : '0%') + ' at ' + x.x + ' ' + x.y + ')', tr: o ? 'clip-path 1s .12s cubic-bezier(.7,0,.2,1)' : p ? 'none' : on ? 'none' : 'clip-path .8s cubic-bezier(.6,0,.2,1)' }]; })),
+      pins: all.map((x) => ({ ...x, pick: go(x.id) })),
+      rail: [{ id: null, short: '家全体' }, ...all].map((x) => { const o = x.id === on; return { ...x, on: o, line: o ? '#10245a' : '#ffffff', bg: o ? '#eaf4fb' : '#ffffff', pick: go(x.id) }; }),
+      ans: Q[q], choose: (e) => this.setState({ q: Number(e.target.value) }) }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ヘッダー</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600&family=LINE+Seed+JP:wght@100;400;700;800&display=swap">
+<style>body{margin:0}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</helmet>
+<div style="word-break: auto-phrase; font-feature-settings: 'palt'; font-family: 'LINE Seed JP', 'Hiragino Sans', sans-serif; color: #10245a; background: #ffffff">
+<header style="background: {{ bg }}; color: {{ fg }}; padding-left: clamp(20px, 4vw, 64px); display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between">
+<a href="Main.dc.html" aria-label="アフターホーム トップページ" style="display: flex; align-items: center; gap: 10px; min-height: 76px; color: inherit; text-decoration: none"><svg viewBox="18 24 178 248" width="30" height="42" aria-hidden="true" fill="currentColor"><path d="M52 26h16v38l-16 12zM106 44l36 28v22l-36-28-66 54v93H20V112zM148 56h20v129h-20zM106 98l25 25H80zM52 126l16-12v36h96v14H68v74H52zM176 104l16 14v95H80v-13h96zM148 230h16v40h-16z"></path></svg><span style="font-family: Dosis, 'LINE Seed JP', 'Hiragino Sans', sans-serif; font-size: 27px; font-weight: 600; white-space: nowrap">After home</span></a>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: stretch; gap: 0 clamp(18px, 2.4vw, 40px)">
+<nav aria-label="メインメニュー" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(18px, 2.4vw, 40px)"><a href="Services.dc.html" style="padding: 14px 0; font-size: 15px; font-weight: 700; color: inherit; text-decoration: none">サービス</a><a href="Works.dc.html" style="padding: 14px 0; font-size: 15px; font-weight: 700; color: inherit; text-decoration: none">施工事例</a><a href="Flow.dc.html" style="padding: 14px 0; font-size: 15px; font-weight: 700; color: inherit; text-decoration: none">工事の流れと保証</a><a href="Company.dc.html" style="padding: 14px 0; font-size: 15px; font-weight: 700; color: inherit; text-decoration: none">会社案内</a></nav>
+<a href="Contact.dc.html" style="display: flex; align-items: center; padding: 0 34px; min-height: 76px; background: {{ cbg }}; color: {{ cfg }}; font-size: 15px; font-weight: 700; text-decoration: none">お問い合わせ</a>
+</div>
+</sc-if>
+<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ toggle }}" aria-expanded="{{ open }}" style="width: 76px; min-height: 76px; border: 0; background: {{ cbg }}; color: {{ cfg }}; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{ label }}</button>
+</sc-if>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="メニュー" style="flex: 1 0 100%; box-sizing: border-box; padding: 12px 20px 32px 0; display: flex; flex-direction: column"><a href="Services.dc.html" style="padding: 12px 0; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: inherit; text-decoration: none">サービス</a><a href="Works.dc.html" style="padding: 12px 0; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: inherit; text-decoration: none">施工事例</a><a href="Flow.dc.html" style="padding: 12px 0; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: inherit; text-decoration: none">工事の流れと保証</a><a href="Company.dc.html" style="padding: 12px 0; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: inherit; text-decoration: none">会社案内</a></nav>
+</sc-if>
+</header>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"compact":{"editor":"boolean","default":false},"tone":{"editor":"enum","options":["white","sky","red","ink"],"default":"white"},"$preview":{"width":1280,"height":76}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false }; }
+  renderVals() { const compact = this.props.compact ?? false, open = compact && this.state.open;
+    const T = { white: ['#ffffff', '#10245a'], sky: ['#a2d4f5', '#10245a'],  ink: ['#10245a', '#ffffff'] }[this.props.tone ?? 'white'];
+    return { compact, wide: !compact, open, bg: T[0], fg: T[1], cbg: T[1], cfg: T[1] === '#ffffff' ? '#10245a' : '#ffffff', label: open ? '閉じる' : 'メニュー', toggle: () => this.setState({ open: !this.state.open }) }; }
+}
+</script>
+</body>
+</html>
