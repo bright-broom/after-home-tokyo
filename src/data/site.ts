@@ -4,6 +4,9 @@
  */
 export const provisional = true;
 
+/** 3Dシミュレーションの見本（架空の家）。別サイトで開く */
+export const demoUrl = 'https://energy-scenario.bright-broom.com/demo';
+
 // 会社の情報。null は未定
 export const site = {
   name: 'アフターホーム',

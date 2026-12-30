@@ -86,7 +86,7 @@ button, select { cursor: pointer; }
 
 /* 3D、施工事例、流れ */
 .tool { padding: clamp(64px, 7.5vw, 140px) 0 0 var(--x); overflow: hidden; } .tool h2 { font-size: clamp(40px, 8vw, 164px); padding-right: 20px; }
-.tool .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 4vw; margin-top: clamp(28px, 2.6vw, 52px); } .tool .row > div { flex: 1 1 280px; min-width: 0; padding-right: 20px; } .tool .row p + p { margin-top: 18px; } .tool img { flex: 3 1 min(100%, 560px); min-width: 0; width: 100%; height: auto; }
+.tool .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 4vw; margin-top: clamp(28px, 2.6vw, 52px); } .tool .row > div { flex: 1 1 280px; min-width: 0; padding-right: 20px; } .tool .row p + p { margin-top: 18px; } .tool .shotlink { flex: 3 1 min(100%, 560px); min-width: 0; } .tool img { width: 100%; height: auto; } .tool .btn, .shade .btn { margin-top: 28px; }
 .pt { padding-top: clamp(64px, 7.5vw, 140px); }
 .hrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 32px; padding: 0 var(--x); margin-bottom: clamp(24px, 3vw, 52px); }
 .slide { display: flex; gap: clamp(12px, 1.6vw, 28px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: var(--x); padding: 6px var(--x) 18px; }

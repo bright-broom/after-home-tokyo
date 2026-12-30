@@ -8,6 +8,7 @@ import Wall from '../components/Wall.astro';
 import Shot from '../components/Shot.astro';
 import { image } from '../lib/images';
 import { alts, flow, lead, tiles, works } from '../data/content';
+import { demoUrl } from '../data/site';
 const duo = [
   { href: '/business/', image: 'factory', alt: '屋根一面に太陽光パネルを載せた工場の模型', name: '法人のご相談', text: '産業用太陽光、系統用蓄電池、電力契約の見直し。受付は準備中です。' },
   { href: '/land/', image: 'land', alt: '芝の土地に太陽光パネルを4列並べた発電所の模型', name: '土地の活用', text: '使っていない土地を、発電所や蓄電所の用地に。受付は準備中です。' },
@@ -25,8 +26,8 @@ const duo = [
   <section class="tool">
     <h2 class="giant">工事のあとの家を、<br />3Dで確かめる。</h2>
     <div class="row">
-      <div><p class="lead">図面や写真をもとに、ご自宅の3Dを作成します。季節や時刻ごとの日当たり、パネルの置き方、カーポートの位置、外壁の色を、契約の前にご覧いただけます。</p><p class="small">発電量は推定値です。計算の根拠は書面でお渡しします。画面はサンプルの家（架空）です。</p></div>
-      <Image src={image('p-tool')} alt="家の3Dに太陽光パネルと外構を配置し、13時の日当たりを表示した画面" widths={[640, 1000, 1600]} sizes="(max-width: 760px) 100vw, 70vw" />
+      <div><p class="lead">図面や写真をもとに、ご自宅の3Dを作成します。季節や時刻ごとの日当たり、パネルの置き方、カーポートの位置、外壁の色を、契約の前にご覧いただけます。</p><p class="small">発電量は推定値です。計算の根拠は書面でお渡しします。画面はサンプルの家（架空）です。</p><a class="btn" href={demoUrl} target="_blank" rel="noopener">3Dを動かしてみる<span class="sr">（別のタブで開く）</span></a></div>
+      <a class="shotlink" href={demoUrl} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><Image src={image('p-tool')} alt="家の3Dに太陽光パネルと外構を配置し、13時の日当たりを表示した画面" widths={[640, 1000, 1600]} sizes="(max-width: 760px) 100vw, 70vw" /></a>
     </div>
   </section>
   <section class="pt">
