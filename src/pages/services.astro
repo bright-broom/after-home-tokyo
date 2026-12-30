@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import { image } from '../lib/images';
+import { alts, services } from '../data/content';
+---
+<Base title="サービス" description="太陽光・蓄電池、エコキュート、オール浄水、外壁、屋根、外構。一か所の修理からまとめてのリフォームまで承ります。" tone="#eef1f2">
+  <section class="title"><h1 class="giant">サービス</h1><p>一か所の修理から、設備と外まわりをまとめたリフォームまで承ります。</p></section>
+  {services.map((s, i) => <>
+    <section class:list={["svc", { alt: i % 2 }]} id={s.id}>
+      <div class="ph"><Image src={image(s.image)} alt={alts[s.image]} widths={[640, 1000, 1500]} sizes="(max-width: 1000px) 100vw, 50vw" /></div>
+      <div class="tx">
+        <div><h2 class="big">{s.name.map((n) => <span class="nb">{n}</span>)}</h2><p>{s.text}</p></div>
+        <div><ul>{s.items.map((i) => <li>{i}</li>)}</ul><p class="small">{s.note}</p>{s.id === 'solar' && <a class="text" href="/solar/">太陽光・蓄電池のページへ</a>}</div>
+      </div>
+    </section>
+    {s.id === 'wall' && <Wall />}
+  </>)}
+</Base>

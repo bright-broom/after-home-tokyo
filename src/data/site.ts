@@ -1,0 +1,29 @@
+// 会社の情報。null は未定で、画面では [ ] で表示される。
+// SITE_URL を設定した公開用のビルドは、null が残っていると止まる。
+export const site = {
+  name: 'アフターホーム',
+  nameNote: '（仮称）' as string | null,
+  description: '太陽光・蓄電池、外壁、屋根、水まわり、外構。東京を中心に、住まいの工事と点検を承ります。現地調査とお見積もりは無料です。',
+  hours: '平日9:00〜18:00',
+};
+
+const pending = {
+  phone: [null, '東京の電話番号'],
+  address: [null, '池袋オフィスの住所'],
+  representative: [null, '代表者名'],
+  founded: [null, '設立年月'],
+  capital: [null, '資本金'],
+  licenses: [null, '建設業許可、電気工事業登録などの番号'],
+  area: [null, '対応する市区町村'],
+  batteryWarranty: [null, '保証年数'],
+  repairLimit: [null, '上限額'],
+  privacyContact: [null, '個人情報の問い合わせ先'],
+  privacyDate: [null, '制定日'],
+} satisfies Record<string, [string | null, string]>;
+
+export type PendingKey = keyof typeof pending;
+export const has = (key: PendingKey) => pending[key][0] !== null;
+/** 決まっていればその値、未定なら [項目名] */
+export const info = (key: PendingKey): string => pending[key][0] ?? `[${pending[key][1]}]`;
+export const missing = () => (Object.keys(pending) as PendingKey[]).filter((k) => !has(k)).map((k) => pending[k][1]);
+export const telHref = () => (has('phone') ? `tel:${info('phone').replace(/[^\d+]/g, '')}` : null);

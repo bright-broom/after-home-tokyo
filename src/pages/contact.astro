@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm';
+import Tel from '../components/Tel.astro';
+import { has, info } from '../data/site';
+---
+<Base title="お問い合わせ" description="住まいの工事と点検のご相談、現地調査とお見積もりのご依頼はこちらから。現地調査とお見積もりは無料です。" tone="#dccac6" end={false}>
+  <div class="contact">
+    <section class="info"><h1 class="giant">お問い<br />合わせ</h1><div><p>原則24時間以内にご返信します。休日にいただいた場合は、翌営業日より順次対応いたします。</p><Tel /></div></section>
+    <section class="form" aria-label="お問い合わせフォーム"><noscript><p>フォームの送信にはJavaScriptが必要です。お電話でも承ります。</p></noscript><ContactForm client:load phone={has('phone') ? info('phone') : null} /></section>
+  </div>
+</Base>

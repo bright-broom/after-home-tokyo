@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import { workKinds, works } from '../data/content';
+---
+<Base title="施工事例" description="太陽光・蓄電池、浄水装置、外構などの施工事例です。">
+  <section class="works-h"><h1 class="giant">施工事例</h1>
+    <div class="kinds" role="group" aria-label="工事の種類">{workKinds.map(([id, name]) => <button type="button" data-kind={id} aria-pressed={id === 'all' ? 'true' : 'false'}>{name}</button>)}</div>
+  </section>
+  <div>{works.map((w) => <article class="work" data-kind={w.kind}><Shot work={w} sizes="100vw" /><div class="tx"><div><h2 class="big">{w.name}</h2><p>{w.text}</p></div><dl>{w.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div></article>)}</div>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.kinds button'), items = document.querySelectorAll<HTMLElement>('.work');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    items.forEach((w) => { w.hidden = b.dataset.kind !== 'all' && w.dataset.kind !== b.dataset.kind; });
+  }));
+</script>

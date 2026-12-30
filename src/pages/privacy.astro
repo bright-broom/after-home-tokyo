@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { info, site } from '../data/site';
+---
+<Base title="個人情報保護方針" description="お預かりする個人情報の取り扱いについて。" tone="#eef1f2">
+  <section class="title"><h1 class="big">個人情報保護方針</h1></section>
+  <section class="doc">
+    <p>{site.name}（以下「当社」）は、お客様からお預かりする個人情報を、個人情報の保護に関する法律などの法令に従って取り扱います。</p>
+    <h2>取得する情報</h2><p>お問い合わせフォームでは、お名前、メールアドレス、電話番号、市区町村、築年数、ご相談の内容を取得します。電話番号は任意です。</p>
+    <h2>利用目的</h2><ul><li>お問い合わせへの回答</li><li>現地調査、お見積もり、工事、点検のご連絡と実施</li><li>サービスの向上</li></ul>
+    <h2>第三者への提供</h2><p>法令で認められる場合を除き、ご本人の同意なく第三者に提供しません。</p>
+    <h2>外部サービスの利用</h2><p>サイトの配信とフォームの送信に、Cloudflare社のサービスを利用しています。</p>
+    <h2>安全管理</h2><p>個人情報の漏えい、紛失、改ざんを防ぐため、必要な措置を取ります。</p>
+    <h2>開示、訂正、削除など</h2><p>ご本人から開示、訂正、利用停止、削除のお申し出があった場合は、ご本人であることを確認のうえ、法令に従って対応します。</p>
+    <h2>お問い合わせ先</h2><p>{site.name}<br />東京都豊島区 {info('address')}<br />代表者　{info('representative')}<br />{info('privacyContact')}</p>
+    <p style="margin-top: 32px">制定日　{info('privacyDate')}</p>
+  </section>
+</Base>

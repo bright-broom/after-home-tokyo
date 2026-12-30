@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Day from '../components/Day.astro';
+import Rows from '../components/Rows.astro';
+import Faq from '../components/Faq.astro';
+import { image } from '../lib/images';
+import { solarFaq, solarPlans } from '../data/content';
+---
+<Base title="太陽光・蓄電池" description="太陽光パネルの新設・増設、蓄電池の設置と入れ替え。影のかかり方を3Dで確かめ、枚数と配置をご提案します。" tone="#eef1f2">
+  <section class="title"><h1 class="giant"><span class="nb">太陽光・</span><span class="nb">蓄電池</span></h1></section>
+  <Day />
+  <section class="split pale"><h2 class="big">ご検討の状況に<br />合わせて</h2><div><Rows rows={solarPlans} /></div></section>
+  <section class="shade">
+    <Image src={image('p-shade')} alt="屋根のパネルのうち、影がかかる部分を色で示した3D画面" widths={[640, 1000, 1600]} sizes="(max-width: 1000px) 100vw, 57vw" />
+    <div><h2 class="big">影のかかり方を<br />事前に確認</h2><p>隣の家や電柱の影が、どの季節のどの時間にパネルへかかるかを3Dで確かめ、枚数と配置を決めます。発電量は推定値で、天候や屋根の条件によって変わります。</p><p class="small">緑が日なた、青が日陰です。サンプルの家（架空）の画面です。</p></div>
+  </section>
+  <section class="maker"><h2>取り扱いメーカー</h2><p class="big">DMM、長州産業、シャープ、<span class="nb">カナディアン・ソーラー</span></p><p>蓄電池の容量は6.5kWhから15kWh前後まで取り扱っています。</p></section>
+  <Faq items={solarFaq} />
+</Base>

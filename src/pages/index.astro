@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HouseStage from '../components/HouseStage';
+import TroubleFinder from '../components/TroubleFinder';
+import Day from '../components/Day.astro';
+import Wall from '../components/Wall.astro';
+import Shot from '../components/Shot.astro';
+import { image } from '../lib/images';
+import { alts, flow, lead, tiles, works } from '../data/content';
+---
+<Base clear>
+  <HouseStage client:load />
+  <div class="intro-m"><p>{lead}</p><a class="btn" href="/contact/">無料で相談する</a></div>
+  <section class="tiles">
+    <h2 class="giant s">承っている工事</h2>
+    <div class="tile-list">{tiles.map((t) => <a class:list={['tile', { w: t.wide }]} href={t.href}><div class="ph"><Image src={image(t.image)} alt={alts[t.image]} widths={[640, 1000, 1500]} sizes={`(max-width: 760px) 80vw, ${t.wide ? 58 : 38}vw`} /></div><h3>{t.name}</h3><p>{t.text}</p></a>)}</div>
+  </section>
+  <Day />
+  <TroubleFinder client:visible />
+  <Wall />
+  <section class="tool">
+    <h2 class="giant">工事のあとの家を、<br />3Dで確かめる。</h2>
+    <div class="row">
+      <div><p class="lead">図面や写真をもとに、ご自宅の3Dを作成します。季節や時刻ごとの日当たり、パネルの置き方、カーポートの位置、外壁の色を、契約の前にご覧いただけます。</p><p class="small">発電量は推定値です。計算の根拠は書面でお渡しします。画面はサンプルの家（架空）です。</p></div>
+      <Image src={image('p-tool')} alt="家の3Dに太陽光パネルと外構を配置し、13時の日当たりを表示した画面" widths={[640, 1000, 1600]} sizes="(max-width: 760px) 100vw, 70vw" />
+    </div>
+  </section>
+  <section class="pt">
+    <div class="hrow"><h2 class="giant s">施工事例</h2><a class="text" href="/works/">すべて見る</a></div>
+    <div class="slide" tabindex="0" role="region" aria-label="施工事例の一覧">{works.map((w) => <article class="wk"><Shot work={w} sizes="(max-width: 760px) 86vw, 62vw" /><h3 class="mid">{w.name}</h3></article>)}</div>
+  </section>
+  <section class="pt">
+    <div class="hrow"><h2 class="giant s">工事の流れ</h2><a class="text" href="/flow/">流れと保証をくわしく見る</a></div>
+    <ol class="slide steps" tabindex="0" aria-label="工事の流れ">{flow.map((f, i) => <li><img src={`/frames/m/s${String(f.frame).padStart(2, '0')}.webp`} alt="" width="720" height="900" loading="lazy" decoding="async" /><h3><span>{i + 1}</span>{f.name}</h3><p>{f.short}</p></li>)}</ol>
+  </section>
+</Base>

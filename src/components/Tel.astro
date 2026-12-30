@@ -1,0 +1,6 @@
+---
+import { info, site, telHref } from '../data/site';
+const href = telHref();
+---
+<p class="tel">{href ? <a href={href}>{info('phone')}</a> : info('phone')}</p>
+<p class="hours">受付時間　{site.hours}</p>

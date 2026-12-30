@@ -1,0 +1,4 @@
+---
+const { rows } = Astro.props as { rows: [string, string][] };
+---
+<dl class="rows">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
