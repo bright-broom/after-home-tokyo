@@ -30,13 +30,6 @@ export const tiles = [
   { image: 'yard', name: '外構・お庭', href: '/services/#yard', text: 'カーポート、フェンス、砂利敷き。', wide: false },
 ] as const;
 
-/** トップの写真に重ねる3つ。ほかは下の一覧から選べる */
-export const mainTroubles = [
-  { q: '電気代が高い', name: '太陽光・蓄電池', href: '/solar/', text: '昼につくった電気を家で使い、買う電気を減らします。' },
-  { q: '外壁や屋根が傷んできた', name: '外壁・屋根', href: '/services/#wall', text: '傷み具合を見て、塗り替えか補修かをご提案します。' },
-  { q: 'お湯まわりが古い', name: '給湯・電化', href: '/services/#heat', text: 'エコキュートの設置と交換を、1〜2日で行います。' },
-];
-
 export const troubles = [
   { q: '電気代が上がって困っている', name: '太陽光・蓄電池', href: '/solar/', text: '昼につくった電気を家で使い、買う電気を減らします。昼と夜の使用量を伺って、容量をご提案します。' },
   { q: '蓄電池やパワコンが10年近くたつ', name: '蓄電池の入れ替え', href: '/solar/', text: '蓄電池は約10年、パワーコンディショナーは10〜15年が交換の目安です。点検のうえ、使い続ける案も含めてご提案します。' },

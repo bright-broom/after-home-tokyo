@@ -5,14 +5,8 @@ import HouseLive from '../components/HouseLive';
 import News from '../components/News.astro';
 import Shot from '../components/Shot.astro';
 import { image } from '../lib/images';
-import { alts, flow, lead, mainTroubles, tiles, troubles, works } from '../data/content';
+import { alts, flow, lead, tiles, troubles, works } from '../data/content';
 import { demoUrl } from '../data/site';
-const first = [
-  { href: '/solar/estimate/', name: 'かんたん発電試算', text: 'お住まいと電気代から、減る電気代の目安を計算します。お名前や連絡先はいりません。' },
-  { href: '/check/', name: '傷みの見分け方', text: '外壁と屋根の10の傷みを、図で見比べられます。' },
-  { href: '/visit/', name: '訪問を受けた方へ', text: '確認の仕方、断り方、クーリング・オフの期限が分かります。' },
-];
-const rest = troubles.filter((t) => !['電気代が上がって困っている', 'お湯の出が悪い、給湯器が古い'].includes(t.q));
 const duo = [
   { href: '/business/', image: 'factory', alt: '屋根一面に太陽光パネルを載せた工場の模型', name: '法人のご相談', text: '産業用太陽光、系統用蓄電池、電力契約の見直し。受付は準備中です。' },
   { href: '/land/', image: 'land', alt: '芝の土地に太陽光パネルを4列並べた発電所の模型', name: '土地の活用', text: '使っていない土地を、発電所や蓄電所の用地に。受付は準備中です。' },
@@ -22,11 +16,11 @@ const duo = [
   <HouseLive client:load />
   <div class="intro-m"><p>{lead}</p><a class="btn" href="/contact/">無料で相談する</a></div>
   <section class="living">
-    <h2 class="giant">直したあとの、<br />毎日を。</h2>
+    <h2 class="giant">まとめて<br />頼めます。</h2>
     <Image class="l1" src={image('i-living')} alt="杉板の壁とオークの床の居間。台所と食卓があり、大きな窓の外に緑の庭が見える" widths={[640, 1000, 1258]} sizes="(max-width: 760px) 92vw, 58vw" />
-    <p class="tate">住まいの工事を、<br />ひとつの窓口で。</p>
+    <p class="tate">外まわりも、<br />部屋の中も。</p>
     <Image class="l2" src={image('i-wash')} alt="木のカウンターに白い洗面器を置いた、朝の洗面所" widths={[320, 578]} sizes="(max-width: 760px) 44vw, 22vw" />
-    <div class="say"><h3 class="mid">工事は別々でも、<br />暮らす家はひとつです。</h3><p>屋根、外壁、給湯、庭。気になるところがいくつあっても、まとめてご相談いただけます。どこを先に直すか、一度に行うかも、費用と時期を見ながら一緒に決めます。</p><a class="text" href="/company/">会社案内を見る</a></div>
+    <div class="say"><p>「屋根を直すついでに、雨どいも見てほしい」「給湯器と蓄電池を一度に替えたい」。そういうご相談を、まとめて受けています。足場を1回で済ませられるか、どこから手を付けるか、順番も一緒に考えます。</p><a class="text" href="/company/">会社案内を見る</a></div>
     <Image class="l3" src={image('i-garden')} alt="開けた窓から見た、木のデッキと芝の庭" widths={[640, 1118]} sizes="(max-width: 760px) 80vw, 36vw" />
     <p class="cap">イメージ写真</p>
   </section>
@@ -34,16 +28,13 @@ const duo = [
     <h2 class="mid">承っている工事</h2>
     <ul>{tiles.map((t) => <li><a href={t.href}><h3>{t.name}</h3><p>{t.text}</p><Image src={image(t.image)} alt={alts[t.image]} widths={[640, 1000, 1500]} sizes="(max-width: 760px) 34vw, 30vw" /></a></li>)}</ul>
   </section>
-  <section class="worry">
-    <Image class="bg" src={image('i-house')} alt="" widths={[760, 1400]} sizes="100vw" />
-    <h2 class="big">こんなお困りごとは<br />ありませんか。</h2>
-    <ul>{mainTroubles.map((t) => <li><a href={t.href}><strong>{t.q}</strong><span>{t.text}</span><em>{t.name}を見る</em></a></li>)}</ul>
-    <details><summary>ほかのお困りごと</summary><ul>{rest.map((t) => <li><a href={t.href}>{t.q}</a></li>)}</ul></details>
-    <p class="cap">イメージ写真</p>
+  <section class="ask">
+    <h2 class="big">どんなことで<br />お困りですか</h2>
+    <div><ul>{troubles.map((t) => <li><a href={t.href}><span>{t.q}</span><span>{t.name}</span></a></li>)}</ul>
+      <p>ご自分で調べたい方へ　<a class="text" href="/solar/estimate/">発電の試算</a><a class="text" href="/check/">傷みの見分け方</a><a class="text" href="/visit/">訪問を受けた方へ</a></p></div>
   </section>
-  <section class="before"><h2 class="mid">ご相談の前に</h2><ul>{first.map((f) => <li><a href={f.href}><span class="mid">{f.name}</span><span>{f.text}</span></a></li>)}</ul></section>
   <section class="tool">
-    <h2 class="giant">工事のあとの家を、<br />3Dで確かめる。</h2>
+    <h2 class="giant">ご自宅を3Dにして<br />お見せします</h2>
     <div class="row">
       <div><p class="lead">図面や写真をもとに、ご自宅の3Dを作成します。季節や時刻ごとの日当たり、パネルの置き方、カーポートの位置、外壁の色を、契約の前にご覧いただけます。</p><p class="small">発電量は推定値です。計算の根拠は書面でお渡しします。画面はサンプルの家（架空）です。</p><a class="btn" href={demoUrl} target="_blank" rel="noopener">3Dを動かしてみる<span class="sr">（別のタブで開く）</span></a></div>
       <a class="shotlink" href={demoUrl} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><Image src={image('p-tool')} alt="家の3Dに太陽光パネルと外構を配置し、13時の日当たりを表示した画面" widths={[640, 1000, 1600]} sizes="(max-width: 760px) 100vw, 70vw" /></a>
@@ -58,6 +49,6 @@ const duo = [
     <ol class="steps flat7" aria-label="工事の流れ">{flow.map((f, i) => <li><h3><span>{i + 1}</span>{f.name}</h3><p>{f.short}</p></li>)}</ol>
   </section>
   <section class="duo">{duo.map((d) => <a href={d.href}><Image src={image(d.image)} alt={d.alt} widths={[640, 1000, 1500]} sizes="(max-width: 760px) 100vw, 50vw" /><h2 class="big">{d.name}</h2><p>{d.text}</p></a>)}</section>
-  <section class="split"><div class="hd"><h2 class="big">お知らせ</h2><a class="text" href="/news/">すべて見る</a></div><div><News max={4} /></div></section>
-  <section class="join"><Image src={image('crew')} alt="ヘルメットをかぶった4人の担当者が、工事をする家の前に並ぶ模型" widths={[640, 1000, 1500]} sizes="(max-width: 1000px) 100vw, 62vw" /><div><h2 class="big">採用情報</h2><p>営業、施工・現場管理、事務。東京の新しい拠点を、はじめから一緒につくる人を探します。募集の開始は準備中です。</p><a class="btn" href="/recruit/">仕事の内容を見る</a><p class="links"><a class="text" href="/partners/">代理店・協力会社の募集</a><a class="text" href="/company/">会社案内</a><a class="text" href="/sustainability/">サステナビリティ</a></p></div></section>
+  <section class="last"><div><h2 class="big">お知らせ</h2><News max={3} /><a class="text" href="/news/">すべて見る</a></div>
+    <div><h2 class="big">採用情報</h2><p>営業、施工・現場管理、事務。東京の新しい拠点で、はじめから一緒に働く人を探します。募集の開始は準備中です。</p><p class="links"><a class="text" href="/recruit/">仕事の内容</a><a class="text" href="/partners/">代理店・協力会社の募集</a></p></div></section>
 </Base>
