@@ -25,7 +25,8 @@ npm run check     # 型の確認
 | `src/pages/` | 各ページ |
 | `src/components/` | 動く部品。`HouseStage`（家の分解）、`DayHouse`（電気の一日）、`WallColor`（外壁の色）、`TroubleFinder`（お困りごと）、`ContactForm`（問い合わせ） |
 | `worker/` | 問い合わせを受け取り、メールで送る処理 |
-| `public/frames/` | 家が分解される26コマ |
+| `public/frames/` | 工事の流れで使う、家が分解される絵 |
+| `public/renew/` | トップの「古い家を直す」場面の12枚（`r` 屋根、`w` 外壁、`s` 太陽光、`g` 庭。`m/` はスマホ用） |
 | `model/` | 家の3D模型（Blender）と撮影用のプログラム |
 | `design/` `images/` `screenshots/` `scripts/` | 元になったデザイン案 |
 
@@ -70,3 +71,4 @@ Cloudflare の Email Routing を使います。独自ドメインが Cloudflare 
 
 - 外壁の24色と色名は仮の見本です（`src/components/WallColor.tsx`）。
 - 3D模型を撮り直すときは、`model/` の中で `pip install bpy pillow numpy` のあと `python render.py`、`python post.py` を実行します。CPUだけだと1時間ほどかかります。画像は `images/` に出るので、`src/assets/` と `public/frames/`（スマホ用は `m/`、幅720px）に写します。
+- トップの12枚を撮り直すときは、`model/` の中で `python renew.py` を実行します（10分ほど）。画像は `public/renew/` に直接出ます。
