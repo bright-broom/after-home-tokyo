@@ -1,5 +1,6 @@
 import { check, clean, fileType, kinds, limits } from '../src/lib/contact.ts';
 import { compose, type Attached } from './mail.ts';
+import { notice, push } from './line.ts';
 import { accepting } from '../src/data/site.ts';
 
 interface Env {
@@ -8,6 +9,8 @@ interface Env {
   MAIL?: SendEmail;
   MAIL_FROM?: string;
   MAIL_TO?: string;
+  LINE_TOKEN?: string;
+  LINE_TO?: string;
 }
 const reply = (status: number, body: object) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 
@@ -46,14 +49,13 @@ export default {
     }
     if (env.LIMIT && !(await env.LIMIT.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return reply(429, { error: 'busy' });
 
-    // 送り先が未設定のうちは、受け付けたことにせず送れなかったと返す
-    if (!env.MAIL || !env.MAIL_FROM || !env.MAIL_TO) return reply(503, { error: 'not_configured' });
-    try {
-      await env.MAIL.send(compose(inquiry, env.MAIL_FROM, env.MAIL_TO, files));
-      return reply(200, { ok: true });
-    } catch (e) {
-      console.error('mail', e instanceof Error ? e.message : e);
-      return reply(502, { error: 'send' });
-    }
+    // 送り先が1つもないうちは、受け付けたことにせず送れなかったと返す
+    const mail = env.MAIL && env.MAIL_FROM && env.MAIL_TO ? { by: env.MAIL, from: env.MAIL_FROM, to: env.MAIL_TO } : null, line = env.LINE_TOKEN && env.LINE_TO ? { token: env.LINE_TOKEN, to: env.LINE_TO } : null;
+    if (!mail && !line) return reply(503, { error: 'not_configured' });
+    let mailed = false;
+    if (mail) try { await mail.by.send(compose(inquiry, mail.from, mail.to, files)); mailed = true; } catch (e) { console.error('mail', e instanceof Error ? e.message : e); }
+    const lined = line ? await push(line.token, line.to, notice(inquiry, files.length, mailed)) : false;
+    // 添付はメールでしか渡せないので、添付があるときはメールが送れたときだけ成功とする
+    return mailed || (lined && !files.length) ? reply(200, { ok: true }) : reply(502, { error: 'send' });
   },
 } satisfies ExportedHandler<Env>;
