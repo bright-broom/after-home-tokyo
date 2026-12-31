@@ -11,13 +11,15 @@ export const nav = [
 export const lead = '太陽光・蓄電池、外壁、屋根、水まわり、外構。住まいの工事と点検を承ります。';
 
 /** 分解した家に付ける名前。x,y は絵の中の位置（%） */
-/** トップの模型で直せるところ。x・y は模型の上の印の位置（%） */
+/** トップの3Dの家で行う工事 */
 export const renew = [
-  { key: 'r', name: '屋根', work: '補修、塗装、ふき替え。', href: '/services/#roof', x: 40, y: 27 },
-  { key: 'w', name: '外壁', work: 'ひびを補修し、塗り替え。', href: '/services/#wall', x: 71, y: 44 },
-  { key: 's', name: '太陽光・蓄電池', work: '屋根を整えてから載せます。', href: '/solar/', x: 55, y: 22 },
-  { key: 'g', name: '庭まわり', work: '芝、デッキ、塀、カーポート。', href: '/services/#yard', x: 42, y: 78 },
+  { key: 'roof', name: '屋根', todo: 'ふき替える', href: '/services/#roof' },
+  { key: 'wall', name: '外壁', todo: '塗り替える', href: '/services/#wall' },
+  { key: 'solar', name: '太陽光・蓄電池', todo: '取り付ける', href: '/solar/' },
+  { key: 'garden', name: '庭まわり', todo: '整える', href: '/services/#yard' },
 ] as const;
+/** トップの家で試せる外壁の色 */
+export const paints = [['白', '#f0efeb'], ['砂', '#d8c39d'], ['土', '#a9694a'], ['草', '#8c9a63'], ['森', '#3f6150'], ['空', '#7fabc6'], ['藍', '#2f4668'], ['炭', '#4a4f54']] as const;
 
 export const tiles = [
   { image: 'solar', name: '太陽光・蓄電池', href: '/solar/', text: '電気をつくって、ためて使います。蓄電池の入れ替えも承ります。', wide: true },
