@@ -3,6 +3,8 @@
  * false にすると本公開になり、未定の項目や見本の写真が残っているとビルドが止まる。
  */
 export const provisional = true;
+/** お問い合わせの受付。受け取るアドレスの確認が済んだら true にする（手順は README）。採用の応募は provisional に従う */
+export const accepting = false;
 
 /** 3Dシミュレーションの見本（架空の家）。from を付けると、開いた先の戻るリンクがこのサイトになる */
 export const demoUrl = 'https://energy-scenario.bright-broom.com/demo?from=after-home';
@@ -11,7 +13,7 @@ export const demoUrl = 'https://energy-scenario.bright-broom.com/demo?from=after
 export const site = {
   name: 'アフターホーム',
   nameNote: '（仮称）' as string | null,
-  description: '太陽光・蓄電池、外壁、屋根、水まわり、外構。東京を中心に、住まいの工事と点検を承ります。現地調査とお見積もりは無料です。',
+  description: '太陽光・蓄電池、外壁、屋根、外構、内装、水まわり。東京を中心に、住まいの工事と点検を承ります。現地調査とお見積もりは無料です。',
   hours: '平日9:00〜18:00',
 };
 
@@ -25,7 +27,7 @@ const pending = {
   area: [null, '対応する市区町村'],
   batteryWarranty: [null, '保証年数'],
   repairLimit: [null, '上限額'],
-  privacyContact: [null, '個人情報の問い合わせ先'],
+  privacyContact: ['お問い合わせフォーム', '個人情報の問い合わせ先'],
   privacyDate: [null, '制定日'],
 } satisfies Record<string, [string | null, string]>;
 

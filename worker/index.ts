@@ -1,6 +1,6 @@
 import { check, clean, fileType, kinds, limits } from '../src/lib/contact.ts';
 import { compose, type Attached } from './mail.ts';
-import { provisional } from '../src/data/site.ts';
+import { accepting } from '../src/data/site.ts';
 
 interface Env {
   ASSETS: Fetcher;
@@ -14,8 +14,10 @@ const reply = (status: number, body: object) => Response.json(body, { status, he
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // 個人情報を入れるページは、暗号化した通信だけで開く
+    if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) { url.protocol = 'https:'; return Response.redirect(url.href, 301); }
     if (url.pathname !== '/api/contact') return url.pathname.startsWith('/api/') ? reply(404, { error: 'not_found' }) : env.ASSETS.fetch(request);
-    if (provisional) return reply(503, { error: 'paused' });
+    if (!accepting) return reply(503, { error: 'paused' });
     if (request.method !== 'POST') return reply(405, { error: 'method' });
     if (request.headers.get('origin') !== url.origin) return reply(403, { error: 'origin' });
     if (!request.headers.get('content-type')?.startsWith('multipart/form-data')) return reply(415, { error: 'type' });

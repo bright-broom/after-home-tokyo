@@ -27,6 +27,7 @@ const duo = [
   <section class="index">
     <h2 class="mid">承っている工事</h2>
     <ul>{tiles.map((t) => <li><a href={t.href}><h3>{t.name}</h3><p>{t.text}</p><Image src={image(t.image)} alt={alts[t.image]} widths={[640, 1000, 1500]} sizes="(max-width: 760px) 34vw, 30vw" /></a></li>)}</ul>
+    <p class="cap">イメージ写真</p>
   </section>
   <section class="ask">
     <h2 class="big">どんなことで<br />お困りですか</h2>

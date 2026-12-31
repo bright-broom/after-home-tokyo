@@ -63,8 +63,9 @@ https://after-home.bright-broom.com で**暫定公開**しています。`main` 
 
 Cloudflare の Email Routing を使います。独自ドメインが Cloudflare にある必要があります。
 
-1. Cloudflare の管理画面でドメインの Email Routing を有効にし、受け取るアドレスを登録して確認メールを承認する。
-2. `wrangler.jsonc` の `send_email` と `vars` のコメントを外し、アドレスを書く。このリポジトリは公開されているので、受け取るアドレスを載せたくない場合は `MAIL_TO` を `npx wrangler secret put MAIL_TO` で登録し、`send_email` の `destination_address` は省く。
+1. Cloudflare の管理画面（メール サービス → Email Routing → 宛先アドレス）に受け取るアドレスを登録し、届いた確認メールのリンクを押してもらう。
+2. 同じアドレスを、Worker の設定のシークレット `MAIL_TO` に入れる。このリポジトリは公開されているので、ファイルには書かない。
+3. `src/data/site.ts` の `accepting` を `true` にし、`privacyDate` に受付を始める日を入れる。
 
 送り先を設定しないまま本公開にした場合、フォームは「送信できませんでした」と表示します。受け付けたように見せることはありません。
 

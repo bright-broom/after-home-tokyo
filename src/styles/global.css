@@ -155,6 +155,8 @@ button, select { cursor: pointer; }
 .living .l3 { grid-area: 3 / 2 / 4 / 5; margin-top: clamp(28px, 3.4vw, 64px); padding-right: var(--x); } .cap { font-size: 14px; } .living .cap { position: absolute; right: var(--x); bottom: calc(var(--sec) * .7 - 34px); }
 
 .crumbs.over { position: relative; z-index: 4; top: 82px; height: 0; padding-top: 0; }
+.index .cap { padding: 8px var(--x) 0; text-align: right; } .svc .tag { position: absolute; left: 0; top: 0; padding: 4px 12px; background: #fff; font-size: 13px; }
+.index li:nth-child(4) img { object-position: 50% 36%; } .index li:nth-child(7) img { object-position: 50% 30%; }
 /* お困りごとの一覧 */
 .ask { display: grid; grid-template-columns: 31fr 69fr; padding: calc(var(--sec) * .75) var(--x); background: var(--pale); } .ask li a { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding: 15px 0; border-top: 1px solid var(--ink); text-decoration: none; } .ask li:last-child a { border-bottom: 1px solid var(--ink); } .ask li span:first-child { font-size: clamp(19px, 1.95vw, 36px); font-weight: 500; line-height: 1.5; letter-spacing: -.035em; } .ask li span:last-child { flex: none; font-size: 15px; } .ask li a:hover span:first-child { text-decoration: underline 2px; text-underline-offset: 7px; } .ask p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; margin-top: 26px; font-size: 15px; }
 /* お知らせと採用 */
