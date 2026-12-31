@@ -2,17 +2,17 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HouseLive from '../components/HouseLive';
-import TroubleFinder from '../components/TroubleFinder';
 import News from '../components/News.astro';
 import Shot from '../components/Shot.astro';
 import { image } from '../lib/images';
-import { alts, flow, lead, tiles, works } from '../data/content';
+import { alts, flow, lead, mainTroubles, tiles, troubles, works } from '../data/content';
 import { demoUrl } from '../data/site';
 const first = [
   { href: '/solar/estimate/', name: 'かんたん発電試算', text: 'お住まいと電気代から、減る電気代の目安を計算します。お名前や連絡先はいりません。' },
   { href: '/check/', name: '傷みの見分け方', text: '外壁と屋根の10の傷みを、図で見比べられます。' },
   { href: '/visit/', name: '訪問を受けた方へ', text: '確認の仕方、断り方、クーリング・オフの期限が分かります。' },
 ];
+const rest = troubles.filter((t) => !['電気代が上がって困っている', 'お湯の出が悪い、給湯器が古い'].includes(t.q));
 const duo = [
   { href: '/business/', image: 'factory', alt: '屋根一面に太陽光パネルを載せた工場の模型', name: '法人のご相談', text: '産業用太陽光、系統用蓄電池、電力契約の見直し。受付は準備中です。' },
   { href: '/land/', image: 'land', alt: '芝の土地に太陽光パネルを4列並べた発電所の模型', name: '土地の活用', text: '使っていない土地を、発電所や蓄電所の用地に。受付は準備中です。' },
@@ -21,12 +21,27 @@ const duo = [
 <Base clear>
   <HouseLive client:load />
   <div class="intro-m"><p>{lead}</p><a class="btn" href="/contact/">無料で相談する</a></div>
+  <section class="living">
+    <h2 class="giant">直したあとの、<br />毎日を。</h2>
+    <Image class="l1" src={image('i-living')} alt="杉板の壁とオークの床の居間。台所と食卓があり、大きな窓の外に緑の庭が見える" widths={[640, 1000, 1258]} sizes="(max-width: 760px) 92vw, 58vw" />
+    <p class="tate">住まいの工事を、<br />ひとつの窓口で。</p>
+    <Image class="l2" src={image('i-wash')} alt="木のカウンターに白い洗面器を置いた、朝の洗面所" widths={[320, 578]} sizes="(max-width: 760px) 44vw, 22vw" />
+    <div class="say"><h3 class="mid">工事は別々でも、<br />暮らす家はひとつです。</h3><p>屋根、外壁、給湯、庭。気になるところがいくつあっても、まとめてご相談いただけます。どこを先に直すか、一度に行うかも、費用と時期を見ながら一緒に決めます。</p><a class="text" href="/company/">会社案内を見る</a></div>
+    <Image class="l3" src={image('i-garden')} alt="開けた窓から見た、木のデッキと芝の庭" widths={[640, 1118]} sizes="(max-width: 760px) 80vw, 36vw" />
+    <p class="cap">イメージ写真</p>
+  </section>
   <section class="tiles">
     <h2 class="giant s">承っている工事</h2>
     <div class="tile-list three">{tiles.map((t) => <a class="tile" href={t.href}><div class="ph"><Image src={image(t.image)} alt={alts[t.image]} widths={[640, 1000, 1500]} sizes="(max-width: 760px) 80vw, 31vw" /></div><h3>{t.name}</h3><p>{t.text}</p></a>)}</div>
   </section>
-  <TroubleFinder client:visible />
-  <section class="before"><h2 class="big">ご相談の前に</h2><ul>{first.map((f) => <li><a href={f.href}><span class="mid">{f.name}</span><span>{f.text}</span></a></li>)}</ul></section>
+  <section class="worry">
+    <Image class="bg" src={image('i-house')} alt="" widths={[760, 1400]} sizes="100vw" />
+    <h2 class="big">こんなお困りごとは<br />ありませんか。</h2>
+    <ul>{mainTroubles.map((t) => <li><a href={t.href}><strong>{t.q}</strong><span>{t.text}</span><em>{t.name}を見る</em></a></li>)}</ul>
+    <details><summary>ほかのお困りごと</summary><ul>{rest.map((t) => <li><a href={t.href}>{t.q}</a></li>)}</ul></details>
+    <p class="cap">イメージ写真</p>
+  </section>
+  <section class="before"><h2 class="mid">ご相談の前に</h2><ul>{first.map((f) => <li><a href={f.href}><span class="mid">{f.name}</span><span>{f.text}</span></a></li>)}</ul></section>
   <section class="tool">
     <h2 class="giant">工事のあとの家を、<br />3Dで確かめる。</h2>
     <div class="row">

@@ -65,11 +65,6 @@ button, select { cursor: pointer; }
 .tile h3 { margin-top: 16px; font-size: clamp(25px, 2.5vw, 46px); font-weight: 500; line-height: 1.35; letter-spacing: -.04em; } .tile p { margin-top: 4px; line-height: 1.8; }
 
 /* お困りのこと */
-.ask { padding: var(--sec) var(--x); background: var(--ink); color: #fff; } .ask .label { margin-bottom: 1vw; }
-.ask .sel { position: relative; border-bottom: 1px solid #fff; }
-.ask select { display: block; width: 100%; height: 2em; padding: 0 1.1em 0 0; border: 0; border-radius: 0; background: transparent; color: #fff; font-size: clamp(21px, 5.2vw, 104px); font-weight: 500; letter-spacing: -.05em; appearance: none; text-overflow: ellipsis; } .ask option { font-size: 18px; color: var(--ink); }
-.ask svg { position: absolute; right: 0; top: 50%; width: clamp(24px, 4vw, 72px); transform: translateY(-50%); pointer-events: none; }
-.ask .ans { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 4vw; margin-top: clamp(24px, 2.6vw, 48px); font-size: 18px; } .ask .ans p { flex: 1 1 340px; max-width: 36em; min-height: 5.85em; } .ask .ans .btn { font-size: 16px; }
 
 /* 外壁の色 */
 .wall { display: flex; flex-wrap: wrap-reverse; background: var(--grey); overflow: hidden; }
@@ -155,6 +150,18 @@ button, select { cursor: pointer; }
 .tile-list.three .tile { flex: 0 1 calc((100% - 2 * clamp(12px, 1.6vw, 28px)) / 3); } .tile-list.three .tile img { height: clamp(200px, 21vw, 420px); } .tile-list.three h3 { font-size: clamp(22px, 1.9vw, 34px); }
 .steps.flat7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: clamp(20px, 2.4vw, 40px); padding-left: var(--x); padding-right: var(--x); }
 
+/* 直したあとの暮らし。大きさの違う写真を、少しずつずらして置く */
+.living { position: relative; display: grid; grid-template-columns: 54fr 14fr 6fr 26fr; padding: clamp(56px, 5.4vw, 104px) 0 calc(var(--sec) * .7); background: #f6f5f2; } .living img { display: block; width: 100%; height: auto; }
+.living h2 { position: relative; z-index: 1; grid-area: 1 / 1 / 2 / 5; padding-left: var(--x); } .living .l1 { grid-area: 2 / 1; margin-top: calc(-1 * clamp(40px, 5.4vw, 104px)); }
+.living .tate { grid-area: 2 / 2; justify-self: center; align-self: center; writing-mode: vertical-rl; font-size: clamp(20px, 1.9vw, 34px); font-weight: 500; line-height: 2; letter-spacing: .06em; } .living .l2 { grid-area: 1 / 4 / 3 / 5; align-self: start; margin-top: clamp(20px, 4vw, 76px); }
+.living .say { grid-area: 3 / 1; align-self: center; max-width: 34em; padding: clamp(40px, 5vw, 96px) 3vw 0 var(--x); } .living .say h3 { font-size: clamp(25px, 2.5vw, 46px); font-weight: 500; line-height: 1.5; letter-spacing: -.03em; } .living .say p { margin: 18px 0 20px; line-height: 2; }
+.living .l3 { grid-area: 3 / 2 / 4 / 5; margin-top: clamp(28px, 3.4vw, 64px); padding-right: var(--x); } .cap { font-size: 14px; } .living .cap { position: absolute; right: var(--x); bottom: calc(var(--sec) * .7 - 34px); }
+/* 家の写真に、お困りごとを重ねる */
+.worry { position: relative; isolation: isolate; overflow: hidden; padding: clamp(80px, 9vw, 170px) var(--x) 26px; background: #1d3a55; color: #fff; } .worry .bg { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; } .worry::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(17 42 66 / .3), rgb(17 42 66 / .36) 34%, rgb(17 42 66 / .8) 62%, rgb(17 42 66 / .86)); }
+.worry > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); margin-top: clamp(56px, 9vw, 180px); } .worry > ul a { display: flex; flex-direction: column; height: 100%; padding: 20px 0 8px; border-top: 2px solid #fff; text-decoration: none; } .worry strong { font-size: clamp(23px, 2.3vw, 42px); font-weight: 600; line-height: 1.4; letter-spacing: -.04em; } .worry > ul span { flex: 1; margin: 10px 0 14px; line-height: 1.85; } .worry em { width: fit-content; font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; } .worry > ul a:hover strong { text-decoration: underline 2px; text-underline-offset: 8px; }
+.worry details { margin-top: 34px; } .worry summary { width: fit-content; min-height: 48px; padding: 10px 0; font-weight: 600; cursor: pointer; } .worry details ul { display: flex; flex-wrap: wrap; gap: 0 30px; } .worry details a { display: block; padding: 11px 0; text-underline-offset: 6px; } .worry .cap { margin-top: 18px; text-align: right; }
+.before h2.mid { font-weight: 600; } .before { padding-top: calc(var(--sec) * .55); padding-bottom: calc(var(--sec) * .5); } .before ul { margin-top: 20px; }
+
 @media (max-width: 1240px) {
   .head .right { display: contents; } .head nav { display: none; } .head .cta { display: none; } .head .menu { display: block; margin-left: auto; } .head.open { background: #fff; }
   .head.open .all { flex: 1 0 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px 32px; padding: 16px var(--x) 40px 0; } .head .all p { font-size: 14px; color: var(--sub); } .head .all a { display: block; padding: 9px 0; font-size: 19px; font-weight: 600; line-height: 1.6; text-decoration: none; } .head .all a[aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
@@ -177,6 +184,8 @@ button, select { cursor: pointer; }
   .tiles { padding: 64px 0; } .tiles h2 { padding: 0 20px 20px; margin: 0; } .tile-list { flex-wrap: nowrap; gap: 12px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-left: 20px; padding: 4px 20px; } .tile, .tile.w { flex: 0 0 80%; scroll-snap-align: start; } .tile img { height: auto; aspect-ratio: 1; } .tile h3 { font-size: 27px; }
   .wall .p, .wall .c { flex-basis: 100%; }
   .hero.near { display: flex; } .hero.near .t { display: block; padding: 0; } .hero.near h1 { padding: 28px var(--x) 0; } .hero.near .t p { margin-top: 14px; padding-right: var(--x); padding-bottom: 0; } .hero img { width: 118%; max-width: none; margin: 8px -9% 0; } .hero.near img { width: 100%; height: auto; margin: 24px 0 0; }
+  .living { grid-template-columns: 1fr 44%; } .living h2 { grid-area: 1 / 1 / 2 / 3; } .living .l1 { grid-area: 2 / 1 / 3 / 3; width: 94%; margin-top: -30px; } .living .tate { grid-area: 3 / 1; } .living .l2 { grid-area: 3 / 2; margin-top: 20px; } .living .say { grid-area: 4 / 1 / 5 / 3; padding-right: var(--x); } .living .l3 { grid-area: 5 / 1 / 6 / 3; padding: 0 0 0 16%; }
+  .worry { padding-top: 64px; } .worry .bg { object-position: 72% 0; } .worry > ul { grid-template-columns: 1fr; gap: 14px; margin-top: 120px; } .worry > ul a { padding-top: 14px; }
   .tile-list.three .tile { flex: 0 0 80%; } .steps.flat7 { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
   .tile-list.even .tile, .tile-list.even .tile:last-child:nth-child(odd) { flex: 0 0 80%; }
   .co-h img { margin-top: -14px; } .contact { min-height: 0; } .contact > .info { gap: 24px; } .form { min-height: 0; }
