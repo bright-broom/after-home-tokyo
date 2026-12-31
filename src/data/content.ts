@@ -11,14 +11,13 @@ export const nav = [
 export const lead = '太陽光・蓄電池、外壁、屋根、水まわり、外構。住まいの工事と点検を承ります。';
 
 /** 分解した家に付ける名前。x,y は絵の中の位置（%） */
-export const parts = [
-  { name: '太陽光・蓄電池', note: '発電と停電への備え', href: '/solar/', right: true, x: 68.2, y: 6.6, key: 'pv' },
-  { name: '屋根', note: '補修、塗装、雨どい', href: '/services/#roof', right: false, x: 27.5, y: 19.2, key: 'roof' },
-  { name: '外壁', note: '塗り替え、張り替え', href: '/services/#wall', right: false, x: 22.5, y: 46.8, key: 'wall' },
-  { name: '浄水・IH', note: 'キッチンと水まわり', href: '/services/#water', right: true, x: 63.0, y: 65.6, key: 'water' },
-  { name: '給湯・蓄電池', note: 'エコキュート、点検', href: '/services/#heat', right: true, x: 84.0, y: 77.6, key: 'heat' },
-  { name: '外構・お庭', note: 'カーポート、砂利敷き', href: '/services/#yard', right: false, x: 19.1, y: 60.6, key: 'yard' },
-];
+/** トップの模型で直せるところ。x・y は模型の上の印の位置（%） */
+export const renew = [
+  { key: 'r', name: '屋根', work: '補修、塗装、ふき替え。', href: '/services/#roof', x: 40, y: 27 },
+  { key: 'w', name: '外壁', work: 'ひびを補修し、塗り替え。', href: '/services/#wall', x: 71, y: 44 },
+  { key: 's', name: '太陽光・蓄電池', work: '屋根を整えてから載せます。', href: '/solar/', x: 55, y: 22 },
+  { key: 'g', name: '庭まわり', work: '芝、デッキ、塀、カーポート。', href: '/services/#yard', x: 42, y: 78 },
+] as const;
 
 export const tiles = [
   { image: 'solar', name: '太陽光・蓄電池', href: '/solar/', text: '電気をつくって、ためて使います。蓄電池の入れ替えも承ります。', wide: true },

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import HouseStage from '../components/HouseStage';
+import RenewStage from '../components/RenewStage';
 import TroubleFinder from '../components/TroubleFinder';
 import News from '../components/News.astro';
 import Wall from '../components/Wall.astro';
@@ -20,7 +20,7 @@ const duo = [
 ];
 ---
 <Base clear>
-  <HouseStage client:load />
+  <RenewStage client:load />
   <div class="intro-m"><p>{lead}</p><a class="btn" href="/contact/">無料で相談する</a></div>
   <section class="tiles">
     <h2 class="giant s">承っている工事</h2>
