@@ -23,11 +23,12 @@ npm run check     # 型の確認
 | `src/data/site.ts` | 会社の情報。**未定の項目はここを埋めます** |
 | `src/data/content.ts` | サービス、施工事例、よくある質問などの文言 |
 | `src/pages/` | 各ページ |
-| `src/components/` | 動く部品。`HouseStage`（家の分解）、`DayHouse`（電気の一日）、`WallColor`（外壁の色）、`TroubleFinder`（お困りごと）、`ContactForm`（問い合わせ） |
+| `src/components/` | 動く部品。`HouseGrand`（トップの家。分解、工事の前、外壁の色）、`RoofStage` と `SolarSentence`（太陽光のページ）、`WallColor`（外壁の色）、`ContactForm`（問い合わせ） |
 | `worker/` | 問い合わせを受け取り、メールで送る処理 |
 | `public/frames/` | 工事の流れで使う、家が分解される絵 |
 | `public/house.gz` | トップで動く3Dの家（形と、工事の順番） |
-| `public/renew/` | 3Dが使えない環境で、代わりに出すトップの絵12枚 |
+| `public/house.webp` `public/house-open.webp` | 3Dが使えない環境で、代わりに出すトップの家 |
+| `public/renew/` | 同じく、太陽光のページで代わりに出す絵 |
 | `model/` | 家の3D模型（Blender）と撮影用のプログラム |
 | `design/` `images/` `screenshots/` `scripts/` | 元になったデザイン案 |
 
@@ -74,4 +75,5 @@ Cloudflare の Email Routing を使います。独自ドメインが Cloudflare 
 - 外壁の24色と色名は仮の見本です（`src/components/WallColor.tsx`）。
 - 3D模型を撮り直すときは、`model/` の中で `pip install bpy pillow numpy` のあと `python render.py`、`python post.py` を実行します。CPUだけだと1時間ほどかかります。画像は `images/` に出るので、`src/assets/` と `public/frames/`（スマホ用は `m/`、幅720px）に写します。
 - トップの3Dの家を直すときは、`model/house.py` か `model/export3d.py` を変えて、`model/` の中で `python export3d.py` を実行します。色、光、工事の速さは `src/lib/house3d.ts` にあります。
-- 代わりの絵12枚は、`python renew.py` で撮り直します（10分ほど）。
+- トップとお問い合わせの背景は `src/assets/g-*.jpg` です。どれも生成した画像です。
+- `public/renew/` の絵は、`python renew.py` で撮り直します（10分ほど）。

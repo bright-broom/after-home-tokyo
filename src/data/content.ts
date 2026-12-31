@@ -11,13 +11,6 @@ export const nav = [
 export const lead = '太陽光・蓄電池、外壁、屋根、外構、内装、水まわり。住まいの工事と点検を承ります。';
 
 /** 分解した家に付ける名前。x,y は絵の中の位置（%） */
-/** トップの3Dの家で行う工事 */
-export const renew = [
-  { key: 'roof', name: '屋根', todo: 'ふき替える', href: '/services/#roof' },
-  { key: 'wall', name: '外壁', todo: '塗り替える', href: '/services/#wall' },
-  { key: 'solar', name: '太陽光・蓄電池', todo: '取り付ける', href: '/solar/' },
-  { key: 'garden', name: '庭まわり', todo: '整える', href: '/services/#yard' },
-] as const;
 /** 分解した家に付ける名前。at は家の中の位置（m）、up はいっしょに持ち上がる階（1=2階、2=屋根、3=太陽光） */
 export const marks = [
   { name: '太陽光・蓄電池', text: '発電と停電への備え', href: '/solar/', side: 1, at: [3.2, 6.9, 1.2], up: 3 },
