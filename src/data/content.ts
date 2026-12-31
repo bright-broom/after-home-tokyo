@@ -18,6 +18,16 @@ export const renew = [
   { key: 'solar', name: '太陽光・蓄電池', todo: '取り付ける', href: '/solar/' },
   { key: 'garden', name: '庭まわり', todo: '整える', href: '/services/#yard' },
 ] as const;
+/** 分解した家に付ける名前。at は家の中の位置（m）、up はいっしょに持ち上がる階（1=2階、2=屋根、3=太陽光） */
+export const marks = [
+  { name: '太陽光・蓄電池', text: '発電と停電への備え', href: '/solar/', side: 1, at: [3.2, 6.9, 1.2], up: 3 },
+  { name: '屋根', text: '補修、塗装、雨どい', href: '/services/#roof', side: -1, at: [-4.0, 6.2, 2.2], up: 2 },
+  { name: '外壁', text: '塗り替え、張り替え', href: '/services/#wall', side: -1, at: [-3.6, 4.3, 2.7], up: 1 },
+  { name: '内装', text: '壁紙、床、間取り', href: '/services/#room', side: 1, at: [2.6, 3.5, -0.6], up: 1 },
+  { name: '水まわり', text: 'キッチン、お風呂、浄水', href: '/services/#bath', side: 1, at: [2.9, 1.3, -0.8], up: 0 },
+  { name: '給湯・電化', text: 'エコキュート、IH', href: '/services/#heat', side: 1, at: [4.4, 1.0, -1.9], up: 0 },
+  { name: '外構・お庭', text: 'カーポート、砂利敷き', href: '/services/#yard', side: -1, at: [-6.9, 2.5, 1.5], up: 0 },
+] as const;
 /** トップの家で試せる外壁の色 */
 export const paints = [['白', '#f0efeb'], ['砂', '#d8c39d'], ['土', '#a9694a'], ['草', '#8c9a63'], ['森', '#3f6150'], ['空', '#7fabc6'], ['藍', '#2f4668'], ['炭', '#4a4f54']] as const;
 

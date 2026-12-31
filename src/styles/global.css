@@ -209,3 +209,41 @@ button, select { cursor: pointer; }
 @media print { .bar { display: none !important; } }
 .notice { position: relative; z-index: 6; padding: 8px 20px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.7; text-align: center; }
 .soon { font-size: 20px; } .paused { margin-bottom: 24px; padding: 14px 18px; background: var(--grey); font-weight: 600; line-height: 1.7; } .go .next:disabled { cursor: not-allowed; }
+
+/* トップの入口。画面いっぱいの風景に、完成した家を建てる */
+.grand { position: relative; height: max(calc(100svh - 40px), 640px); overflow: hidden; background: #26331a; color: #fff; }
+.grand picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.grand::before { content: ''; position: absolute; z-index: 1; inset: 0 0 45%; background: linear-gradient(rgb(8 28 54 / .5), rgb(8 28 54 / .2) 60%, transparent); pointer-events: none; }
+.grand .t { position: absolute; z-index: 4; pointer-events: none; left: var(--x); right: var(--x); top: calc(76px + 1.6vw); transition: opacity .5s; } .grand.open .t { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+.grand h1 { font-size: min(10.2vw, 21svh); white-space: nowrap; letter-spacing: -.07em; } .grand .t p { width: 19em; margin-top: 14px; font-size: clamp(16px, 1.25vw, 22px); line-height: 1.8; } .grand .t .btn { margin-top: 22px; pointer-events: auto; } .grand.open .t .btn { pointer-events: none; }
+.gh { position: absolute; z-index: 3; inset: 0; pointer-events: none; } .gh canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; touch-action: pan-y; cursor: grab; pointer-events: auto; } .gh.ready canvas { opacity: 1; }
+.gh .flat { position: absolute; left: 50%; bottom: 3%; height: 92%; width: auto; transform: translateX(-50%); }
+.ctl { position: absolute; left: var(--x); right: var(--x); bottom: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .ctl > * { pointer-events: auto; } .ctl .btn { min-width: 190px; } .btn.ghost { border-color: #fff; background: rgb(18 30 14 / .55); color: #fff; }
+.cols { display: flex; align-items: center; gap: 4px; margin-left: auto; } .cols p { margin-right: 10px; font-size: 15px; font-weight: 600; } .cols button { width: 40px; height: 44px; padding: 0; border: 0; } .cols button[aria-pressed='true'] { box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px var(--ink); } .cols[inert] { opacity: .4; }
+.marks { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity .3s; } .gh.open .marks { opacity: 1; transition: opacity .6s 1s; }
+.marks li { position: absolute; left: 0; top: 0; width: 0; height: 0; } .marks li::before { content: ''; position: absolute; top: 0; width: var(--len); height: 1px; background: #fff; } .marks li::after { content: ''; position: absolute; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+.marks .l::before { left: 0; } .marks .l::after { left: calc(var(--len) - 4px); } .marks .r::before { right: 0; } .marks .r::after { right: calc(var(--len) - 4px); }
+.marks a { position: absolute; top: -17px; width: 190px; color: #fff; text-decoration: none; text-shadow: 0 0 14px rgb(8 20 30 / .75), 0 1px 3px rgb(8 20 30 / .6); pointer-events: auto; } .marks .l a { right: 14px; text-align: right; } .marks .r a { left: 14px; } .marks strong { display: block; font-size: clamp(18px, 1.5vw, 26px); font-weight: 600; line-height: 34px; } .marks span { display: block; font-size: 14px; line-height: 1.5; } .marks a:hover strong { text-decoration: underline 2px; text-underline-offset: 6px; }
+body:has(.grand) .head:not(.open) { color: #fff; } body:has(.grand) .head:not(.open) :is(.cta, .menu) { background: #fff; color: var(--ink); }
+/* 最後のお問い合わせは、同じ山並みの夕暮れ */
+.end { position: relative; min-height: min(86svh, 56vw); align-content: end; background: #1d2b3a; color: #fff; overflow: hidden; } .end > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .end::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(10 24 44 / .28), rgb(10 24 44 / .1) 40%, rgb(10 20 26 / .62)); } .end > :not(img) { position: relative; z-index: 1; } .end h2 { align-self: start; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .grand { height: max(calc(100svh - 124px), 520px); } .grand picture img { height: calc(100% - 84px); object-position: 50% 100%; } .grand::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 210px; background: linear-gradient(transparent, #1f2a15 60%); }
+  .grand .t { top: 88px; } .grand h1 { font-size: min(15.4vw, 10svh); } .grand h1 span { display: block; } .grand .t p, .grand .t .btn { display: none; }
+  .ctl { bottom: 14px; gap: 8px; } .ctl .btn { flex: 1 1 40%; min-width: 0; padding: 14px 6px; font-size: 15px; } .cols { flex: 1 0 100%; margin: 0; } .cols p { display: none; } .cols button { flex: 1; width: auto; height: 34px; }
+  .intro-m { padding-bottom: 44px; } .whole .cap { right: 20px; } .gh .flat { width: 104%; height: auto; bottom: 130px; }
+  .marks a { width: 118px; top: -13px; } .marks .l a { right: auto; left: 0; text-align: left; padding-top: 3px; top: 0; } .marks .r a { left: auto; right: 0; text-align: right; top: 0; padding-top: 3px; } .marks strong { font-size: 15px; line-height: 22px; } .marks span { display: none; }
+  .end { min-height: 0; padding-top: 72px; } .end h2 { margin-bottom: 150px; }
+}
+
+/* トップの見出しと余白は、どの区画も同じ大きさ・同じ左端・同じ間隔にそろえる */
+.giant.s { font-size: clamp(38px, 5.6vw, 112px); line-height: 1.26; }
+.whole { position: relative; min-height: min(calc(100svh - 40px), 60vw); padding: calc(var(--sec) * .75) var(--x); overflow: hidden; background: #cfdde6; } .whole > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; } .whole > div { position: relative; max-width: 34em; } .whole p { width: min(31em, 100%); margin: 24px 0 14px; font-weight: 500; line-height: 2; }
+.index { padding: calc(var(--sec) * .75) 0; } .index h2 { padding-bottom: clamp(20px, 2.4vw, 40px); font-weight: 500; } .index h3 { font-size: clamp(30px, 4vw, 80px); }
+.ask { grid-template-columns: 40fr 60fr; } .tool { padding-top: calc(var(--sec) * .75); } .tool h2 { font-size: clamp(38px, 5.6vw, 112px); }
+.duo { gap: 0; background: #fff; } .duo h2 { padding-top: 26px; } .last { background: var(--pale); }
+.whole .cap { position: absolute; z-index: 2; right: var(--x); bottom: 10px; width: auto; margin: 0; color: #fff; text-shadow: 0 0 8px #000; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .giant.s, .tool h2 { font-size: min(9.6vw, 72px); } .whole { min-height: 178vw; padding-top: 56px; } .whole > img { height: 74%; top: auto; bottom: 0; object-position: 88% 100%; } .whole::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 60%; background: linear-gradient(#d6e3ec 58%, transparent); } .whole > div { z-index: 2; }
+  .ask { grid-template-columns: 1fr; row-gap: 28px; }
+}

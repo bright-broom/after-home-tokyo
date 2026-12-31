@@ -51,6 +51,7 @@ const data = { '@context': 'https://schema.org', '@graph': [org, { '@type': 'Web
     <meta property="og:title" content={full} /><meta property="og:description" content={description} />
     <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/og.jpg', Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />}
+  <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">本文へ移動</a>

@@ -13,11 +13,13 @@ def tri(o):
     n=np.array([c.vector for c in me.corner_normals]).reshape(-1,3)@np.linalg.inv(W[:3,:3]);n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-9)
     L=np.array([t.loops for t in me.loop_triangles]).reshape(-1);vi=np.array([l.vertex_index for l in me.loops])
     p=v[vi[L]];q=n[L];e.to_mesh_clear();return p[:,[0,2,1]]*[1,1,-1],q[:,[0,2,1]]*[1,1,-1]
-def put(o,part,state,ofs=(0,0,0),dl=0,m=None):
+UP={'f2':1,'f2front':1,'roof':2,'pv':3}   # 分解するときに、いっしょに持ち上がる階
+def put(o,part,state,ofs=(0,0,0),dl=0,m=None,inside=0,up=None):
     global dg
     m=m or o.data.materials[0].name;p,n=tri(o);c=(p.min(0)+p.max(0))/2
     if ofs=='grow':c[1]=p[:,1].min();ofs=(0,0,0)
-    out.setdefault((m,part,state),[]).append((p,n,c,ofs,dl))
+    if up is None:up=UP.get(o.parent.name[2:],0) if o.parent else 0
+    out.setdefault((m,part,state,up,inside),[]).append((p,n,c,ofs,dl))
 def ctr(o):
     b=[o.matrix_world@Vector(k) for k in o.bound_box];return sum(b,Vector())/8
 rnd=random.Random(3)
@@ -74,9 +76,9 @@ for o in list(C.objects):
     if g in('f1','f2','f1front','f2front'):
         # 家の中のものは外から見えないので省く
         e=[o.matrix_world@Vector(k) for k in o.bound_box];mx=max(max(abs(v.x)-X,abs(v.y)-Y) for v in e)
-        if mx<-.16-1e-3 and m not in('siding','wood','frame','glass'):continue
+        if mx<-.16-1e-3 and m not in('siding','wood','frame','glass'):put(o,'static','new',(0,0,0),0,inside=1);continue
         if m=='inner':
-            if mx>-.01:put(o,'static','new',(0,0,0),0,'plain')
+            put(o,'static','new',(0,0,0),0,'plain' if mx>-.01 else 'inner',0 if mx>-.01 else 1)
             continue
         any_(o,'static','new',(0,0,0),0);continue
     if g=='roof':any_(o,'static','new',(0,0,0),0);continue
@@ -87,11 +89,12 @@ for o in list(C.objects):
             i=int(min(5,max(0,(c.x+3.35)//1.11)));j=int(min(2,max(0,((-c.y)-.28)//.83)));put(o,'solar','new',(0,2.4,.6),.12+(j*6+i)/18*.62)
         continue
     if g=='equip':any_(o,'solar','new',(1.6,0,0),.78+max(0,min(1,(c.y+1.4)/3.6))*.18);continue
-    if o in cr:put(o,'wall','old',(0,0,0),wk(c));continue
+    if o in cr:put(o,'wall','old',(0,0,0),wk(c),up=int(c.z>Z2));continue
     if o in old:
         d=.02+(c.x+3.5)/9.6*.3
         if m=='soil':continue
         any_(o,'garden','old',(0,-1.0,0) if m=='block' else (0,-.1,0),.05 if m=='block' else d);continue
+    if s=='ground' and (m=='ply' or (m=='conc' and o.dimensions.x>12)):put(o,'static','new',(0,0,0),0,up=9);continue
     if m=='lawn':put(o,'static','new',(0,0,0),0,'turf');continue
     if o in new and m=='woody':continue
     if s=='fence':put(o,'garden','new','grow' if m=='metal' else (0,.9,0),(.30 if m=='metal' else .4+c.z/1.6*.18)+(0 if c.y>4 else .06));continue
@@ -100,11 +103,11 @@ for o in list(C.objects):
     any_(o,'static','new',(0,0,0),0)
 # まとめて詰める：位置と中心は1/2000m、法線は8bit、動きは1/200m
 buf=bytearray();meta=[]
-for(m,part,state),L in sorted(out.items()):
+for(m,part,state,up,inside),L in sorted(out.items()):
     P=np.concatenate([a[0] for a in L]);Nn=np.concatenate([a[1] for a in L]);R=np.concatenate([np.tile(np.r_[a[2],a[3],a[4]],(len(a[0]),1)) for a in L])
     A=np.hstack([np.round(P*2000),np.round(R[:,:3]*2000),np.round(Nn*127),np.round(R[:,3:6]*30),np.round(R[:,6:]*250)]).astype('i4')
     U,ix=np.unique(A,axis=0,return_inverse=True);ix=ix.reshape(-1);n=len(U)
-    rec=dict(m=m,p=PART[part],o=int(state=='old'),n=n,i=len(ix));big=n>65535
+    rec=dict(m=m,p=PART[part],o=int(state=='old'),l=up,q=inside,n=n,i=len(ix));big=n>65535
     def w_(a,t):
         while len(buf)%4:buf.append(0)
         k=len(buf);buf.extend(a.astype(t).tobytes());return k
@@ -112,4 +115,4 @@ for(m,part,state),L in sorted(out.items()):
 h=json.dumps(dict(meshes=meta,balls=balls),separators=(',',':')).encode();h+=b' '*(-len(h)%4)
 import gzip;open('../public/house.gz','wb').write(gzip.compress(struct.pack('<I',len(h))+h+buf,9))
 print('OUT',len(buf)//1024,'KB','verts',sum(r['n'] for r in meta))
-for r in meta:print('OUT',r['m'],r['p'],r['o'],r['n'])
+for r in meta:print('OUT',r['m'],r['p'],r['o'],r['l'],r['q'],r['n'])

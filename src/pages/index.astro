@@ -1,41 +1,43 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import HouseLive from '../components/HouseLive';
+import HouseGrand from '../components/HouseGrand';
 import News from '../components/News.astro';
 import Shot from '../components/Shot.astro';
 import { image } from '../lib/images';
 import { alts, flow, lead, tiles, troubles, works } from '../data/content';
 import { demoUrl } from '../data/site';
+const wide = await getImage({ src: image('g-day'), widths: [1280, 1800, 2400], width: 2400, quality: 74 }), tall = await getImage({ src: image('g-day-m'), width: 1100, quality: 72 });
 const duo = [
-  { href: '/business/', image: 'factory', alt: '屋根一面に太陽光パネルを載せた工場の模型', name: '法人のご相談', text: '産業用太陽光、系統用蓄電池、電力契約の見直し。受付は準備中です。' },
-  { href: '/land/', image: 'land', alt: '芝の土地に太陽光パネルを4列並べた発電所の模型', name: '土地の活用', text: '使っていない土地を、発電所や蓄電所の用地に。受付は準備中です。' },
+  { href: '/business/', image: 'i-factory', alt: '折板屋根に太陽光パネルを並べた工場', name: '法人のご相談', text: '産業用太陽光、系統用蓄電池、電力契約の見直し。受付は準備中です。' },
+  { href: '/land/', image: 'i-land', alt: '田畑に囲まれた土地に、太陽光パネルを4列並べた発電所', name: '土地の活用', text: '使っていない土地を、発電所や蓄電所の用地に。受付は準備中です。' },
 ];
 ---
 <Base clear>
-  <HouseLive client:load />
+  <link slot="head" rel="preload" href="/house.gz" as="fetch" crossorigin />
+  <section class="grand" aria-label="アフターホーム">
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset={tall.src} /><img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high" /></picture>
+    <div class="t"><h1 class="giant"><span>住みたい</span><span>未来を創る。</span></h1><p>{lead}</p><a class="btn inv" href="/contact/">無料で相談する</a></div>
+    <HouseGrand client:load />
+  </section>
   <div class="intro-m"><p>{lead}</p><a class="btn" href="/contact/">無料で相談する</a></div>
-  <section class="living">
-    <h2 class="giant">まとめて<br />頼めます。</h2>
-    <Image class="l1" src={image('i-living')} alt="杉板の壁とオークの床の居間。台所と食卓があり、大きな窓の外に緑の庭が見える" widths={[640, 1000, 1258]} sizes="(max-width: 760px) 92vw, 58vw" />
-    <p class="tate">外まわりも、<br />部屋の中も。</p>
-    <Image class="l2" src={image('i-wash')} alt="木のカウンターに白い洗面器を置いた、朝の洗面所" widths={[320, 578]} sizes="(max-width: 760px) 44vw, 22vw" />
-    <div class="say"><p>「屋根を直すついでに、雨どいも見てほしい」「給湯器と蓄電池を一度に替えたい」。そういうご相談を、まとめて受けています。足場を1回で済ませられるか、どこから手を付けるか、順番も一緒に考えます。</p><a class="text" href="/company/">会社案内を見る</a></div>
-    <Image class="l3" src={image('i-garden')} alt="開けた窓から見た、木のデッキと芝の庭" widths={[640, 1118]} sizes="(max-width: 760px) 80vw, 36vw" />
+  <section class="whole">
+    <Image src={image('g-home')} alt="高台に建つ、白い塗り壁と木の家。屋根に太陽光パネル、手前に木のデッキと庭、奥に街並みが見える" widths={[900, 1500, 2400]} sizes="(max-width: 760px) 230vw, 100vw" quality={74} />
+    <div><h2 class="giant s">外まわりも、<br />部屋の中も。</h2><p>「屋根を直すついでに、雨どいも見てほしい」「給湯器と蓄電池を一度に替えたい」。そういうご相談を、まとめて受けています。足場を1回で済ませられるか、どこから手を付けるか、順番も一緒に考えます。</p><a class="text" href="/company/">会社案内を見る</a></div>
     <p class="cap">イメージ写真</p>
   </section>
   <section class="index">
-    <h2 class="mid">承っている工事</h2>
+    <h2 class="giant s">承っている工事</h2>
     <ul>{tiles.map((t) => <li><a href={t.href}><h3>{t.name}</h3><p>{t.text}</p><Image src={image(t.image)} alt={alts[t.image]} widths={[640, 1000, 1500]} sizes="(max-width: 760px) 34vw, 30vw" /></a></li>)}</ul>
     <p class="cap">イメージ写真</p>
   </section>
   <section class="ask">
-    <h2 class="big">どんなことで<br />お困りですか</h2>
+    <h2 class="giant s">どんなことで<br />お困りですか</h2>
     <div><ul>{troubles.map((t) => <li><a href={t.href}><span>{t.q}</span><span>{t.name}</span></a></li>)}</ul>
       <p>ご自分で調べたい方へ　<a class="text" href="/solar/estimate/">発電の試算</a><a class="text" href="/check/">傷みの見分け方</a><a class="text" href="/visit/">訪問を受けた方へ</a></p></div>
   </section>
   <section class="tool">
-    <h2 class="giant">ご自宅を3Dにして<br />お見せします</h2>
+    <h2 class="giant s">ご自宅を3Dにして<br />お見せします</h2>
     <div class="row">
       <div><p class="lead">図面や写真をもとに、ご自宅の3Dを作成します。季節や時刻ごとの日当たり、パネルの置き方、カーポートの位置、外壁の色を、契約の前にご覧いただけます。</p><p class="small">発電量は推定値です。計算の根拠は書面でお渡しします。画面はサンプルの家（架空）です。</p><a class="btn" href={demoUrl} target="_blank" rel="noopener">3Dを動かしてみる<span class="sr">（別のタブで開く）</span></a></div>
       <a class="shotlink" href={demoUrl} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><Image src={image('p-tool')} alt="家の3Dに太陽光パネルと外構を配置し、13時の日当たりを表示した画面" widths={[640, 1000, 1600]} sizes="(max-width: 760px) 100vw, 70vw" /></a>

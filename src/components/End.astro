@@ -1,12 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import { image } from '../lib/images';
 import Tel from './Tel.astro';
 import { sitemap } from '../data/more';
 import { fullAddress, site } from '../data/site';
 ---
 <section class="end">
+  <Image src={image('g-dusk')} alt="" widths={[900, 1500, 2400]} sizes="(max-width: 760px) 190vw, 100vw" quality={74} />
   <h2 class="giant">お問い合わせ</h2>
   <p>住まいの現地調査とお見積もりは無料です。<br />資料のご請求だけでも承ります。</p>
-  <div><Tel /><a class="btn" href="/contact/">お問い合わせフォーム</a></div>
+  <div><Tel /><a class="btn inv" href="/contact/">お問い合わせフォーム</a></div>
 </section>
 <footer class="foot">
   <div><p>{site.name}<br />{fullAddress()}</p><nav aria-label="フッターメニュー">{sitemap.map((g) => <div><p>{g.title}</p>{g.links.map((n) => <a href={n.href}>{n.label}</a>)}</div>)}</nav></div>
