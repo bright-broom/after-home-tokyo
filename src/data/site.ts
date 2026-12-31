@@ -4,7 +4,7 @@
  */
 export const provisional = true;
 /** お問い合わせの受付。受け取るアドレスの確認が済んだら true にする（手順は README）。採用の応募は provisional に従う */
-export const accepting = false;
+export const accepting = true;
 
 /** 3Dシミュレーションの見本（架空の家）。from を付けると、開いた先の戻るリンクがこのサイトになる */
 export const demoUrl = 'https://energy-scenario.bright-broom.com/demo?from=after-home';

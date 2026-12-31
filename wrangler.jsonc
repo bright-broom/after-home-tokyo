@@ -1,10 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "after-home-tokyo",
+  "name": "after-home-line-test",
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
-  "routes": [{ "pattern": "after-home.bright-broom.com", "custom_domain": true }],
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "assets": {
     "directory": "./dist",
@@ -15,9 +14,6 @@
   },
   // 同じ相手からの送信を1分に5回までにする
   "ratelimits": [
-    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
-  ],
-  // お問い合わせをメールで送る。受け取るアドレスは公開しないので、管理画面のシークレット MAIL_TO に入れてある
-  "send_email": [{ "name": "MAIL" }],
-  "vars": { "MAIL_FROM": "form@bright-broom.com" }
+    { "name": "LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+  ]
 }
