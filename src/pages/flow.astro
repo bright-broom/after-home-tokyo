@@ -14,7 +14,7 @@ const care: [string, string][] = [
   <section class="title"><h1 class="giant"><span class="nb">工事の流れと</span><span class="nb">保証</span></h1><p>現地調査とお見積もりまでは無料です。</p></section>
   <section class="long"><ol>{flow.map((f, i) => <li><span class="n">{i + 1}</span><h2 class="big">{f.name}</h2><p>{f.text}</p><img src={`/frames/m/s${String(f.frame).padStart(2, '0')}.webp`} alt="" width="720" height="900" loading="lazy" decoding="async" /></li>)}</ol></section>
   <section class="split ink"><h2 class="big">保証と点検</h2><div><Rows rows={care} /></div></section>
-  <section class="split"><h2 class="big">訪問販売について</h2><div><Rows rows={visitRules} /></div></section>
+  <section class="split"><h2 class="big">訪問販売について</h2><div><Rows rows={visitRules} /><p style="margin-top: 24px"><a class="text" href="/visit/">確認の仕方、断り方、解除の方法を見る</a></p></div></section>
   <section class="more"><h2>会員向けの点検</h2><a class="text" href="/support/">点検サポートの内容を見る</a></section>
   <Faq items={flowFaq} />
 </Base>

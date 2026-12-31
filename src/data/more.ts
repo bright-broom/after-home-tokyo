@@ -2,7 +2,7 @@
 type Pair = [string, string];
 
 export const sitemap: { title: string; links: { label: string; href: string }[] }[] = [
-  { title: '住まいの工事', links: [{ label: 'サービス', href: '/services/' }, { label: '太陽光・蓄電池', href: '/solar/' }, { label: '太陽光の検討ガイド', href: '/solar/guide/' }, { label: '施工例', href: '/works/' }, { label: '工事の流れと保証', href: '/flow/' }, { label: '点検サポート', href: '/support/' }] },
+  { title: '住まいの工事', links: [{ label: 'サービス', href: '/services/' }, { label: '太陽光・蓄電池', href: '/solar/' }, { label: 'かんたん発電試算', href: '/solar/estimate/' }, { label: '太陽光の検討ガイド', href: '/solar/guide/' }, { label: '傷みの見分け方', href: '/check/' }, { label: '施工例', href: '/works/' }, { label: '工事の流れと保証', href: '/flow/' }, { label: '点検サポート', href: '/support/' }, { label: '訪問を受けた方へ', href: '/visit/' }] },
   { title: '法人・土地', links: [{ label: '法人・土地のご相談', href: '/business/' }, { label: '産業用太陽光', href: '/business/industrial-solar/' }, { label: '系統用蓄電池', href: '/business/energy-storage/' }, { label: 'Non-FIT太陽光', href: '/business/non-fit/' }, { label: '電力契約の見直し', href: '/business/power/' }, { label: '土地の活用', href: '/land/' }] },
   { title: '会社', links: [{ label: '会社案内', href: '/company/' }, { label: 'サステナビリティ', href: '/sustainability/' }, { label: 'お知らせ', href: '/news/' }, { label: '個人情報保護方針', href: '/privacy/' }] },
   { title: '募集', links: [{ label: '採用情報', href: '/recruit/' }, { label: '応募フォーム', href: '/recruit/entry/' }, { label: '代理店・協力会社', href: '/partners/' }, { label: 'お問い合わせ', href: '/contact/' }] },
@@ -11,6 +11,7 @@ export const sitemap: { title: string; links: { label: string; href: string }[] 
 export const newsKinds = ['お知らせ', 'イベント', 'メディア掲載', '貢献活動'] as const;
 /** 新しいものを上に足す。slug がアドレスになる */
 export const news: { slug: string; date: string; kind: (typeof newsKinds)[number]; title: string; body: string[] }[] = [
+  { slug: 'new-pages', date: '2026-12-31', kind: 'お知らせ', title: '発電の試算と、訪問を受けた方へのご案内を追加しました', body: ['お住まいと電気代から、太陽光発電で減る電気代の目安を計算できる「かんたん発電試算」を追加しました。', '外壁と屋根の傷みの見分け方と、訪問販売を受けたときの確認の仕方やクーリング・オフの方法をまとめたページも公開しました。', 'お問い合わせフォームに、写真と図面を添付する欄を付けました。フォームの受付は準備中です。'] },
   { slug: 'site-open', date: '2026-12-30', kind: 'お知らせ', title: 'ホームページの暫定版を公開しました', body: ['東京での開設に向けて、ホームページの暫定版を公開しました。', '電話番号や所在地など、決まっていない項目は「準備中」と表示しています。決まりしだい、このページでお知らせします。', 'お問い合わせフォームの受付も準備中です。'] },
 ];
 export const jpDate = (d: string) => d.replaceAll('-', '.');

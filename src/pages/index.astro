@@ -9,6 +9,11 @@ import Shot from '../components/Shot.astro';
 import { image } from '../lib/images';
 import { alts, flow, lead, tiles, works } from '../data/content';
 import { demoUrl } from '../data/site';
+const first = [
+  { href: '/solar/estimate/', name: 'かんたん発電試算', text: 'お住まいと電気代から、減る電気代の目安を計算します。お名前や連絡先はいりません。' },
+  { href: '/check/', name: '傷みの見分け方', text: '外壁と屋根の10の傷みを、図で見比べられます。' },
+  { href: '/visit/', name: '訪問を受けた方へ', text: '確認の仕方、断り方、クーリング・オフの期限が分かります。' },
+];
 const duo = [
   { href: '/business/', image: 'factory', alt: '屋根一面に太陽光パネルを載せた工場の模型', name: '法人のご相談', text: '産業用太陽光、系統用蓄電池、電力契約の見直し。受付は準備中です。' },
   { href: '/land/', image: 'land', alt: '芝の土地に太陽光パネルを4列並べた発電所の模型', name: '土地の活用', text: '使っていない土地を、発電所や蓄電所の用地に。受付は準備中です。' },
@@ -22,6 +27,7 @@ const duo = [
     <div class="tile-list">{tiles.map((t) => <a class:list={['tile', { w: t.wide }]} href={t.href}><div class="ph"><Image src={image(t.image)} alt={alts[t.image]} widths={[640, 1000, 1500]} sizes={`(max-width: 760px) 80vw, ${t.wide ? 58 : 38}vw`} /></div><h3>{t.name}</h3><p>{t.text}</p></a>)}</div>
   </section>
   <TroubleFinder client:visible />
+  <section class="before"><h2 class="big">ご相談の前に</h2><ul>{first.map((f) => <li><a href={f.href}><span class="mid">{f.name}</span><span>{f.text}</span></a></li>)}</ul></section>
   <Wall />
   <section class="tool">
     <h2 class="giant">工事のあとの家を、<br />3Dで確かめる。</h2>

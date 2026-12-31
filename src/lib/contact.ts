@@ -1,14 +1,23 @@
 // 問い合わせの用件、項目、確認。画面と送信側（worker）の両方で使う
 export const kinds = {
-  home: { label: '住まいの工事', ask: 'ご相談の内容をお選びください', about: 'お住まいについて', topics: ['太陽光・蓄電池', 'エコキュート・電化', '浄水・UFB', '外壁', '屋根', '外構・お庭', '点検・修理（他社施工も可）', '発電シミュレーション', '決まっていない'], fields: ['city', 'age', 'message'] },
-  business: { label: '法人のご相談', ask: 'ご関心のある内容をお選びください', about: '会社と建物について', topics: ['産業用太陽光', '系統用蓄電池', 'Non-FIT太陽光', '電力契約の見直し', '業務提携', '決まっていない'], fields: ['company', 'city', 'message'] },
-  land: { label: '土地の活用', ask: 'ご希望をお選びください', about: '土地について', topics: ['売りたい', '貸したい', '使い道を相談したい', '決まっていない'], fields: ['city', 'area', 'ground', 'message'] },
-  partner: { label: '代理店・協力会社', ask: '募集区分をお選びください', about: 'これまでのお仕事について', topics: ['個人事業主', '法人', '施工の協力会社'], fields: ['companyFree', 'city', 'message'] },
-  recruit: { label: '採用', ask: 'ご用件をお選びください', about: 'ご希望について', topics: ['応募前の相談', '求人への応募', 'その他'], fields: ['kana', 'city', 'role', 'message'] },
-  media: { label: '取材・講演', ask: 'ご用件をお選びください', about: 'ご依頼の内容', topics: ['取材・掲載', '講演・登壇', 'その他'], fields: ['company', 'theme', 'date', 'message'] },
+  home: { label: '住まいの工事', ask: 'ご相談の内容をお選びください', about: 'お住まいについて', topics: ['太陽光・蓄電池', 'エコキュート・電化', '浄水・UFB', '外壁', '屋根', '外構・お庭', '点検・修理（他社施工も可）', '発電シミュレーション', '決まっていない'], fields: ['city', 'age', 'message'], files: '写真や図面（任意）' },
+  business: { label: '法人のご相談', ask: 'ご関心のある内容をお選びください', about: '会社と建物について', topics: ['産業用太陽光', '系統用蓄電池', 'Non-FIT太陽光', '電力契約の見直し', '業務提携', '決まっていない'], fields: ['company', 'city', 'message'], files: '建物の写真や図面（任意）' },
+  land: { label: '土地の活用', ask: 'ご希望をお選びください', about: '土地について', topics: ['売りたい', '貸したい', '使い道を相談したい', '決まっていない'], fields: ['city', 'area', 'ground', 'message'], files: '土地の写真や図面（任意）' },
+  partner: { label: '代理店・協力会社', ask: '募集区分をお選びください', about: 'これまでのお仕事について', topics: ['個人事業主', '法人', '施工の協力会社'], fields: ['companyFree', 'city', 'message'], files: null },
+  recruit: { label: '採用', ask: 'ご用件をお選びください', about: 'ご希望について', topics: ['応募前の相談', '求人への応募', 'その他'], fields: ['kana', 'city', 'role', 'message'], files: null },
+  media: { label: '取材・講演', ask: 'ご用件をお選びください', about: 'ご依頼の内容', topics: ['取材・掲載', '講演・登壇', 'その他'], fields: ['company', 'theme', 'date', 'message'], files: null },
 } as const;
 export type Kind = keyof typeof kinds;
 export const isKind = (v: unknown): v is Kind => typeof v === 'string' && Object.hasOwn(kinds, v);
+
+/** 添付の上限。写真は画面側で縮めてから送る。メール1通の上限（5MiB）に収まる大きさにしている */
+export const limits = { count: 5, total: 3_000_000 };
+const heads: [string, string, number[]][] = [['image/jpeg', 'jpg', [0xff, 0xd8, 0xff]], ['image/png', 'png', [0x89, 0x50, 0x4e, 0x47]], ['application/pdf', 'pdf', [0x25, 0x50, 0x44, 0x46, 0x2d]]];
+/** 名前や拡張子ではなく、中身の先頭で種類を見分ける。受け取らない種類なら null */
+export function fileType(bytes: Uint8Array): { type: string; ext: string } | null {
+  const h = heads.find(([, , sig]) => sig.every((b, i) => bytes[i] === b));
+  return h ? { type: h[0], ext: h[1] } : null;
+}
 
 interface Field { label: string; max: number; required?: string; options?: readonly string[]; type?: string; auto?: string; long?: boolean }
 export const fields = {
@@ -33,7 +42,7 @@ export const person: FieldKey[] = ['name', 'email', 'tel'];
 export const allFields = (kind: Kind): FieldKey[] => [...kinds[kind].fields, ...person];
 
 export interface Inquiry { kind: Kind; topics: string[]; agree: boolean; values: Partial<Record<FieldKey, string>> }
-export type Errors = Partial<Record<FieldKey | 'topics' | 'agree', string>>;
+export type Errors = Partial<Record<FieldKey | 'topics' | 'agree' | 'files', string>>;
 export const empty = (kind: Kind): Inquiry => ({ kind, topics: [], agree: false, values: Object.fromEntries(allFields(kind).map((k) => [k, spec(k).options?.[0] ?? ''])) });
 
 const line = (v: unknown) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim() : '');

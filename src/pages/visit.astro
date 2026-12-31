@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Points from '../components/Points.astro';
+import Rows from '../components/Rows.astro';
+import Tel from '../components/Tel.astro';
+import CoolingOff from '../components/CoolingOff';
+import { visitRules } from '../data/content';
+import { askThem, cooling, refuse, warnings } from '../data/help';
+import { has, site } from '../data/site';
+---
+<Base title="訪問を受けた方へ" description="訪問販売を受けたときの確認の仕方、断り方、クーリング・オフの期限と方法、相談窓口をまとめました。" tone="#eef1f2">
+  <section class="title"><h1 class="giant"><span class="nb">訪問を</span><span class="nb">受けた方へ</span></h1><p>{site.name}を名乗る訪問でも、ほかの会社の訪問でもお使いいただけます。その場で決める必要はありません。</p><nav class="jumpto" aria-label="このページの内容"><a href="#ask">確認すること</a><a href="#refuse">断り方</a><a href="#cooling">契約を解除する</a><a href="#consult">相談窓口</a></nav></section>
+  <section class="split" id="real"><h2 class="big">当社の訪問か<br />確かめる</h2><div><p class="lead">{has('phone') ? '担当者の名前を控え、下の番号にお電話ください。訪問の予定があるかをお答えします。' : '確認用の電話番号は準備中です。番号を掲載するまでは、その場で契約せず、書類を預かってご家族などにご相談ください。'}</p><Tel /><h3 class="mid" style="margin: 36px 0 12px">当社の約束</h3><Rows rows={visitRules} /></div></section>
+  <section class="sec pale" id="ask"><h2 class="big">その場で確認すること</h2><Points items={askThem} /></section>
+  <section class="split" id="refuse"><h2 class="big">断り方</h2><div><Rows rows={refuse} /></div></section>
+  <section class="split ink"><h2 class="big">こう言われたら<br />一度止まる</h2><div><Rows rows={warnings} /></div></section>
+  <section class="split pale" id="cooling"><h2 class="big">契約を<br />解除する</h2><div><p class="lead" style="margin-bottom: 28px">訪問販売の契約は、期間内なら理由を問わず解除できます（クーリング・オフ）。</p><CoolingOff client:visible /><div style="margin-top: 40px"><Rows rows={cooling} /></div></div></section>
+  <section class="split" id="consult"><h2 class="big">相談窓口</h2><div><ul class="ext"><li><a href="tel:188">消費者ホットライン 188</a><p>お近くの消費生活センターにつながります。契約の前でも後でも相談できます。</p></li><li><a href="tel:%239110">警察相談専用電話 #9110</a><p>急ぎではない相談の窓口です。居座られているなど、危険を感じるときは110番に電話してください。</p></li><li><a href="https://www.no-trouble.caa.go.jp/what/doortodoorsales/" target="_blank" rel="noopener">特定商取引法ガイド（消費者庁）<span class="sr">（別のタブで開く）</span></a><p>訪問販売のルールとクーリング・オフの説明です。このページの内容もここを元にしています。</p></li></ul></div></section>
+</Base>

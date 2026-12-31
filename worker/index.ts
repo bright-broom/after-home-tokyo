@@ -1,6 +1,5 @@
-import { EmailMessage } from 'cloudflare:email';
-import { check, clean } from '../src/lib/contact.ts';
-import { compose } from './mail.ts';
+import { check, clean, fileType, kinds, limits } from '../src/lib/contact.ts';
+import { compose, type Attached } from './mail.ts';
 import { provisional } from '../src/data/site.ts';
 
 interface Env {
@@ -19,23 +18,36 @@ export default {
     if (provisional) return reply(503, { error: 'paused' });
     if (request.method !== 'POST') return reply(405, { error: 'method' });
     if (request.headers.get('origin') !== url.origin) return reply(403, { error: 'origin' });
-    if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, { error: 'type' });
+    if (!request.headers.get('content-type')?.startsWith('multipart/form-data')) return reply(415, { error: 'type' });
+    // 読み込む前に大きさで断る。申告がないものも受け取らない
+    const size = Number(request.headers.get('content-length') ?? NaN);
+    if (!(size <= limits.total + 60_000)) return reply(413, { error: 'size' });
 
-    const text = await request.text();
-    if (text.length > 20_000) return reply(413, { error: 'size' });
-    let raw: Record<string, unknown>;
-    try { raw = JSON.parse(text); } catch { return reply(400, { error: 'json' }); }
+    let raw: Record<string, unknown>, parts: File[];
+    try {
+      const form = await request.formData(), data = form.get('data');
+      if (typeof data !== 'string' || data.length > 20_000) return reply(400, { error: 'data' });
+      raw = JSON.parse(data);
+      parts = form.getAll('files').filter((f): f is File => typeof f !== 'string');
+    } catch { return reply(400, { error: 'data' }); }
     // 人には見えない欄に入力があれば機械による送信とみなし、受け取ったふりをして捨てる
     if (raw && typeof raw === 'object' && raw.website) return reply(200, { ok: true });
 
     const inquiry = clean(raw), errors = check(inquiry);
     if (Object.keys(errors).length) return reply(422, { error: 'invalid', errors });
+    if (parts.length && (!kinds[inquiry.kind].files || parts.length > limits.count || parts.reduce((n, f) => n + f.size, 0) > limits.total)) return reply(422, { error: 'invalid', errors: { files: '添付できる数か大きさを超えています。' } });
+    const files: Attached[] = [];
+    for (const f of parts) {
+      const content = await f.arrayBuffer(), kind = fileType(new Uint8Array(content, 0, Math.min(8, content.byteLength)));
+      if (!kind) return reply(422, { error: 'invalid', errors: { files: '添付できるのは、JPEG、PNG、PDFです。' } });
+      files.push({ ...kind, content });
+    }
     if (env.LIMIT && !(await env.LIMIT.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return reply(429, { error: 'busy' });
 
     // 送り先が未設定のうちは、受け付けたことにせず送れなかったと返す
     if (!env.MAIL || !env.MAIL_FROM || !env.MAIL_TO) return reply(503, { error: 'not_configured' });
     try {
-      await env.MAIL.send(new EmailMessage(env.MAIL_FROM, env.MAIL_TO, compose(inquiry, env.MAIL_FROM, env.MAIL_TO)));
+      await env.MAIL.send(compose(inquiry, env.MAIL_FROM, env.MAIL_TO, files));
       return reply(200, { ok: true });
     } catch (e) {
       console.error('mail', e instanceof Error ? e.message : e);

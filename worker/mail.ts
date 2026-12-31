@@ -1,20 +1,18 @@
 import { allFields, kinds, spec, type Inquiry } from '../src/lib/contact.ts';
 
-const b64 = (s: string) => { let o = ''; for (const c of new TextEncoder().encode(s)) o += String.fromCharCode(c); return btoa(o); };
-const fold = (s: string) => s.match(/.{1,76}/g)?.join('\r\n') ?? '';
+export interface Attached { type: string; ext: string; content: ArrayBuffer }
 
-/** 日本語の本文を持つメールを組み立てる */
-export function compose(v: Inquiry, from: string, to: string, now = new Date()): string {
+/** 担当者に届くメールを組み立てる。添付の名前は送信者の付けたものを使わず、番号に付け替える */
+export function compose(v: Inquiry, from: string, to: string, files: Attached[] = []) {
   const label = kinds[v.kind].label;
-  const body = [
+  const text = [
     'ホームページからお問い合わせがありました。', '',
     `ご用件：${label}`, `内容：${v.topics.join('、')}`, '',
     ...allFields(v.kind).map((k) => { const s = v.values[k] || '（記入なし）', name = spec(k).label.replace('（任意）', ''); return spec(k).long ? `${name}：\n${s}\n` : `${name}：${s}`; }),
+    `添付：${files.length ? `${files.length}件` : 'なし'}`,
   ].join('\n');
-  return [
-    `From: <${from}>`, `To: <${to}>`, `Reply-To: <${v.values.email}>`,
-    `Subject: =?UTF-8?B?${b64(`【${label}】ホームページ`)}?=`,
-    `Date: ${now.toUTCString().replace('GMT', '+0000')}`, `Message-ID: <${crypto.randomUUID()}@${from.split('@')[1]}>`,
-    'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', fold(b64(body)), '',
-  ].join('\r\n');
+  return {
+    from, to, replyTo: v.values.email ?? '', subject: `【${label}】ホームページ`, text,
+    attachments: files.map((f, i) => ({ disposition: 'attachment' as const, filename: `attachment-${i + 1}.${f.ext}`, type: f.type, content: f.content })),
+  };
 }

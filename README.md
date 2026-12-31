@@ -43,6 +43,8 @@ https://after-home.bright-broom.com で**暫定公開**しています。`main` 
 
 - お知らせ：`src/data/more.ts` の `news` の先頭に1件足すと、一覧、個別ページ、トップに出ます。
 - 採用の条件、代理店、法人・土地、点検サポート、検討ガイド：同じ `src/data/more.ts`
+- 傷みの見分け方、工事の日数、訪問を受けた方への案内：`src/data/help.ts`
+- 発電の試算の数字（売電の価格、電気の単価、発電量）：`src/lib/solar.ts`。売電の価格は年度ごとに変わるので、4月に `src/pages/solar/estimate.astro` の説明と合わせて見直します。
 - 問い合わせの用件と項目：`src/lib/contact.ts` の `kinds`（画面と受付側の両方に効きます）
 - 工場、土地、蓄電所、採用の絵：`model/sites.py`
 
