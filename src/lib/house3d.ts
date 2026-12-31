@@ -27,7 +27,7 @@ float fbm(vec3 p){return ns(p)*.55+ns(p*2.1)*.28+ns(p*4.3)*.17;}
 `;
 
 /** pad は、家を置かない上下の幅（見出しとボタンの分） */
-export async function createHouse(canvas: HTMLCanvasElement, small: boolean, pad: () => [number, number]): Promise<House> {
+export async function createHouse(canvas: HTMLCanvasElement, small: boolean, pad: () => [number, number], close?: { view: [number, number, number, number]; at: [number, number]; time: number }): Promise<House> {
   const res = await fetch('/house.gz');
   if (!res.ok || !res.body) throw new Error('house');
   // 配信側が解凍済みで渡すこともあるので、先頭を見て決める
@@ -115,6 +115,9 @@ float front(float u,float q){float s=clamp((vW.x+3.6+2.7-vW.z)/12.6,0.,1.);float
   const want: Record<Part, number> = { roof: 0, wall: 0, solar: 0, garden: 0 }, u: Record<Part, number> = { roof: 0, wall: 0, solar: 0, garden: 0 };
   let work: (p: Part, u: number) => void = () => {}, raf = 0, last = 0, color = '#f0efeb', painting = false, dead = false, seen = true;
   let yaw = VIEW.base[0], tilt = VIEW.base[1], near = 1, look = small ? 2.75 : VIEW.base[3], vy = 0, dy = 0, dt2 = 0, hold = 0;
+  // close は、屋根だけに寄った場面（太陽光のページ）。向きを固定し、パネルをゆっくり載せる
+  if (close) { [yaw, tilt, near, look] = close.view; }
+  const time = (p: Part) => (close && p === 'solar' ? close.time : TIME[p]);
   const focus = (): Part | null => { let b: Part | null = null; for (const p of ID) if (want[p] && u[p] > 0 && u[p] < .93) b = p; return b; };
   const apply = () => {
     ID.forEach((p, i) => { U.uP.value[i + 1] = u[p]; });
@@ -127,7 +130,7 @@ float front(float u,float q){float s=clamp((vW.x+3.6+2.7-vW.z)/12.6,0.,1.);float
     const w = canvas.clientWidth, h = canvas.clientHeight, [pt, pb] = pad(), vh = Math.max(200, h - pt - pb), a = w / vh, half = Math.tan((cam.fov * Math.PI) / 360);
     // 横長でも縦長でも、敷地全体が入る距離に置く
     const dist = Math.max((small ? 7.7 : 7.6) / (half * a), (small ? 5.4 : 6.05) / half) * near, y = yaw + dy, x = Math.max(.1, Math.min(1.1, tilt + dt2));
-    cam.aspect = a; cam.position.set(-.4 + Math.sin(y) * Math.cos(x) * dist, look + Math.sin(x) * dist, .5 + Math.cos(y) * Math.cos(x) * dist); cam.lookAt(-.4, look, .5); cam.far = dist + 60; cam.setViewOffset(w, vh, 0, -pt, w, h);
+    cam.aspect = a; const [ax, az] = close?.at ?? [-.4, .5]; cam.position.set(ax + Math.sin(y) * Math.cos(x) * dist, look + Math.sin(x) * dist, az + Math.cos(y) * Math.cos(x) * dist); cam.lookAt(ax, look, az); cam.far = dist + 60; cam.setViewOffset(w, vh, 0, -pt, w, h);
   };
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; gl.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 1.75)); gl.setSize(w, h, false); kick(); };
   const frame = (t: number) => {
@@ -136,13 +139,13 @@ float front(float u,float q){float s=clamp((vW.x+3.6+2.7-vW.z)/12.6,0.,1.);float
     for (const p of ID) {
       // 太陽光は屋根が直ってから載せ、外すときは先に外す
       const to = p === 'solar' ? (want.solar && u.roof > .97 ? 1 : 0) : p === 'roof' ? (want.roof || u.solar > 0 ? 1 : 0) : want[p];
-      if (u[p] !== to) { u[p] = to > u[p] ? Math.min(to, u[p] + d / TIME[p]) : Math.max(to, u[p] - d / (TIME[p] * .3)); work(p, u[p]); moved = true; }
+      if (u[p] !== to) { u[p] = to > u[p] ? Math.min(to, u[p] + d / time(p)) : Math.max(to, u[p] - d / (time(p) * .3)); work(p, u[p]); moved = true; }
     }
     if (painting) { U.uPaint.value = Math.min(1, U.uPaint.value + d / 1.3); moved = true; if (U.uPaint.value >= 1) { painting = false; U.uA.value.copy(U.uB.value); U.uPaint.value = 0; } }
     if (moved) { apply(); busy = true; }
     if (!hold) { dy += vy * d; vy *= Math.exp(-d * 4); if (Math.abs(vy) > .01) busy = true; }
-    const f = focus(), v = VIEW[f ?? 'base'], k = 1 - Math.exp(-d * 1.9), go = (c: number, x: number) => { const n = c + (x - c) * k; if (Math.abs(n - x) > .0008) busy = true; return n; };
-    yaw = go(yaw, v[0]); tilt = go(tilt, v[1]); near = go(near, small ? 1 : v[2]); look = go(look, small ? 2.75 : v[3]);
+    const f = focus(), v = close?.view ?? VIEW[f ?? 'base'], k = 1 - Math.exp(-d * 1.9), go = (c: number, x: number) => { const n = c + (x - c) * k; if (Math.abs(n - x) > .0008) busy = true; return n; };
+    yaw = go(yaw, v[0]); tilt = go(tilt, v[1]); near = go(near, small && !close ? 1 : v[2]); look = go(look, small && !close ? 2.75 : v[3]);
     if (f && !hold) { dy = go(dy, 0); dt2 = go(dt2, 0); }
     place(); gl.render(scene, cam); if (busy || hold) kick();
   };

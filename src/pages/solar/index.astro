@@ -1,17 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Hero from '../../components/Hero.astro';
+import RoofStage from '../../components/RoofStage';
+import SolarSentence from '../../components/SolarSentence';
 import Rows from '../../components/Rows.astro';
 import Faq from '../../components/Faq.astro';
 import { image } from '../../lib/images';
 import { solarFaq, solarPlans } from '../../data/content';
 import { demoUrl } from '../../data/site';
 ---
-<Base title="太陽光・蓄電池" description="太陽光パネルの新設・増設、蓄電池の設置と入れ替え。影のかかり方を3Dで確かめ、枚数と配置をご提案します。" tone="#eef1f2">
-  <Hero img="solar" alt="屋根に太陽光パネルを載せた住宅模型" lead="昼につくった電気を家で使い、余った分をためて、夜と停電のときに使います。"><span class="nb">太陽光・</span><span class="nb">蓄電池</span></Hero>
+<Base title="太陽光・蓄電池" description="太陽光パネルの新設・増設、蓄電池の設置と入れ替え。影のかかり方を3Dで確かめ、枚数と配置をご提案します。" clear>
+  <RoofStage client:load />
+  <SolarSentence client:visible />
   <section class="night"><div><h2 class="big">停電しても、<br />ためた電気が使えます。</h2><p>冷蔵庫や照明など、残したい場所を決めておけます。使える範囲と時間は、機種と電気の使い方によって異なります。</p></div><Image src={image('t21')} alt="夜の住宅模型。部屋の明かりがついている" widths={[640, 1000, 1700]} sizes="(max-width: 1000px) 100vw, 60vw" /></section>
-  <section class="more"><h2>電気代がどのくらい減るか</h2><p>お住まいの都県、人数、電気代から計算します。お名前や連絡先はいりません。</p><a class="btn" href="/solar/estimate/">かんたん発電試算</a></section>
   <section class="split pale"><h2 class="big">ご検討の状況に<br />合わせて</h2><div><Rows rows={solarPlans} /></div></section>
   <section class="shade">
     <Image src={image('p-shade')} alt="屋根のパネルのうち、影がかかる部分を色で示した3D画面" widths={[640, 1000, 1600]} sizes="(max-width: 1000px) 100vw, 57vw" />

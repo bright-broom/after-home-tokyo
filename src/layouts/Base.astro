@@ -56,7 +56,7 @@ const data = { '@context': 'https://schema.org', '@graph': [org, { '@type': 'Web
     <a class="skip" href="#main">本文へ移動</a>
     {provisional && <p class="notice">開設準備中の暫定版です。掲載内容は変わることがあります。</p>}
     <Header tone={tone} clear={clear} />
-    {title && !noindex && <nav class="crumbs" aria-label="現在の位置" style={`background: ${tone}`}><a href="/">トップ</a>{up && <a href={up}>{names.get(up)}</a>}<span aria-current="page">{title}</span></nav>}
+    {title && !noindex && <nav class:list={["crumbs", { over: clear }]} aria-label="現在の位置" style={clear ? undefined : `background: ${tone}`}><a href="/">トップ</a>{up && <a href={up}>{names.get(up)}</a>}<span aria-current="page">{title}</span></nav>}
     <main id="main"><slot /></main>
     {end && <End />}
     {end && <div class="bar">{tel && <a href={tel}>電話する</a>}<a href="/contact/">お問い合わせ</a></div>}
