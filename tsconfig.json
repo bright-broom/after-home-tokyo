@@ -1,5 +1,11 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "src"],
-  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react" }
+  "include": [".astro/types.d.ts", "src", "shared", "tests", "*.config.*"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "paths": { "@/*": ["./src/*"], "@shared/*": ["./shared/*"] }
+  }
 }

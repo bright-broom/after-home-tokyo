@@ -1,65 +1,77 @@
 ---
-import '@fontsource/ibm-plex-sans-jp/latin-300.css';
-import '@fontsource/ibm-plex-sans-jp/400.css';
-import '@fontsource/ibm-plex-sans-jp/500.css';
-import '@fontsource/ibm-plex-sans-jp/600.css';
-import '@fontsource/dosis/latin-600.css';
-import '../styles/global.css';
-import Header from '../components/Header.astro';
-import End from '../components/End.astro';
-import { has, info, missing, provisional, site, telHref } from '../data/site';
-import { works } from '../data/content';
-import { sitemap } from '../data/more';
+// ページ全体の枠。head、ヘッダー、フッターだけを受け持ち、中身は src/features/ の React 部品に書く
+import '../styles/index.css';
+import { Breadcrumbs } from '@/components/site/Breadcrumbs';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SiteHeader } from '@/components/site/SiteHeader';
+import { site } from '@/data/site';
+import { assertReadyForRelease } from '@/lib/release-check';
+import { breadcrumbs, fullTitle, structuredData } from '@/lib/seo';
+import { provisional } from '@shared/status';
 
-interface Props { title?: string; description?: string; tone?: string; clear?: boolean; end?: boolean; noindex?: boolean }
-const { title, description = site.description, tone = '#ffffff', clear = false, end = true, noindex = false } = Astro.props;
-const live = !provisional;
-if (live && import.meta.env.PROD) {
-  const left = [...missing(), ...(site.nameNote ? ['社名の「（仮称）」'] : []), ...(works.some((w) => w.sample) ? ['施工事例の写真と内容'] : [])];
-  if (left.length) throw new Error(`本公開のビルドを止めました。未定の項目が残っています：${left.join('、')}（src/data/ を編集してください）`);
+interface Props {
+  title?: string;
+  description?: string;
+  /** ヘッダーの背景色 */
+  tone?: string;
+  /** ヘッダーを写真の上に透明で重ねる */
+  overlay?: boolean;
+  footer?: boolean;
+  noindex?: boolean;
 }
-const full = title ? `${title} | ${site.name}` : `${site.name} | 住まいのリフォームとメンテナンス`;
-const url = new URL(Astro.url.pathname, Astro.site).href;
-const tel = telHref();
-const names = new Map(sitemap.flatMap((g) => g.links.map((l) => [l.href, l.label] as const)));
-// 検索と地図向けの会社情報。決まっている項目だけを出し、未定のものは書かない
-const org = {
-  '@type': has('address') && has('phone') ? 'HomeAndConstructionBusiness' : 'Organization',
-  '@id': new URL('/#company', Astro.site).href, name: site.name, url: new URL('/', Astro.site).href, description: site.description,
-  image: new URL('/og.jpg', Astro.site).href, areaServed: ['東京都', '群馬県'],
-  ...(has('phone') && { telephone: info('phone') }),
-  ...(has('address') && { address: { '@type': 'PostalAddress', addressCountry: 'JP', addressRegion: '東京都', addressLocality: '豊島区', streetAddress: info('address') } }),
-  ...(has('address') && has('phone') && { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' } }),
-  ...(has('founded') && { foundingDate: info('founded') }),
-};
-const seg = Astro.url.pathname.split('/').filter(Boolean), up = seg.length > 1 ? `/${seg[0]}/` : null;
-const trail = [['トップ', '/'], ...(up ? [[names.get(up) ?? '', up]] : []), ...(title ? [[title, Astro.url.pathname]] : [])];
-const data = { '@context': 'https://schema.org', '@graph': [org, { '@type': 'WebSite', name: site.name, url: org.url, inLanguage: 'ja', publisher: { '@id': org['@id'] } }, ...(title ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site).href })) }] : [])] };
+const {
+  title,
+  description = site.description,
+  tone = '#ffffff',
+  overlay = false,
+  footer = true,
+  noindex = false,
+} = Astro.props;
+const live = !provisional;
+assertReadyForRelease({ live: live && import.meta.env.PROD });
+
+const origin = Astro.site!;
+const path = Astro.url.pathname;
+const url = new URL(path, origin).href;
+const image = new URL('/og.jpg', origin).href;
 ---
+
 <!doctype html>
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{full}</title>
+    <title>{fullTitle(title)}</title>
     <meta name="description" content={description} />
     {(!live || noindex) && <meta name="robots" content="noindex" />}
     {live && !noindex && <link rel="canonical" href={url} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content={clear ? '#ffffff' : tone} />
-    <meta property="og:type" content="website" /><meta property="og:locale" content="ja_JP" /><meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={full} /><meta property="og:description" content={description} />
-    <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/og.jpg', Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />
-    {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />}
-  <slot name="head" />
+    <meta name="theme-color" content={overlay ? '#ffffff' : tone} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle(title)} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <script type="application/ld+json" is:inline set:html={structuredData(origin, path, title)} />}
+    <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">本文へ移動</a>
+    <a class="skip" href="#main">
+      本文へ移動
+    </a>
     {provisional && <p class="notice">開設準備中の暫定版です。掲載内容は変わることがあります。</p>}
-    <Header tone={tone} clear={clear} />
-    {title && !noindex && <nav class:list={["crumbs", { over: clear }]} aria-label="現在の位置" style={clear ? undefined : `background: ${tone}`}><a href="/">トップ</a>{up && <a href={up}>{names.get(up)}</a>}<span aria-current="page">{title}</span></nav>}
-    <main id="main"><slot /></main>
-    {end && <End />}
-    {end && <div class="bar">{tel && <a href={tel}>電話する</a>}<a href="/contact/">お問い合わせ</a></div>}
+    <SiteHeader path={path} tone={tone} overlay={overlay} />
+    {title && !noindex && <Breadcrumbs trail={breadcrumbs(path, title)} tone={tone} overlay={overlay} />}
+    <main id="main">
+      <slot />
+    </main>
+    {footer && <SiteFooter />}
+    <script>
+      import { setupMenu } from '@/components/site/menu';
+      setupMenu(document.querySelector<HTMLElement>('.head')!);
+    </script>
   </body>
 </html>

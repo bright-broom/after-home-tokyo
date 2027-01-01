@@ -1,16 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Points from '../components/Points.astro';
-import Rows from '../components/Rows.astro';
-import Faq from '../components/Faq.astro';
-import { landChecks, landFaq, landFlow, landWorries } from '../data/more';
+import Base from '@/layouts/Base.astro';
+import { LandPage } from '@/features/land/LandPage';
 ---
-<Base title="土地の活用" description="使っていない土地を、太陽光発電所や蓄電所の用地として売る、または貸す方法をご案内します。" tone="#eef1f2">
-  <Hero img="land" alt="芝の土地に太陽光パネルを4列並べた発電所の模型" lead="使っていない土地を、太陽光発電所や蓄電所の用地として売る、または貸す方法をご案内します。" soon="土地の受付は準備中です。"><span class="nb">土地の</span><span class="nb">活用</span></Hero>
-  <section class="split"><h2 class="big">こんな土地の<br />ご相談</h2><div><Rows rows={landWorries} /></div></section>
-  <section class="sec pale"><h2 class="big">調べること</h2><Points items={landChecks} /></section>
-  <section class="sec"><h2 class="big">ご相談からの流れ</h2><Points items={landFlow} n /></section>
-  <Faq items={landFaq} />
-  <section class="more"><h2>建てる設備について</h2><p><a class="text" href="/business/non-fit/">Non-FIT太陽光</a><a class="text" href="/business/energy-storage/">系統用蓄電池</a></p><a class="btn" href="/contact/?kind=land">土地のお問い合わせ</a></section>
+
+<Base
+  title="土地の活用"
+  description="使っていない土地を、太陽光発電所や蓄電所の用地として売る、または貸す方法をご案内します。"
+  tone="#eef1f2"
+>
+  <LandPage />
 </Base>

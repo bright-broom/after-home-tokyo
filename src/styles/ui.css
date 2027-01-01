@@ -1,0 +1,226 @@
+/* React Aria の部品（src/components/ui/）の見た目。状態は data-* 属性で分かる */
+.ui-field,
+.ui-select {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+.ui-label {
+  display: block;
+  font-weight: 600;
+}
+.ui-input,
+.ui-select-button {
+  width: 100%;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  font-size: 20px;
+  font-weight: 400;
+}
+.ui-input {
+  display: block;
+  margin-top: 4px;
+}
+textarea.ui-input {
+  height: auto;
+  padding: 12px 0;
+  line-height: 1.7;
+  resize: vertical;
+}
+.ui-input[data-invalid] {
+  border-color: #c0281c;
+}
+
+/* 選択欄 */
+.ui-select-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  text-align: left;
+}
+.ui-select-button::after {
+  content: '';
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.3em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+.ui-popover {
+  min-width: var(--trigger-width);
+  max-width: calc(100vw - 24px);
+  overflow: auto;
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgb(20 23 26 / 0.18);
+}
+.ui-listbox {
+  outline: none;
+}
+.ui-option {
+  min-height: 48px;
+  padding: 9px 18px;
+  outline-offset: -3px;
+  font-size: 18px;
+  line-height: 30px;
+  cursor: pointer;
+}
+.ui-option[data-focused] {
+  background: var(--pale);
+}
+.ui-option[data-selected] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* 単位の付いた数字、日付 */
+.ui-measure,
+.ui-date {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+.ui-measure input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+}
+.ui-segments {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  font-size: 24px;
+  white-space: pre;
+}
+.ui-segment {
+  padding: 2px;
+  line-height: 1.4;
+}
+.ui-segment[data-placeholder] {
+  color: var(--sub);
+}
+.ui-segment[data-focused] {
+  background: var(--ink);
+  color: #fff;
+  outline: none;
+}
+.ui-date button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.ui-dialog {
+  padding: 16px;
+  outline: none;
+}
+.ui-calendar header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ui-calendar h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.ui-calendar header button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+}
+.ui-calendar table {
+  border-collapse: collapse;
+}
+.ui-calendar th {
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ui-calendar td {
+  padding: 0;
+}
+.ui-day {
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+  line-height: 44px;
+  text-align: center;
+  cursor: pointer;
+  outline-offset: -3px;
+}
+.ui-day[data-hovered] {
+  background: var(--pale);
+}
+.ui-day[data-selected] {
+  background: var(--ink);
+  color: #fff;
+}
+.ui-day[data-outside-month] {
+  visibility: hidden;
+}
+
+/* チェック欄 */
+.ui-check {
+  display: flex;
+  gap: 14px;
+  cursor: pointer;
+}
+.ui-check-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+}
+.ui-check-box svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: none;
+  stroke-width: 2.5;
+}
+[data-selected] > .ui-check-box {
+  background: var(--ink);
+}
+[data-selected] > .ui-check-box svg {
+  stroke: #fff;
+}
+[data-invalid] > .ui-check-box {
+  border-color: #c0281c;
+}
+[data-focus-visible] > .ui-check-box {
+  outline: 3px solid #2f6fd6;
+  outline-offset: 3px;
+}
+
+/* 色の見本 */
+.ui-swatches button {
+  position: relative;
+}
+.ui-swatches button > span {
+  position: absolute;
+  inset: 0;
+}

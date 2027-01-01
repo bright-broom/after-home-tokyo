@@ -1,17 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
-import News from '../../components/News.astro';
-import { newsKinds } from '../../data/more';
+import Base from '@/layouts/Base.astro';
+import { news } from '@/data/news';
+import { NewsPage } from '@/features/news/NewsPage';
 ---
+
 <Base title="お知らせ" description="アフターホームからのお知らせ、イベント、メディア掲載、貢献活動。">
-  <section class="works-h"><h1 class="giant">お知らせ</h1><div class="kinds" role="group" aria-label="お知らせの種類"><button type="button" data-kind="all" aria-pressed="true">すべて</button>{newsKinds.map((k) => <button type="button" data-kind={k} aria-pressed="false">{k}</button>)}</div></section>
-  <section class="newsbox"><News /><p class="none" hidden>この種類のお知らせはまだありません。</p></section>
+  <NewsPage client:idle items={news} />
 </Base>
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.kinds button'), items = document.querySelectorAll<HTMLElement>('.news li'), none = document.querySelector<HTMLElement>('.none')!;
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    items.forEach((n) => { n.hidden = b.dataset.kind !== 'all' && n.dataset.kind !== b.dataset.kind; });
-    none.hidden = [...items].some((n) => !n.hidden);
-  }));
-</script>

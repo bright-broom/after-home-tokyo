@@ -11,13 +11,11 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*", "/contact*", "/recruit/entry*"]
+    "run_worker_first": ["/api/*", "/contact*", "/recruit/entry*"],
   },
   // 同じ相手からの送信を1分に5回までにする
-  "ratelimits": [
-    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
-  ],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   // お問い合わせをメールで送る。受け取るアドレスは公開しないので、管理画面のシークレット MAIL_TO に入れてある
   "send_email": [{ "name": "MAIL" }],
-  "vars": { "MAIL_FROM": "form@bright-broom.com" }
+  "vars": { "MAIL_FROM": "form@bright-broom.com" },
 }

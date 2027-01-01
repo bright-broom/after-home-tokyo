@@ -1,9 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { jpDate, news } from '../../data/more';
-export const getStaticPaths = () => news.map((n) => ({ params: { slug: n.slug }, props: { n } }));
-const { n } = Astro.props as { n: (typeof news)[number] };
+import Base from '@/layouts/Base.astro';
+import { news, type NewsItem } from '@/data/news';
+import { NewsArticlePage } from '@/features/news/NewsArticlePage';
+
+export const getStaticPaths = () => news.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+const { item } = Astro.props as { item: NewsItem };
 ---
-<Base title={n.title} description={n.body[0]} tone="#eef1f2">
-  <article><header class="title"><p class="when"><time datetime={n.date}>{jpDate(n.date)}</time>　{n.kind}</p><h1 class="big">{n.title}</h1></header><div class="doc">{n.body.map((p) => <p>{p}</p>)}<p style="margin-top: 40px"><a class="text" href="/news/">お知らせの一覧へ</a></p></div></article>
+
+<Base title={item.title} description={item.body[0]} tone="#eef1f2">
+  <NewsArticlePage item={item} />
 </Base>

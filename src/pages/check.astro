@@ -1,13 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
-import Rows from '../components/Rows.astro';
-import Sign from '../components/Sign.astro';
-import { days, signs } from '../data/help';
-const places = ['外壁', '屋根', '室内'] as const;
+import Base from '@/layouts/Base.astro';
+import { InspectionPage } from '@/features/inspection/InspectionPage';
 ---
-<Base title="外壁と屋根の傷みの見分け方" description="ひび割れ、目地の切れ、屋根材のずれなど、10の傷みの見分け方と急ぐ目安、工事にかかる日数の目安です。" tone="#eef1f2">
-  <section class="title"><h1 class="giant"><span class="nb">傷みの</span><span class="nb">見分け方</span></h1><p>地面と室内から見て分かるものを集めました。屋根やはしごには上がらないでください。落ちる事故が起きています。</p><nav class="jumpto" aria-label="このページの内容">{places.map((p) => <a href={`#${p}`}>{p}</a>)}<a href="#days">工事の日数</a></nav></section>
-  {places.map((p, i) => <section class:list={['sec', { pale: i % 2 }]} id={p}><h2 class="big">{p}</h2><ul class="signs">{signs.filter((s) => s.place === p).map((s) => <li><Sign id={s.id} name={s.name} /><h3>{s.name}</h3><p class:list={['urge', { soon: s.soon }]}>{s.soon ? '早めに見てもらう' : '様子を見ながら検討'}</p><p>{s.look}</p><p>{s.why}</p></li>)}</ul></section>)}
-  <section class="split ink" id="days"><h2 class="big">工事の日数の<br />目安</h2><div><p class="lead">一般的な戸建ての場合です。天候と家の状態で変わるため、実際の日数はお見積もりのときにご確認ください。</p><Rows rows={days} /></div></section>
-  <section class="more"><h2>写真を見せて相談する</h2><p>気になる場所の写真を、お問い合わせフォームに添付できます。離れた場所から1枚、近くから1枚あると状態が伝わります。</p><a class="btn" href="/contact/">写真を付けて相談する</a></section>
+
+<Base
+  title="外壁と屋根の傷みの見分け方"
+  description="ひび割れ、目地の切れ、屋根材のずれなど、10の傷みの見分け方と急ぐ目安、工事にかかる日数の目安です。"
+  tone="#eef1f2"
+>
+  <InspectionPage />
 </Base>

@@ -1,6 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from '@/layouts/Base.astro';
+import { NotFoundPage } from '@/features/not-found/NotFoundPage';
 ---
+
 <Base title="ページが見つかりません" noindex tone="#eef1f2">
-  <section class="title" style="padding-bottom: var(--sec)"><h1 class="big">ページが見つかりません</h1><p>アドレスが変わったか、入力に誤りがある可能性があります。</p><p><a class="btn" href="/">トップページへ</a></p></section>
+  <NotFoundPage />
 </Base>

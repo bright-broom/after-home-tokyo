@@ -1,5 +1,0 @@
----
-import { jpDate, news } from '../data/more';
-const { max = 99 } = Astro.props as { max?: number };
----
-<ul class="news">{news.slice(0, max).map((n) => <li data-kind={n.kind}><a href={`/news/${n.slug}/`}><time datetime={n.date}>{jpDate(n.date)}</time><span class="k">{n.kind}</span><span class="h">{n.title}</span></a></li>)}</ul>

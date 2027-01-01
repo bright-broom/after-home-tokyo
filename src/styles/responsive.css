@@ -1,0 +1,232 @@
+@media (max-width: 1240px) {
+  .head .right {
+    display: contents;
+  }
+  .head nav {
+    display: none;
+  }
+  .head .cta {
+    display: none;
+  }
+  .head .menu {
+    display: block;
+    margin-left: auto;
+  }
+  .head.open {
+    background: #fff;
+  }
+  .head.open .all {
+    flex: 1 0 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 24px 32px;
+    padding: 16px var(--x) 40px 0;
+  }
+  .head .all p {
+    font-size: 14px;
+    color: var(--sub);
+  }
+  .head .all a {
+    display: block;
+    padding: 9px 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+  .head .all a[aria-current] {
+    text-decoration: underline 2px;
+    text-underline-offset: 6px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .steps.flat7 {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 28px;
+  }
+}
+@media (max-width: 760px) {
+  .head .cta {
+    display: none;
+  }
+  .bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bar a {
+    padding: 18px 8px calc(18px + env(safe-area-inset-bottom));
+    background: #fff;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+  }
+  .bar a:last-child {
+    background: var(--ink);
+    color: #fff;
+  }
+  .bar a:only-child {
+    grid-column: 1 / -1;
+  }
+  .tiles {
+    padding: 64px 0;
+  }
+  .tiles h2 {
+    padding: 0 20px 20px;
+    margin: 0;
+  }
+  .tile-list {
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    padding: 4px 20px;
+  }
+  .tile,
+  .tile.w {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+  .tile img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .tile h3 {
+    font-size: 27px;
+  }
+  .wall .p,
+  .wall .c {
+    flex-basis: 100%;
+  }
+  .hero.near {
+    display: flex;
+  }
+  .hero.near .t {
+    display: block;
+    padding: 0;
+  }
+  .hero.near h1 {
+    padding: 28px var(--x) 0;
+  }
+  .hero.near .t p {
+    margin-top: 14px;
+    padding-right: var(--x);
+    padding-bottom: 0;
+  }
+  .hero img {
+    width: 118%;
+    max-width: none;
+    margin: 8px -9% 0;
+  }
+  .hero.near img {
+    width: 100%;
+    height: auto;
+    margin: 24px 0 0;
+  }
+  .roof {
+    height: calc(100svh - 124px);
+    min-height: 520px;
+  }
+  .roof h1 {
+    left: 18px;
+    top: 120px;
+    font-size: 21vw;
+  }
+  .roof .flat {
+    width: 120%;
+  }
+  .ask,
+  .last,
+  .end {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+  .last {
+    row-gap: 60px;
+  }
+  .ask li a {
+    display: block;
+    padding: 12px 0;
+  }
+  .ask li span {
+    display: block;
+  }
+  .end h2 {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+  .end .btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .tile-list.three .tile {
+    flex: 0 0 80%;
+  }
+  .steps.flat7 {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+  .tile-list.even .tile,
+  .tile-list.even .tile:last-child:nth-child(odd) {
+    flex: 0 0 80%;
+  }
+  .co-h img {
+    margin-top: -14px;
+  }
+  .contact {
+    min-height: 0;
+  }
+  .contact > .info {
+    gap: 24px;
+  }
+  .form {
+    min-height: 0;
+  }
+  .rows dt {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .bar {
+    display: none !important;
+  }
+}
+.notice {
+  position: relative;
+  z-index: 6;
+  padding: 8px 20px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+}
+.soon {
+  font-size: 20px;
+}
+.paused {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  background: var(--grey);
+  font-weight: 600;
+  line-height: 1.7;
+}
+.go .next:disabled {
+  cursor: not-allowed;
+}

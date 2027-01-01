@@ -1,20 +1,18 @@
 ---
-import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import Wall from '../components/Wall.astro';
-import { image } from '../lib/images';
-import { alts, services } from '../data/content';
+import Base from '@/layouts/Base.astro';
+import { ServicesPage } from '@/features/services/ServicesPage';
+import { WallColor } from '@/features/services/WallColor';
+import { optimize } from '@/lib/images';
+
+const wall = await optimize('wallcut', { widths: [800, 1500], sizes: '58vw' });
 ---
-<Base title="サービス" description="太陽光・蓄電池、エコキュート、オール浄水、外壁、屋根、外構、内装、水まわり。一か所の修理からまとめてのリフォームまで承ります。" tone="#eef1f2">
-  <section class="title"><h1 class="giant">サービス</h1><p>一か所の修理から、外まわりと部屋の中をまとめたリフォームまで承ります。</p></section>
-  {services.map((s, i) => <>
-    <section class:list={["svc", { alt: i % 2 }]} id={s.id}>
-      <div class="ph"><Image src={image(s.image)} alt={alts[s.image]} widths={[640, 1000, 1500]} sizes="(max-width: 1000px) 100vw, 50vw" /><p class="tag">イメージ写真</p></div>
-      <div class="tx">
-        <div><h2 class="big">{s.name.map((n) => <span class="nb">{n}</span>)}</h2><p>{s.text}</p></div>
-        <div><ul>{s.items.map((i) => <li>{i}</li>)}</ul><p class="small">{s.note}</p>{s.id === 'solar' && <a class="text" href="/solar/">太陽光・蓄電池のページへ</a>}{(s.id === 'wall' || s.id === 'roof') && <a class="text" href="/check/">傷みの見分け方を見る</a>}</div>
-      </div>
-    </section>
-    {s.id === 'wall' && <Wall />}
-  </>)}
+
+<Base
+  title="サービス"
+  description="太陽光・蓄電池、エコキュート、オール浄水、外壁、屋根、外構、内装、水まわり。一か所の修理からまとめてのリフォームまで承ります。"
+  tone="#eef1f2"
+>
+  <ServicesPage>
+    <WallColor slot="wallColor" client:visible picture={wall} />
+  </ServicesPage>
 </Base>

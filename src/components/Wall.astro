@@ -1,7 +1,0 @@
----
-import { getImage } from 'astro:assets';
-import WallColor from './WallColor';
-import { image } from '../lib/images';
-const r = await getImage({ src: image('wallcut'), widths: [800, 1500], sizes: '58vw' });
----
-<WallColor client:visible pic={{ src: r.src, srcSet: r.srcSet.attribute }} />

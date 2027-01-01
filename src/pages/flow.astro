@@ -1,20 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
-import Rows from '../components/Rows.astro';
-import Faq from '../components/Faq.astro';
-import { flow, flowFaq, visitRules } from '../data/content';
-import { has, info } from '../data/site';
-const care: [string, string][] = [
-  ['蓄電池の延長保証', `メーカー保証に延長保証を組み合わせます。${has('batteryWarranty') ? `保証期間は合計 ${info('batteryWarranty')} です。` : ''}機種ごとの期間と条件は、契約前に書面でお渡しします。`],
-  ['会員保証', `エコキュートの修理費用を${has('repairLimit') ? `1回 ${info('repairLimit')} まで` : '、定めた上限額まで'}負担します。${has('repairLimit') ? '' : '上限額は準備中です。'}エコキュートやIHの買い替えは会員価格でご案内します。`],
-  ['浄水のフィルター交換', '2年に一度ご案内し、交換後に水質検査を行います。'],
-];
+import Base from '@/layouts/Base.astro';
+import { FlowPage } from '@/features/flow/FlowPage';
 ---
-<Base title="工事の流れと保証" description="ご相談から定期点検までの7つの段階と、保証、訪問販売についてのお約束です。現地調査とお見積もりまでは無料です。" tone="#eef1f2">
-  <section class="title"><h1 class="giant"><span class="nb">工事の流れと</span><span class="nb">保証</span></h1><p>現地調査とお見積もりまでは無料です。</p></section>
-  <section class="long"><ol>{flow.map((f, i) => <li><span class="n">{i + 1}</span><h2 class="big">{f.name}</h2><p>{f.text}</p><img src={`/frames/m/s${String(f.frame).padStart(2, '0')}.webp`} alt="" width="720" height="900" loading="lazy" decoding="async" /></li>)}</ol></section>
-  <section class="split ink"><h2 class="big">保証と点検</h2><div><Rows rows={care} /></div></section>
-  <section class="split"><h2 class="big">訪問販売について</h2><div><Rows rows={visitRules} /><p style="margin-top: 24px"><a class="text" href="/visit/">確認の仕方、断り方、解除の方法を見る</a></p></div></section>
-  <section class="more"><h2>会員向けの点検</h2><a class="text" href="/support/">点検サポートの内容を見る</a></section>
-  <Faq items={flowFaq} />
+
+<Base
+  title="工事の流れと保証"
+  description="ご相談から定期点検までの7つの段階と、保証、訪問販売についてのお約束です。現地調査とお見積もりまでは無料です。"
+  tone="#eef1f2"
+>
+  <FlowPage />
 </Base>

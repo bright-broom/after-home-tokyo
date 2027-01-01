@@ -1,6 +1,0 @@
----
-import { Image } from 'astro:assets';
-import { image } from '../lib/images';
-const { work, sizes } = Astro.props as { work: { image: string; alt: string; sample: boolean }; sizes: string };
----
-<div class="shot"><Image src={image(work.image)} alt={work.alt} widths={[640, 1235]} sizes={sizes} />{work.sample && <span class="tag">イメージ写真</span>}</div>

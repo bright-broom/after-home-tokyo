@@ -1,18 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Hero from '../../components/Hero.astro';
-import Points from '../../components/Points.astro';
-import Rows from '../../components/Rows.astro';
-import Faq from '../../components/Faq.astro';
-import { hiring, jobs, jobTerms, recruitFaq } from '../../data/more';
+import Base from '@/layouts/Base.astro';
+import { RecruitPage } from '@/features/recruit/RecruitPage';
 ---
-<Base title="採用情報" description="営業、施工・現場管理、事務の仕事内容と、募集要項、選考の流れをご案内します。" tone="#eef1f2">
-  <Hero img="crew" alt="ヘルメットをかぶった4人の担当者が、工事をする家の前に並ぶ模型" lead="東京の新しい拠点を、はじめから一緒につくる人を探します。" soon="募集の開始は準備中です。"><span class="nb">家に長く、</span><span class="nb">関わる仕事。</span></Hero>
-  <section class="split"><h2 class="big">私たちの仕事</h2><div><p class="lead">太陽光・蓄電池、給湯、水まわり、外壁、屋根、外構の工事と点検を、住まいごとに組み合わせます。契約して終わりにせず、工事の後も同じお客様のお宅に伺います。</p></div></section>
-  <section class="sec pale" id="jobs"><h2 class="big">職種</h2><ul class="pts jobs">{jobs.map((j) => <li><h3>{j.name}</h3><p>{j.text}</p><ul>{j.items.map((i) => <li>{i}</li>)}</ul></li>)}</ul></section>
-  <section class="split" id="terms"><h2 class="big">募集要項</h2><div><Rows rows={[['勤務地', '東京都豊島区（予定）'], ...jobTerms.map((t) => [t, '準備中'] as [string, string])]} /></div></section>
-  <section class="sec ink"><h2 class="big">選考の流れ（予定）</h2><Points items={hiring} n /></section>
-  <section class="split" id="people"><h2 class="big">働く人の紹介</h2><div><p class="lead">社員のインタビューと、仕事の様子を伝える動画は準備中です。</p></div></section>
-  <Faq items={recruitFaq} />
-  <section class="more"><h2>ご応募と、応募前のご相談</h2><a class="btn" href="/recruit/entry/">応募フォーム</a></section>
+
+<Base
+  title="採用情報"
+  description="営業、施工・現場管理、事務の仕事内容と、募集要項、選考の流れをご案内します。"
+  tone="#eef1f2"
+>
+  <RecruitPage />
 </Base>
