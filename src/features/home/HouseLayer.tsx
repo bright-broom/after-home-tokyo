@@ -34,7 +34,10 @@ export function HouseLayer({
   const shape = `url(/house/${mask}.webp)`;
   return (
     <div className={`ly l-${floor}`} style={lowered(floor)}>
-      <img src={`/house/${photo}.webp`} width={photoSize.width} height={photoSize.height} alt="" />
+      <picture>
+        <source type="image/avif" srcSet={`/house/${photo}.avif`} />
+        <img src={`/house/${photo}.webp`} width={photoSize.width} height={photoSize.height} alt="" />
+      </picture>
       {mask && paint && <i style={{ backgroundColor: paint, maskImage: shape, WebkitMaskImage: shape }} />}
     </div>
   );

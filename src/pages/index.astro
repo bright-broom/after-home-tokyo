@@ -5,7 +5,7 @@ import { PhotoHouse } from '@/features/home/PhotoHouse';
 ---
 
 <Base overlay>
-  <link slot="head" rel="preload" href="/house/shut.webp" as="image" fetchpriority="high" />
+  <link slot="head" rel="preload" href="/house/shut.avif" as="image" type="image/avif" fetchpriority="high" />
   <HomePage>
     <PhotoHouse slot="house" client:load />
   </HomePage>

@@ -1,4 +1,4 @@
-import { optimize } from '@/lib/images';
+import { optimize, optimizeAvif } from '@/lib/images';
 
 interface Props {
   name: string;
@@ -7,12 +7,14 @@ interface Props {
   sizes: string;
   quality?: number;
   eager?: boolean;
+  /** より軽い AVIF も用意する。img が picture に包まれるので、直下の img を指す CSS に注意 */
+  avif?: boolean;
 }
 
 /** ビルドのときに軽い形式へ変換して出す写真。ブラウザで動く部品の中では使わない */
-export async function Photo({ name, alt, widths, sizes, quality, eager = false }: Props) {
+export async function Photo({ name, alt, widths, sizes, quality, eager = false, avif = false }: Props) {
   const picture = await optimize(name, { widths, sizes, quality });
-  return (
+  const img = (
     <img
       src={picture.src}
       srcSet={picture.srcSet}
@@ -25,5 +27,13 @@ export async function Photo({ name, alt, widths, sizes, quality, eager = false }
       fetchPriority={eager ? 'high' : undefined}
       decoding="async"
     />
+  );
+  if (!avif) return img;
+  const modern = await optimizeAvif(name, { widths, sizes });
+  return (
+    <picture>
+      <source type="image/avif" srcSet={modern.srcSet} sizes={sizes} />
+      {img}
+    </picture>
   );
 }

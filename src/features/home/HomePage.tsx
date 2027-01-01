@@ -7,17 +7,22 @@ import { news } from '@/data/news';
 import { alts } from '@/data/services';
 import { demoUrl } from '@/data/site';
 import { NewsList } from '@/features/news/NewsList';
-import { optimize } from '@/lib/images';
+import { optimize, optimizeAvif } from '@/lib/images';
 import { Pane } from './Pane';
 
 /** 入口の風景。スマホには縦長の写真を使い、その上に3Dの家（house）を重ねる */
 async function GrandEntrance({ house }: { house: ReactNode }) {
   const wide = await optimize('g-day', { widths: [1280, 1800, 2400], width: 2400, quality: 74 });
+  const wideAvif = await optimizeAvif('g-day', { widths: [1280, 1800, 2400], width: 2400 });
+  const tallAvif = await optimizeAvif('g-day-m', { width: 1100 });
+  const portrait = '(max-width: 760px), (max-aspect-ratio: 1/1)';
   const tall = await optimize('g-day-m', { width: 1100, quality: 72 });
   return (
     <section className="grand" aria-label="アフターホーム">
       <picture>
-        <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcSet={tall.src} />
+        <source media={portrait} type="image/avif" srcSet={tallAvif.src} />
+        <source media={portrait} srcSet={tall.src} />
+        <source type="image/avif" srcSet={wideAvif.srcSet} sizes="100vw" />
         <img src={wide.src} srcSet={wide.srcSet} sizes="100vw" width="2400" height="1350" alt="" fetchPriority="high" />
       </picture>
       {house}
@@ -37,6 +42,7 @@ function OtherServices() {
                 alt={alts[item.image] ?? ''}
                 widths={[500, 900, 1300]}
                 sizes="(max-width: 760px) 50vw, 25vw"
+                avif
               />
               <h2>{item.name}</h2>
               <p>{item.text}</p>
@@ -72,6 +78,7 @@ function SimulatorGuide() {
             alt="家の3Dに太陽光パネルと外構を配置し、13時の日当たりを表示した画面"
             widths={[640, 1000, 1600]}
             sizes="(max-width: 760px) 100vw, 70vw"
+            avif
           />
         </a>
       </div>

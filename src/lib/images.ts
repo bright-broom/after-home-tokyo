@@ -18,7 +18,15 @@ interface PictureOptions {
   sizes?: string;
   width?: number;
   quality?: number;
+  format?: 'avif';
 }
+
+/** AVIF の画質。WebP の 72〜76 とほぼ同じに見えて、2〜4割小さい */
+const avifQuality = 50;
+
+/** 同じ写真の AVIF 版。対応していない古いブラウザのために、picture の中で WebP と並べて使う */
+export const optimizeAvif = (name: string, options: PictureOptions = {}) =>
+  optimize(name, { ...options, format: 'avif', quality: avifQuality });
 
 /** src/assets の画像を、画面の幅に合う大きさと軽い形式に変換する。name は拡張子を除いたファイル名 */
 export async function optimize(name: string, options: PictureOptions = {}): Promise<Picture> {
