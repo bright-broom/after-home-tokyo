@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { marks, paints } from '../data/content';
+import { lead, marks, paints } from '../data/content';
 import type { House, Part } from '../lib/house3d';
 
 const parts: Part[] = ['roof', 'wall', 'solar', 'garden'];
@@ -21,7 +21,7 @@ export default function HouseGrand() {
     const place = (): [number, number, number] => {
       const w = el.clientWidth, h = el.clientHeight;
       if (tall) { const y = (h - 112) * 0.8; return [w * 0.5, y, Math.min(w / 16.8, (y - 96) / 14.6)]; }
-      const y = h * 0.765; return [w * 0.5, y, Math.min((y - 92) / 14.9, w / 21)];
+      const y = h * 0.775; return [w * 0.5, y, Math.min((y - 92) / 14.9, w / 21)];
     };
     const labels = [...el.querySelectorAll<HTMLElement>('.marks li')];
     import('../lib/house3d').then((m) => m.createHouse(canvas.current!, tall, () => [0, 0], undefined, { yaw: 0.61, tilt: tall ? 0.42 : 0.38, place, marks: marks.map((x) => ({ at: [...x.at] as [number, number, number], up: x.up })) })).then((h) => {
@@ -47,11 +47,15 @@ export default function HouseGrand() {
   }, []);
 
   return (
-    <div ref={root} className={`gh${ready ? ' ready' : ''}${open ? ' open' : ''}${flat ? ' isflat' : ''}`}>
+    <div ref={root} className={`gh${ready ? ' ready' : ''}${open ? ' open' : ''}${before ? ' before' : ''}${flat ? ' isflat' : ''}`}>
       {flat ? <img className="flat" src={open ? '/house-open.webp' : '/house.webp'} width={1600} height={1200} alt="" /> : <canvas ref={canvas} role="img" aria-label="芝の広場に建つ2階建ての家の3D。左右になぞると回ります" onPointerDown={stop} />}
       <ul className="marks" inert={!open}>{marks.map((m) => <li key={m.name} className={m.side < 0 ? 'l' : 'r'}><a href={m.href}><strong>{m.name}</strong><span>{m.text}</span></a></li>)}</ul>
-      <div className="ctl">
-        <button type="button" className="btn inv" aria-pressed={open} onClick={() => { stop(); split(!open); }}>{open ? '元に戻す' : '家を分解して見る'}</button>
+      <div className="t">
+        <h1 className="giant">住みたい未来を創る。</h1><p>{lead}</p>
+        <div className="act"><a className="btn inv" href="/contact/">無料で相談する</a><button type="button" className="btn ghost" onClick={() => { stop(); split(true); }}>家を分解して見る</button></div>
+      </div>
+      <div className="ctl" inert={!open && !before}>
+        <button type="button" className="btn inv" onClick={() => { stop(); split(!open); }}>{open ? '元に戻す' : '家を分解して見る'}</button>
         {!flat && <button type="button" className="btn ghost" aria-pressed={before} onClick={() => { stop(); const b = !before; setBefore(b); for (const k of parts) house.current?.set(k, !b, still.current); }}>{before ? '工事のあとに戻す' : '工事の前を見る'}</button>}
         {!flat && <div className="cols" role="group" aria-label="外壁の色" inert={before}><p>外壁の色</p>{paints.map(([n, c], i) => <button key={c} type="button" style={{ background: c }} aria-label={n} title={n} aria-pressed={i === color} onClick={() => { stop(); setColor(i); house.current?.paint(c); }} />)}</div>}
       </div>

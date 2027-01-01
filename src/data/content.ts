@@ -105,3 +105,18 @@ export const alts: Record<string, string> = {
   'i-panel': '住宅の屋根に並んだ太陽光パネル', 'i-heat': '外壁の横に並ぶ蓄電池とエコキュート', 'i-tap': '台所の水栓からコップに水をくむ手元', 'i-paint': '足場の上で外壁を白く塗り替える職人',
   'i-newroof': 'ふき替えた濃いグレーの金属屋根と雨どい', 'i-carport': '駐車場に設置したカーポートと横格子のフェンス', 'i-paper': '部屋の壁に白い壁紙を張る職人', 'i-kitchen': '白い扉とステンレスの天板のキッチン', 'i-bath': '木目の壁パネルと白い浴槽の浴室',
 };
+
+/** トップに大きく載せる工事。写真1枚に、言葉は1行だけ */
+export const panes = [
+  { photo: 'p-solar', tall: 'p-solar-m', alt: '緑に囲まれた白い塗り壁と木の家。黒い屋根に太陽光パネルが並ぶ', name: '太陽光・蓄電池', text: '屋根で電気をつくり、ためて、家で使います。', links: [['くわしく見る', '/solar/'], ['発電を試算する', '/solar/estimate/']] },
+  { photo: 'p-room', tall: 'p-room-m', alt: '大きな窓から庭の緑が見える、白と木のキッチンとダイニング', name: '内装・水まわり', text: 'キッチン、お風呂、洗面所、トイレ、壁紙、床、間取り。', links: [['くわしく見る', '/services/#room'], ['相談する', '/contact/']] },
+  { photo: 'g-home', at: '90% 60%', alt: '高台に建つ、白い塗り壁と木の家。手前に木のデッキと庭、奥に街並みが見える', name: '外壁・屋根', text: '塗り替え、張り替え、ふき替え、雨どいの修理。', links: [['くわしく見る', '/services/#wall'], ['傷みを見分ける', '/check/']] },
+  { photo: 'p-yard', tall: 'p-yard-m', zoom: 1.18, alt: '石のアプローチが木の玄関ドアへ続き、両側に緑が茂る玄関まわり', name: '外構・お庭', text: 'カーポート、フェンス、人工芝、砂利敷き。', links: [['くわしく見る', '/services/#yard'], ['相談する', '/contact/']] },
+] as const;
+/** 大きく載せる工事のほかに、小さく並べる案内 */
+export const others = [
+  { image: 'i-heat', name: '給湯・電化', text: 'エコキュート、IH', href: '/services/#heat' },
+  { image: 'i-tap', name: '浄水・UFB', text: '家じゅうの水を浄水', href: '/services/#water' },
+  { image: 'i-factory', name: '法人のご相談', text: '受付は準備中です', href: '/business/' },
+  { image: 'i-land', name: '土地の活用', text: '受付は準備中です', href: '/land/' },
+] as const;
