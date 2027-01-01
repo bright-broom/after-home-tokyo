@@ -24,7 +24,7 @@ const pending = {
   privacyDate: [null, '制定日'],
 } satisfies Record<string, [string | null, string]>;
 
-export type PendingKey = keyof typeof pending;
+type PendingKey = keyof typeof pending;
 export const has = (key: PendingKey) => pending[key][0] !== null;
 /** 決まっていればその値、未定なら「準備中」 */
 export const info = (key: PendingKey): string => pending[key][0] ?? '準備中';

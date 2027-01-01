@@ -1,4 +1,3 @@
-export type Point3 = [x: number, y: number, z: number];
 export type Part = 'roof' | 'wall' | 'solar' | 'garden';
 export interface House {
   set(p: Part, on: boolean, now?: boolean): void;
@@ -8,7 +7,7 @@ export interface House {
   dispose(): void;
 }
 /** 広い風景の中に置くときの指定。place は、敷地の中心を置く画面上の位置と、1mあたりの大きさ（px） */
-export interface Grand {
+interface Grand {
   yaw: number;
   tilt: number;
   place: () => [number, number, number];

@@ -1,7 +1,7 @@
 // 傷みの見分け方と工事の日数
 import type { Pair } from './types';
 
-export interface Sign {
+interface Sign {
   id: string;
   place: '外壁' | '屋根' | '室内';
   name: string;

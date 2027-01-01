@@ -1,6 +1,6 @@
 import type { Errors, Inquiry } from '@shared/inquiry';
 
-export type SubmitResult =
+type SubmitResult =
   | { status: 'sent' }
   | { status: 'invalid'; errors: Errors }
   | { status: 'busy' }

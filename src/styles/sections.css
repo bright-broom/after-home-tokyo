@@ -15,9 +15,6 @@
   min-width: 0;
   text-decoration: none;
 }
-.tile.w {
-  flex-basis: 56%;
-}
 .tile .ph {
   overflow: hidden;
   background: var(--pale);
@@ -30,13 +27,6 @@
 }
 .tile:hover img {
   transform: scale(1.035);
-}
-.tile h3 {
-  margin-top: 16px;
-  font-size: clamp(25px, 2.5vw, 46px);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.04em;
 }
 .tile p {
   margin-top: 4px;
@@ -152,11 +142,6 @@
 .steps li {
   flex: 1 0 clamp(148px, 11vw, 260px);
   min-width: 0;
-}
-.steps img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
 }
 .steps h3 {
   margin-top: 14px;
@@ -356,9 +341,6 @@
 }
 .work {
   margin-bottom: clamp(64px, 8vw, 140px);
-}
-.work[hidden] {
-  display: none;
 }
 .work .shot img {
   width: 100%;

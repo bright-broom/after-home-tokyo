@@ -41,7 +41,7 @@ const MATS: Record<string, Mat> = {
 };
 
 /** 表示用と、影用の材質 */
-export type MaterialPair = [T.MeshStandardMaterial, T.MeshDepthMaterial];
+type MaterialPair = [T.MeshStandardMaterial, T.MeshDepthMaterial];
 
 /** 家の材質を、必要になったものから作る。uniforms で工事の進み具合と外壁の色を全体に伝える */
 export function createMaterials(grand: boolean) {

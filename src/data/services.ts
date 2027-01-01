@@ -96,5 +96,4 @@ export const alts: Record<string, string> = {
   'i-carport': '駐車場に設置したカーポートと横格子のフェンス',
   'i-paper': '部屋の壁に白い壁紙を張る職人',
   'i-kitchen': '白い扉とステンレスの天板のキッチン',
-  'i-bath': '木目の壁パネルと白い浴槽の浴室',
 };

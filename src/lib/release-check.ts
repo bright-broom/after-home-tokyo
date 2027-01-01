@@ -2,7 +2,7 @@ import { works } from '@/data/works';
 import { missing, site } from '@/data/site';
 
 /** 本公開の前に埋める必要があるのに、まだ残っている項目 */
-export function unfinished(): string[] {
+function unfinished(): string[] {
   return [
     ...missing(),
     ...(site.nameNote ? ['社名の「（仮称）」'] : []),

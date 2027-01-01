@@ -3,7 +3,6 @@
   --pale: #eef1f2;
   --grey: #f4f5f6;
   --dusk: #dccac6;
-  --lamp: #e8a05c;
   --sub: #565d63;
   --x: clamp(20px, 4vw, 64px);
   --sec: clamp(72px, 9vw, 160px);
@@ -33,19 +32,13 @@ p,
 ul,
 ol,
 dl,
-dd,
-figure,
-fieldset {
+dd {
   margin: 0;
   padding: 0;
 }
 ul,
 ol {
   list-style: none;
-}
-fieldset {
-  border: 0;
-  min-width: 0;
 }
 img,
 svg {
@@ -56,13 +49,11 @@ a {
 }
 button,
 input,
-select,
 textarea {
   font: inherit;
   color: inherit;
 }
-button,
-select {
+button {
   cursor: pointer;
 }
 :focus-visible {

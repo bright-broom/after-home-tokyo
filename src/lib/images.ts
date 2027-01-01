@@ -13,7 +13,7 @@ export interface Picture {
   width: number;
   height: number;
 }
-export interface PictureOptions {
+interface PictureOptions {
   widths?: number[];
   sizes?: string;
   width?: number;

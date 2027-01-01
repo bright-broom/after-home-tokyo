@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 /** 家の部品1つ。part は動かす工事の番号、old は工事の前だけ見せるもの、up は持ち上がる階、inside は分解したときだけ見せるもの */
-export interface Piece {
+interface Piece {
   geometry: T.BufferGeometry;
   material: string;
   part: number;

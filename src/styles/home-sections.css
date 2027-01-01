@@ -162,7 +162,7 @@
   display: inline-block;
   margin: 0 0.1em;
 }
-.sentence .ui-select:first-child {
+.sentence .ui-select:first-of-type {
   margin-left: 0;
 }
 .sentence .ui-select-button {
