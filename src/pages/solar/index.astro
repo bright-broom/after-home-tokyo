@@ -10,6 +10,7 @@ import { SolarSentence } from '@/features/solar/SolarSentence';
   description="太陽光パネルの新設・増設、蓄電池の設置と入れ替え。影のかかり方を3Dで確かめ、枚数と配置をご提案します。"
   overlay
 >
+  <link slot="head" rel="preload" href="/video/sunny.webp" as="image" fetchpriority="high" />
   <SolarPage>
     <SceneVideo
       slot="sunny"

@@ -5,11 +5,26 @@ import { workKinds, works, type Work, type WorkFilter } from '@/data/works';
 import type { Picture } from '@/lib/images';
 import type { WorkPictures } from './pictures';
 
-function WorkCard({ work, picture, hidden }: { work: Work; picture: Picture; hidden: boolean }) {
+interface CardProps {
+  work: Work;
+  picture: Picture;
+  hidden: boolean;
+  /** 最初の画面に入る1枚は、後回しにせずに読む */
+  first: boolean;
+}
+
+function WorkCard({ work, picture, hidden, first }: CardProps) {
   return (
     <article className="work" hidden={hidden}>
       <div className="shot">
-        <img {...picture} sizes="100vw" alt={work.alt} loading="lazy" decoding="async" />
+        <img
+          {...picture}
+          sizes="100vw"
+          alt={work.alt}
+          loading={first ? 'eager' : 'lazy'}
+          fetchPriority={first ? 'high' : undefined}
+          decoding="async"
+        />
         {work.sample && <span className="tag">イメージ写真</span>}
       </div>
       <div className="tx">
@@ -49,8 +64,14 @@ export function WorksPage({ pictures }: { pictures: WorkPictures }) {
       </section>
       {!works.some(matches) && <p className="none">この種類の施工例は準備中です。</p>}
       <div>
-        {works.map((work) => (
-          <WorkCard key={work.image} work={work} picture={pictures[work.image]} hidden={!matches(work)} />
+        {works.map((work, i) => (
+          <WorkCard
+            first={i === 0}
+            key={work.image}
+            work={work}
+            picture={pictures[work.image]}
+            hidden={!matches(work)}
+          />
         ))}
       </div>
     </UiProvider>

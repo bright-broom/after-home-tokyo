@@ -53,6 +53,12 @@ textarea {
   font: inherit;
   color: inherit;
 }
+/* 書体にはサイトで使う字しか入っていない。お名前などで字ごとに書体が混ざらないよう、自由に書く欄は端末の書体にする */
+input:not([type='number']),
+textarea,
+.review dd {
+  font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}
 button {
   cursor: pointer;
 }

@@ -27,6 +27,7 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 | `src/lib/` | 画像の変換、SEO、本公開前の確認 |
 | `src/styles/` | CSS。`index.css` の読み込み順が優先順位になる |
 | `shared/` | 画面と Worker の両方で使うもの（入力の確認、公開の状態） |
+| `build/` | ビルドのときだけ動く処理（書体をサイトで使う字に絞る） |
 | `worker/` | 問い合わせの受付とメール、動画の配信 |
 | `public/` | 変換せずにそのまま配るもの。キャッシュの期間は `_headers` |
 | `tests/` | `.test.ts` は node、`.test.tsx` は jsdom で動く |
@@ -47,6 +48,11 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 ### React Aria
 - 入力、選択、日付、絞り込みは `src/components/ui/` の部品を使う。なければそこに足す。`react-aria-components` の見た目は `src/styles/ui.css` に、`data-*` の状態で書く。
 - ヘッダーのメニュー（`site/menu.ts`）と `Faq`（`<details>`）は、わざと React Aria にしていない。全ページで React を読み込むことになるため。
+
+### 表示の速さ
+- 日本語の書体は、ビルドのたびに `build/siteFonts.ts` が文言から使う字を集めて作る。文言を変えても手作業はいらない。太さを増やすと、全ページで1つ約110KB増える。
+- 最初の画面に入る写真は `eager`、それより下は遅延読み込みのままにする。
+- 押すまで見えない写真や動画は、見そうになってから読む（例：`usePhotoHouse` の工事の前の写真）。
 
 ### 文言と数字
 - 文言、数字、許可番号、実績を推測で作らない。未定のものは `src/data/site.ts` で `null` のままにすると「準備中」と出る。

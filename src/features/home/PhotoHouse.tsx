@@ -22,7 +22,8 @@ export function PhotoHouse() {
   // 人が押して開け閉めしたときだけ true。自動で見せる動きでは、フォーカスを動かさない
   const pressed = useRef(false);
   const [color, setColor] = useState(0);
-  const { open, before, loaded, ready, stopDemo, split, showBefore } = usePhotoHouse(root);
+  const { open, before, beforeShown, beforeWanted, loaded, ready, stopDemo, split, prepareBefore, showBefore } =
+    usePhotoHouse(root);
   const paint = color > 0 ? paints[color][1] : undefined;
 
   useEffect(() => {
@@ -48,13 +49,14 @@ export function PhotoHouse() {
   }, [open]);
   const press = (on: boolean) => {
     pressed.current = on !== open;
+    if (on) prepareBefore();
     split(on);
   };
 
   return (
     <UiProvider>
-      <div ref={root} className={classes('gh', ready && 'ready', open && 'open', before && 'before')}>
-        <div className="hp" role="img" aria-label={describe(open, before)}>
+      <div ref={root} className={classes('gh', ready && 'ready', open && 'open', beforeShown && 'before')}>
+        <div className="hp" role="img" aria-label={describe(open, beforeShown)}>
           <div className="set new">
             {loaded && (
               <>
@@ -66,7 +68,7 @@ export function PhotoHouse() {
             )}
             <HouseLayer photo="shut" floor="shut" mask="m-shut" paint={paint} />
           </div>
-          {ready && (
+          {ready && beforeWanted && (
             <div className="set old">
               <HouseLayer photo="of1" floor="f1" />
               <HouseLayer photo="of2" floor="f2" />
@@ -97,7 +99,7 @@ export function PhotoHouse() {
             </Button>
           </div>
         </div>
-        <div className="ctl" inert={!open && !before}>
+        <div className="ctl" inert={!open && !before} onPointerEnter={prepareBefore} onFocus={prepareBefore}>
           <Button ref={closer} className="btn inv" onPress={() => press(!open)}>
             {open ? '元に戻す' : '家を分解して見る'}
           </Button>

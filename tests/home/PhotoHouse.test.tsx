@@ -15,12 +15,27 @@ beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
 });
 
-test('最初は閉じた家の1枚だけを出し、読み終えてから分解と工事前の写真を足す', async () => {
+test('最初は閉じた家の1枚だけを出し、読み終えてから分解した写真を足す。工事前の写真は見そうな人にだけ読む', async () => {
   const { container } = render(<PhotoHouse />);
   expect([...container.querySelectorAll('img')].map((image) => image.getAttribute('src'))).toEqual([
     '/house/shut.webp',
   ]);
-  await vi.waitFor(() => expect(container.querySelector('.gh.ready .set.old')).toBeTruthy());
+  await vi.waitFor(() => expect(container.querySelector('.gh.ready')).toBeTruthy());
+  expect(container.querySelector('.set.old')).toBeNull();
+  await userEvent.setup().click(screen.getAllByRole('button', { name: '家を分解して見る' })[0]);
+  expect(container.querySelector('.set.old')).toBeTruthy();
+});
+test('工事前の写真を読んでいる間は、今の家を見せておく', async () => {
+  const user = userEvent.setup();
+  let finish: () => void = () => {};
+  const { container } = render(<PhotoHouse />);
+  await vi.waitFor(() => expect(container.querySelector('.gh.ready')).toBeTruthy());
+  HTMLImageElement.prototype.decode = () => new Promise((resolve) => (finish = resolve));
+  await user.click(screen.getAllByRole('button', { name: '家を分解して見る' })[0]);
+  HTMLImageElement.prototype.decode = () => Promise.resolve();
+  await user.click(screen.getByRole('button', { name: '工事の前を見る' }));
+  expect(container.querySelector('.gh.before')).toBeNull();
+  expect(finish).toBeTypeOf('function');
 });
 test('分解し、外壁の色と工事の前を切り替え、閉じると工事のあとに戻る', async () => {
   const user = userEvent.setup();

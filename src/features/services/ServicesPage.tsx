@@ -5,7 +5,7 @@ import { classes } from '@/lib/classes';
 
 type Service = (typeof services)[number];
 
-function ServiceSection({ service, flipped }: { service: Service; flipped: boolean }) {
+function ServiceSection({ service, flipped, first }: { service: Service; flipped: boolean; first: boolean }) {
   return (
     <section className={classes('svc', flipped && 'alt')} id={service.id}>
       <div className="ph">
@@ -14,6 +14,7 @@ function ServiceSection({ service, flipped }: { service: Service; flipped: boole
           alt={alts[service.image]}
           widths={[640, 1000, 1500]}
           sizes="(max-width: 1000px) 100vw, 50vw"
+          eager={first}
         />
         <p className="tag">イメージ写真</p>
       </div>
@@ -61,7 +62,7 @@ export function ServicesPage({ wallColor }: { wallColor?: ReactNode }) {
       </section>
       {services.map((service, i) => (
         <Fragment key={service.id}>
-          <ServiceSection service={service} flipped={i % 2 === 1} />
+          <ServiceSection service={service} flipped={i % 2 === 1} first={i === 0} />
           {service.id === 'wall' && wallColor}
         </Fragment>
       ))}
