@@ -1,11 +1,12 @@
 import { Fragment, type ReactNode } from 'react';
+import type { SignId } from '@/data/inspection';
 
 const wall = '#f2f0ec',
   line = '#c9c8c4',
   ink = '#14171a',
   roof = '#3b4248';
 
-const figures: Record<string, ReactNode> = {
+const figures: Record<SignId, ReactNode> = {
   chalk: (
     <>
       <path d="M52 118C88 96 126 82 176 58" stroke="#d8c9b4" strokeWidth="30" strokeLinecap="round" />
@@ -175,10 +176,10 @@ const figures: Record<string, ReactNode> = {
 };
 
 /** 下地に外壁を描く傷み。反りだけは、壁の板そのものを描くので横線を引かない */
-const onWall = ['chalk', 'crack', 'seal', 'moss', 'peel', 'warp'];
-const onSky = ['slate', 'ridge', 'gutter'];
+const onWall: SignId[] = ['chalk', 'crack', 'seal', 'moss', 'peel', 'warp'];
+const onSky: SignId[] = ['slate', 'ridge', 'gutter'];
 
-function Backdrop({ id }: { id: string }) {
+function Backdrop({ id }: { id: SignId }) {
   if (onSky.includes(id)) return <rect width="240" height="170" fill="#dfe8ee" />;
   if (!onWall.includes(id)) return null;
   return (
@@ -191,7 +192,7 @@ function Backdrop({ id }: { id: string }) {
 }
 
 /** 傷みの様子を示す小さな図。id は src/data/inspection.ts の signs と対応する */
-export function SignFigure({ id, name }: { id: string; name: string }) {
+export function SignFigure({ id, name }: { id: SignId; name: string }) {
   return (
     <svg viewBox="0 0 240 170" role="img" aria-label={`${name}様子の図`}>
       <Backdrop id={id} />

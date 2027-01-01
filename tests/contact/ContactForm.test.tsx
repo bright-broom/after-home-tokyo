@@ -136,3 +136,48 @@ test('用件を選び直すと、選択肢が入れ替わる', async () => {
   await user.click(screen.getByRole('option', { name: '土地の活用' }));
   expect(screen.getByRole('checkbox', { name: '貸したい' })).toBeTruthy();
 });
+
+test('誤りを1つずつ直している間、入力中の欄からカーソルが動かない', async () => {
+  const user = setup();
+  await user.click(screen.getByRole('checkbox', { name: '屋根' }));
+  await user.click(button('次へ'));
+  await user.type(screen.getByRole('textbox', { name: '市区町村' }), '豊島区');
+  await user.click(button('次へ'));
+  await user.click(button('確認へ進む'));
+  const name = screen.getByRole<HTMLInputElement>('textbox', { name: 'お名前' });
+  await waitFor(() => expect(document.activeElement).toBe(name));
+  await user.keyboard('sample');
+  expect(name.value).toBe('sample');
+  expect(document.activeElement).toBe(name);
+  // もう一度進もうとしたら、残っている誤りへ移る
+  await user.click(button('確認へ進む'));
+  await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'メールアドレス' })));
+});
+
+test('添付を読み込んでいる間は、戻ることも外すこともできない', async () => {
+  const pdf = (name: string) => new File(['%PDF-1.7'], name, { type: 'application/pdf' });
+  const user = setup();
+  await user.click(screen.getByRole('checkbox', { name: '屋根' }));
+  await user.click(button('次へ'));
+  const input = document.querySelector<HTMLInputElement>('input[type=file]')!;
+  await user.upload(input, pdf('a.pdf'));
+  const remove = await screen.findByRole<HTMLButtonElement>('button', { name: 'a.pdfを外す' });
+  await waitFor(() => expect(remove.disabled).toBe(false));
+  // 読み終わらないファイル
+  const slow = pdf('b.pdf');
+  slow.slice = () => ({ arrayBuffer: () => new Promise(() => {}) }) as unknown as Blob;
+  await user.upload(input, slow);
+  expect(remove.disabled).toBe(true);
+  expect((button('戻る') as HTMLButtonElement).disabled).toBe(true);
+});
+
+test('読めないファイルを選んでも止まらず、理由を伝える', async () => {
+  const user = setup();
+  await user.click(screen.getByRole('checkbox', { name: '屋根' }));
+  await user.click(button('次へ'));
+  const broken = new File(['x'], 'broken.jpg', { type: 'image/jpeg' });
+  broken.slice = () => ({ arrayBuffer: () => Promise.reject(new Error('NotReadable')) }) as unknown as Blob;
+  await user.upload(document.querySelector<HTMLInputElement>('input[type=file]')!, broken);
+  expect(await screen.findByText(/broken.jpg は読み込めませんでした/)).toBeTruthy();
+  expect((button('次へ') as HTMLButtonElement).disabled).toBe(false);
+});

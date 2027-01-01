@@ -10,6 +10,12 @@ function unfinished(): string[] {
   ];
 }
 
+/** 受付中は「送信されません」という個人情報保護方針の案内を出せないので、制定日が決まるまで受付を始めさせない */
+export function assertReadyToAccept({ accepting, privacyDated }: { accepting: boolean; privacyDated: boolean }) {
+  if (accepting && !privacyDated)
+    throw new Error('お問い合わせの受付を始めるには、src/data/site.ts の privacyDate（方針の制定日）を入れてください');
+}
+
 /** 本公開のビルドで未定の項目が残っていたら止める */
 export function assertReadyForRelease({ live, left = unfinished() }: { live: boolean; left?: string[] }) {
   if (live && left.length)

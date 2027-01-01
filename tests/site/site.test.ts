@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { assertReadyForRelease } from '@/lib/release-check';
+import { assertReadyForRelease, assertReadyToAccept } from '@/lib/release-check';
 import { breadcrumbs, structuredData } from '@/lib/seo';
 
 describe('本公開の前の確認', () => {
@@ -8,6 +8,12 @@ describe('本公開の前の確認', () => {
   test('残っていなければ通す', () => expect(() => assertReadyForRelease({ live: true, left: [] })).not.toThrow());
   test('暫定公開中は止めない', () =>
     expect(() => assertReadyForRelease({ live: false, left: ['代表者名'] })).not.toThrow());
+});
+
+test('方針の制定日が決まるまで、問い合わせの受付は始められない', () => {
+  expect(() => assertReadyToAccept({ accepting: true, privacyDated: false })).toThrow('privacyDate');
+  expect(() => assertReadyToAccept({ accepting: true, privacyDated: true })).not.toThrow();
+  expect(() => assertReadyToAccept({ accepting: false, privacyDated: false })).not.toThrow();
 });
 
 describe('パンくず', () => {

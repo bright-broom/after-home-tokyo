@@ -36,3 +36,29 @@ test('分解し、外壁の色と工事の前を切り替え、閉じると工�
   await user.click(screen.getByRole('button', { name: '元に戻す' }));
   expect(container.querySelector('.gh')?.className).toBe('gh ready');
 });
+test('キーボードで分解しても、押す場所を見失わない', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<PhotoHouse />);
+  await vi.waitFor(() => expect(container.querySelector('.gh.ready')).toBeTruthy());
+  const opener = container.querySelector<HTMLElement>('.act button')!;
+  opener.focus();
+  await user.keyboard('{Enter}');
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: '元に戻す' }));
+  await user.keyboard('{Enter}');
+  expect(document.activeElement).toBe(opener);
+});
+test('閉じたあと遅れて現れるボタンにも、フォーカスを移す', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<PhotoHouse />);
+  await vi.waitFor(() => expect(container.querySelector('.gh.ready')).toBeTruthy());
+  const opener = container.querySelector<HTMLElement>('.act button')!;
+  await user.click(opener);
+  const closer = screen.getByRole('button', { name: '元に戻す' });
+  // 隠れている間は、ブラウザがフォーカスを受け付けない
+  const focus = vi.spyOn(opener, 'focus').mockImplementationOnce(() => {});
+  await user.keyboard('{Enter}');
+  closer.blur();
+  expect(document.activeElement).toBe(document.body);
+  await vi.waitFor(() => expect(document.activeElement).toBe(opener), { timeout: 2000 });
+  focus.mockRestore();
+});

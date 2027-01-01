@@ -29,8 +29,11 @@ export function SceneVideo({ name, label }: { name: string; label: string }) {
     const element = video.current!;
     if (!wanted || !seen) return element.pause();
     let timer = 0;
-    // 省電力の設定などで自動再生を断られたら、止めた状態にそろえる
-    const play = () => void element.play().catch(() => setWanted(false));
+    const play = () =>
+      void element.play().catch((error: DOMException) => {
+        // 省電力の設定などで断られたときだけ、止めた状態にそろえる。読み込み中に画面の外へ出たとき（AbortError）は、戻ればまた動かす
+        if (error.name === 'NotAllowedError') setWanted(false);
+      });
     const again = () => {
       timer = window.setTimeout(play, REST);
     };

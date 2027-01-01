@@ -27,7 +27,8 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 | `src/lib/` | 画像の変換、SEO、本公開前の確認 |
 | `src/styles/` | CSS。`index.css` の読み込み順が優先順位になる |
 | `shared/` | 画面と Worker の両方で使うもの（入力の確認、公開の状態） |
-| `worker/` | 問い合わせの受付とメール |
+| `worker/` | 問い合わせの受付とメール、動画の配信 |
+| `public/` | 変換せずにそのまま配るもの。キャッシュの期間は `_headers` |
 | `tests/` | `.test.ts` は node、`.test.tsx` は jsdom で動く |
 | `assets-src/` | 素材の元データ。サイトからは読み込まない |
 | `docs/` | 設計の記録と画面の記録 |
@@ -50,7 +51,7 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 ### 文言と数字
 - 文言、数字、許可番号、実績を推測で作らない。未定のものは `src/data/site.ts` で `null` のままにすると「準備中」と出る。
 - 施工例の `sample: true` は生成画像の印。本物に替えるまで外さない。
-- 発電の計算（`src/features/solar/calculateSolar.ts`）を変えたら、`EstimatePage.tsx` の説明と試験も直す。
+- 発電の計算（`src/features/solar/calculateSolar.ts`）を変えたら試験も直す。`EstimatePage.tsx` の説明には単価と価格が自動で入るが、割合と年度は手で直す。
 - クーリング・オフや訪問販売の説明は法律に関わる。根拠を確かめずに変えない。
 
 ### 問い合わせと公開

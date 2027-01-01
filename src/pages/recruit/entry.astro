@@ -3,7 +3,7 @@ import Base from '@/layouts/Base.astro';
 import { has, info } from '@/data/site';
 import { ContactForm } from '@/features/contact/ContactForm';
 import { EntryPage } from '@/features/recruit/EntryPage';
-import { provisional } from '@shared/status';
+import { recruiting } from '@shared/status';
 ---
 
 <Base title="応募フォーム" description="採用へのご応募と、応募前のご相談はこちらから。" tone="#dccac6" footer={false}>
@@ -12,7 +12,7 @@ import { provisional } from '@shared/status';
       slot="form"
       client:load
       fixed="recruit"
-      paused={provisional}
+      paused={!recruiting}
       phone={has('phone') ? info('phone') : null}
     />
   </EntryPage>

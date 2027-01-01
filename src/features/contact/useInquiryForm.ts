@@ -29,6 +29,8 @@ export function useInquiryForm({ phone, paused, fixed }: FormOptions) {
   const [inquiry, setInquiry] = useState<Inquiry>(() => empty(fixed ?? 'home'));
   const [step, setStep] = useState<number>(steps.topics);
   const [errors, setErrors] = useState<Errors>({});
+  // 誤りが見つかった回数。入力中に動かないよう、フォーカスは errors ではなくこれが増えたときだけ移す
+  const [rejections, setRejections] = useState(0);
   const [files, setFiles] = useState<File[]>([]);
   const [website, setWebsite] = useState('');
   const [failure, setFailure] = useState('');
@@ -51,22 +53,28 @@ export function useInquiryForm({ phone, paused, fixed }: FormOptions) {
     setStep(target);
   };
 
+  const reject = (found: Errors) => {
+    setErrors(found);
+    setRejections((count) => count + 1);
+  };
+
   const chooseKind = (kind: Kind) => {
     setInquiry(empty(kind));
     setFiles([]);
     setErrors({});
   };
   const setTopics = (topics: string[]) => {
-    setInquiry({ ...inquiry, topics });
+    setInquiry((now) => ({ ...now, topics }));
     setErrors({});
   };
   const setAgree = (agree: boolean) => {
-    setInquiry({ ...inquiry, agree });
+    setInquiry((now) => ({ ...now, agree }));
     setErrors({});
   };
   const setValue = (key: FieldKey, value: string) => {
-    setInquiry({ ...inquiry, values: { ...inquiry.values, [key]: value } });
-    if (errors[key]) setErrors({ ...errors, [key]: undefined });
+    // 自動入力は複数の欄を続けて変えるので、直前の値に重ねる
+    setInquiry((now) => ({ ...now, values: { ...now.values, [key]: value } }));
+    setErrors((now) => (now[key] ? { ...now, [key]: undefined } : now));
   };
 
   async function addFiles(picked: File[]) {
@@ -74,7 +82,7 @@ export function useInquiryForm({ phone, paused, fixed }: FormOptions) {
     setReading(true);
     const result = await addAttachments(files, picked);
     setFiles(result.files);
-    setErrors(result.message ? { files: result.message } : {});
+    setErrors((now) => ({ ...now, files: result.message }));
     setReading(false);
   }
   const removeFile = (index: number) => setFiles(files.filter((_, i) => i !== index));
@@ -91,7 +99,7 @@ export function useInquiryForm({ phone, paused, fixed }: FormOptions) {
     else if (result.status === 'invalid') {
       const first = stepKeys(inquiry.kind).findIndex((keys) => keys.some((key) => result.errors[key]));
       setStep(Math.max(0, first));
-      setErrors(result.errors);
+      reject(result.errors);
     } else setFailure(failureMessage(result.status, phone));
   }
 
@@ -100,7 +108,7 @@ export function useInquiryForm({ phone, paused, fixed }: FormOptions) {
     const all = check(clean(inquiry));
     const keys = stepKeys(inquiry.kind)[step].filter((key) => all[key]);
     const here: Errors = Object.fromEntries(keys.map((key) => [key, all[key]]));
-    if (Object.keys(here).length) setErrors(here);
+    if (keys.length) reject(here);
     else if (step < steps.review) goTo(step + 1);
     else await send();
   }
@@ -109,6 +117,7 @@ export function useInquiryForm({ phone, paused, fixed }: FormOptions) {
     inquiry,
     step,
     errors,
+    rejections,
     files,
     website,
     failure,

@@ -3,16 +3,19 @@ import { ExternalLink } from '@/components/ExternalLink';
 import { Rows } from '@/components/Rows';
 import { demoUrl } from '@/data/site';
 import type { Pair } from '@/data/types';
+import { areas, price } from './calculateSolar';
 
-/** 計算の前提。calculateSolar.ts の数字を変えたら、ここの説明も合わせる */
+const number = (value: number) => value.toLocaleString('ja-JP');
+
+/** 計算の前提。発電量、単価、価格は calculateSolar.ts から入る。割合や年度を変えたら、ここの文も直す */
 const basis: Pair[] = [
   [
     '発電量',
-    '1kWあたりの年間発電量に容量を掛けます。県庁所在地の値を使い、東京都は1,134kWh、群馬県は1,240kWhです（環境省、南向きの場合）。',
+    `1kWあたりの年間発電量に容量を掛けます。県庁所在地の値を使い、東京都は${number(areas.東京都)}kWh、群馬県は${number(areas.群馬県)}kWhです（環境省、南向きの場合）。`,
   ],
   [
     '使っている電気',
-    '電気代を1kWhあたり31円で割って求めます（全国家庭電気製品公正取引協議会の目安単価、税込）。電気代の平均は、総務省の家計調査（2025年）です。',
+    `電気代を1kWhあたり${price.buy}円で割って求めます（全国家庭電気製品公正取引協議会の目安単価、税込）。電気代の平均は、総務省の家計調査（2025年）です。`,
   ],
   [
     '家で使う分',
@@ -20,7 +23,7 @@ const basis: Pair[] = [
   ],
   [
     '売電の価格',
-    '2026年度に国の認定を受けた住宅用（10kW未満）の価格です。1〜4年目は1kWhあたり24円、5〜10年目は8.3円です。11年目からは契約先によって変わります。',
+    `2026年度に国の認定を受けた住宅用（10kW未満）の価格です。1〜4年目は1kWhあたり${price.sellFirst}円、5〜10年目は${price.sellLater}円です。11年目からは契約先によって変わります。`,
   ],
   [
     '含めていないもの',

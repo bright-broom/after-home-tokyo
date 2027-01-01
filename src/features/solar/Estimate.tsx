@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NumberInput } from '@/components/ui/NumberInput';
 import { SelectField } from '@/components/ui/SelectField';
 import { UiProvider } from '@/components/ui/UiProvider';
-import { bills, estimate, type Area, type People, type Result } from './calculateSolar';
+import { bills, estimate, maxBill, type Area, type People, type Result } from './calculateSolar';
 import { areaOptions, batteryOptions, capacityOptions, peopleOptions, round } from './options';
 
 const yen = (value: number) => `約${round(value, 1000)}円`;
@@ -40,6 +40,8 @@ export function Estimate() {
   const [kw, setKw] = useState('4');
   const [battery, setBattery] = useState('0');
   const result = estimate({ area, bill: bill === '' ? NaN : Number(bill), kw: Number(kw), battery: Number(battery) });
+  const askBill =
+    Number(bill) > maxBill ? `${maxBill.toLocaleString('ja-JP')}円までで入れてください` : '電気代を入れてください';
   const choosePeople = (next: People) => {
     setPeople(next);
     setBill(String(bills[next]));
@@ -54,7 +56,7 @@ export function Estimate() {
             label="1か月の電気代"
             unit="円"
             min={1}
-            max={200000}
+            max={maxBill}
             value={bill}
             onChange={setBill}
             hint="人数を選ぶと平均の金額が入ります。1年の平均に直してください。"
@@ -68,7 +70,7 @@ export function Estimate() {
           />
         </div>
         <div className="out" role="status">
-          {result ? <Breakdown result={result} /> : <p className="v">電気代を入れてください</p>}
+          {result ? <Breakdown result={result} /> : <p className="v">{askBill}</p>}
           <p className="s">
             設備の費用は引いていません。南向きで影がない屋根の推定値で、金額を保証するものではありません。
           </p>

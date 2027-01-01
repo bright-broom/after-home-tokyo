@@ -4,10 +4,10 @@ import '../styles/index.css';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
-import { site } from '@/data/site';
-import { assertReadyForRelease } from '@/lib/release-check';
+import { has, site } from '@/data/site';
+import { assertReadyForRelease, assertReadyToAccept } from '@/lib/release-check';
 import { breadcrumbs, fullTitle, structuredData } from '@/lib/seo';
-import { provisional } from '@shared/status';
+import { accepting, provisional } from '@shared/status';
 
 interface Props {
   title?: string;
@@ -29,6 +29,7 @@ const {
 } = Astro.props;
 const live = !provisional;
 assertReadyForRelease({ live: live && import.meta.env.PROD });
+assertReadyToAccept({ accepting, privacyDated: has('privacyDate') });
 
 const origin = Astro.site!;
 const path = Astro.url.pathname;

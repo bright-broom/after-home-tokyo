@@ -1,12 +1,9 @@
 import { useState } from 'react';
 import { KindFilter } from '@/components/ui/KindFilter';
 import { UiProvider } from '@/components/ui/UiProvider';
-import { workKinds, works } from '@/data/works';
+import { workKinds, works, type Work, type WorkFilter } from '@/data/works';
 import type { Picture } from '@/lib/images';
 import type { WorkPictures } from './pictures';
-
-type Work = (typeof works)[number];
-type Filter = (typeof workKinds)[number][0];
 
 function WorkCard({ work, picture, hidden }: { work: Work; picture: Picture; hidden: boolean }) {
   return (
@@ -37,7 +34,7 @@ function WorkCard({ work, picture, hidden }: { work: Work; picture: Picture; hid
 
 /** 施工例の一覧。種類で絞り込む */
 export function WorksPage({ pictures }: { pictures: WorkPictures }) {
-  const [kind, setKind] = useState<Filter>('all');
+  const [kind, setKind] = useState<WorkFilter>('all');
   const matches = (work: Work) => kind === 'all' || work.kind === kind;
   return (
     <UiProvider>

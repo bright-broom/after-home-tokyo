@@ -17,6 +17,10 @@ const describe = (open: boolean, before: boolean) => {
 /** 風景の中に建つ、写真の家。分解して中を見る、工事の前と見比べる、外壁の色を変える */
 export function PhotoHouse() {
   const root = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const closer = useRef<HTMLButtonElement>(null);
+  // 人が押して開け閉めしたときだけ true。自動で見せる動きでは、フォーカスを動かさない
+  const pressed = useRef(false);
   const [color, setColor] = useState(0);
   const { open, before, loaded, ready, stopDemo, split, showBefore } = usePhotoHouse(root);
   const paint = color > 0 ? paints[color][1] : undefined;
@@ -27,6 +31,25 @@ export function PhotoHouse() {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
+
+  // 押したボタンは開け閉めで隠れるので、代わりに出るボタンへフォーカスを移す
+  useEffect(() => {
+    if (!pressed.current) return;
+    pressed.current = false;
+    const target = (open ? closer : opener).current;
+    const focus = () => target?.focus({ preventScroll: true });
+    focus();
+    if (document.activeElement === target) return;
+    // 閉じたときの言葉とボタンは遅れて現れ（home.css の visibility）、それまではフォーカスを受け取れない
+    const timer = setTimeout(() => {
+      if (document.activeElement === document.body) focus();
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [open]);
+  const press = (on: boolean) => {
+    pressed.current = on !== open;
+    split(on);
+  };
 
   return (
     <UiProvider>
@@ -69,13 +92,13 @@ export function PhotoHouse() {
             <a className="btn inv" href="/contact/">
               無料で相談する
             </a>
-            <Button className="btn ghost" onPress={() => split(true)}>
+            <Button ref={opener} className="btn ghost" onPress={() => press(true)}>
               家を分解して見る
             </Button>
           </div>
         </div>
         <div className="ctl" inert={!open && !before}>
-          <Button className="btn inv" onPress={() => split(!open)}>
+          <Button ref={closer} className="btn inv" onPress={() => press(!open)}>
             {open ? '元に戻す' : '家を分解して見る'}
           </Button>
           <ToggleButton className="btn ghost" isSelected={before} onChange={showBefore}>

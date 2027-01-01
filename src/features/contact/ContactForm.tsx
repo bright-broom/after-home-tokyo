@@ -30,7 +30,7 @@ const Trap = ({ form }: { form: InquiryForm }) => (
 /** お問い合わせと応募のフォーム。fixed を渡すと用件を固定し、paused の間は送信しない */
 export function ContactForm(options: FormOptions) {
   const form = useInquiryForm(options);
-  const { step, errors, paused, fixed } = form;
+  const { step, rejections, paused, fixed } = form;
   const root = useRef<HTMLFormElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const shownStep = useRef(step);
@@ -43,9 +43,8 @@ export function ContactForm(options: FormOptions) {
     title.current?.scrollIntoView({ block: 'center' });
   }, [step]);
   useEffect(() => {
-    if (Object.values(errors).some(Boolean))
-      root.current?.querySelector<HTMLElement>(':is(input, textarea)[aria-invalid=true]')?.focus();
-  }, [errors]);
+    if (rejections > 0) root.current?.querySelector<HTMLElement>(':is(input, textarea)[aria-invalid=true]')?.focus();
+  }, [rejections]);
 
   if (step === steps.done)
     return (
@@ -84,7 +83,7 @@ export function ContactForm(options: FormOptions) {
         )}
         <div className="go">
           {step > 0 && (
-            <Button onPress={form.back} isDisabled={form.sending}>
+            <Button onPress={form.back} isDisabled={form.sending || form.reading}>
               戻る
             </Button>
           )}

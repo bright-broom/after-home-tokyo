@@ -43,3 +43,24 @@ test('動きを減らす設定の人には、押すまで動かさない', async
   await userEvent.setup().click(screen.getByRole('button', { name: '動画を見る' }));
   expect(play).toHaveBeenCalledOnce();
 });
+
+test('読み込み中に画面の外へ出ても、戻ればまた動く', async () => {
+  // 再生が始まる前に止めると、ブラウザは AbortError で断る
+  let abort: () => void = () => {};
+  play.mockImplementationOnce(
+    () => new Promise((_, reject) => (abort = () => reject(new DOMException('', 'AbortError')))),
+  );
+  setup(false);
+  show(true);
+  show(false);
+  await act(async () => abort());
+  show(true);
+  expect(play).toHaveBeenCalledTimes(2);
+  expect(screen.getByRole('button', { name: '動画を止める' })).toBeTruthy();
+});
+test('自動再生を断られたら、見るボタンを出す', async () => {
+  play.mockImplementationOnce(() => Promise.reject(new DOMException('', 'NotAllowedError')));
+  setup(false);
+  show(true);
+  expect(await screen.findByRole('button', { name: '動画を見る' })).toBeTruthy();
+});

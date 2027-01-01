@@ -4,7 +4,8 @@ export function lastDay(received: string): Date | null {
   if (!match) return null;
   const [year, month, day] = match.slice(1).map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
-  if (date.getUTCMonth() !== month - 1) return null;
+  // 年を打っている途中は「0020年」のような日付が届くので、期限を出さない
+  if (year < 2000 || date.getUTCMonth() !== month - 1) return null;
   date.setUTCDate(date.getUTCDate() + 7);
   return date;
 }

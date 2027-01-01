@@ -19,3 +19,11 @@ test('今いる場所をメニューに示す', () => {
   render(<SiteHeader path="/land/" tone="#fff" overlay={false} />);
   expect(screen.getAllByRole('link', { name: '法人・土地' })[0].getAttribute('aria-current')).toBe('true');
 });
+test('同じページの中へのリンクを押したら、メニューを閉じる', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<SiteHeader path="/services/" tone="#fff" overlay={false} />);
+  setupMenu(container.querySelector<HTMLElement>('.head')!);
+  await user.click(screen.getByRole('button', { name: 'メニュー' }));
+  await user.click(screen.getByRole('link', { name: '水まわり' }));
+  expect(screen.getByRole('button', { name: 'メニュー' }).getAttribute('aria-expanded')).toBe('false');
+});

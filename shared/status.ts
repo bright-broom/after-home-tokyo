@@ -6,5 +6,8 @@
  */
 export const provisional = true;
 
-/** お問い合わせの受付。受け取るアドレスの確認が済んだら true にする（手順は README）。採用の応募は provisional に従う */
+/** お問い合わせの受付。受け取るアドレスの確認が済んだら true にする（手順は README） */
 export const accepting = false;
+
+/** 採用の応募の受付。送信の受け口はお問い合わせと同じなので、両方がそろうまで始めない */
+export const recruiting: boolean = accepting && !provisional;

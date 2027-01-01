@@ -9,3 +9,4 @@ test.each([
   expect(lastDay(received)?.toISOString().slice(0, 10)).toBe(expected),
 );
 test.each(['2026-02-30', ''])('「%s」は日付として扱わない', (received) => expect(lastDay(received)).toBeNull());
+test('年を打ちかけの日付では、期限を出さない', () => expect(lastDay('0020-12-28')).toBeNull());

@@ -34,7 +34,7 @@ export function Attachments({ label, form }: { label: string; form: InquiryForm 
           {files.map((file, i) => (
             <li key={`${i}-${file.name}`}>
               <span>{file.name}</span>
-              <Button aria-label={`${file.name}を外す`} onPress={() => form.removeFile(i)}>
+              <Button aria-label={`${file.name}を外す`} isDisabled={reading} onPress={() => form.removeFile(i)}>
                 外す
               </Button>
             </li>

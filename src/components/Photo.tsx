@@ -21,6 +21,8 @@ export async function Photo({ name, alt, widths, sizes, quality, eager = false }
       height={picture.height}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
+      // ページの入口の写真は、ほかの画像より先に読む
+      fetchPriority={eager ? 'high' : undefined}
       decoding="async"
     />
   );

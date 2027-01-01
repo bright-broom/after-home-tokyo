@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { FormSection } from '@/features/contact/FormSection';
-import { provisional } from '@shared/status';
+import { recruiting } from '@shared/status';
 
 export function EntryPage({ form }: { form?: ReactNode }) {
   return (
@@ -12,9 +12,9 @@ export function EntryPage({ form }: { form?: ReactNode }) {
         </h1>
         <div>
           <p>
-            {provisional
-              ? '募集の開始は準備中です。始まり次第、このページから送信いただけます。'
-              : '担当者から、メールでご連絡します。'}
+            {recruiting
+              ? '担当者から、メールでご連絡します。'
+              : '募集の開始は準備中です。始まり次第、このページから送信いただけます。'}
           </p>
           <p style={{ marginTop: 14 }}>
             <a href="/recruit/">採用情報に戻る</a>

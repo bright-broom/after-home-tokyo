@@ -1,8 +1,11 @@
 // 傷みの見分け方と工事の日数
 import type { Pair } from './types';
 
+/** 図（SignFigure.tsx の figures）と対応する名前 */
+export type SignId = 'chalk' | 'crack' | 'seal' | 'moss' | 'peel' | 'warp' | 'slate' | 'ridge' | 'gutter' | 'ceiling';
+
 interface Sign {
-  id: string;
+  id: SignId;
   place: '外壁' | '屋根' | '室内';
   name: string;
   look: string;

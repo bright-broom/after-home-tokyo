@@ -16,6 +16,9 @@ export type People = keyof typeof bills;
 /** 電気の目安単価（全国家庭電気製品公正取引協議会、税込）と、2026年度の住宅用の売電価格 */
 export const price = { buy: 31, sellFirst: 24, sellLater: 8.3 } as const;
 
+/** 計算できる1か月の電気代の上限（円） */
+export const maxBill = 200_000;
+
 export interface Input {
   area: Area;
   bill: number;
@@ -32,7 +35,7 @@ export interface Result {
 }
 
 export function estimate({ area, bill, kw, battery }: Input): Result | null {
-  if (![bill, kw, battery].every(Number.isFinite) || bill <= 0 || bill > 200_000 || kw <= 0 || battery < 0) return null;
+  if (![bill, kw, battery].every(Number.isFinite) || bill <= 0 || bill > maxBill || kw <= 0 || battery < 0) return null;
   const need = (bill * 12) / price.buy,
     made = areas[area] * kw;
   // 昼にそのまま使うのは発電の3割。ただし家で使う電気の4割を超えない
