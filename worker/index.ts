@@ -1,6 +1,7 @@
 import { check, clean, fileType, kinds, limits } from '../shared/inquiry.ts';
 import { compose, type Attached } from './mail.ts';
 import { accepting } from '../shared/status.ts';
+import { serveVideo } from './video.ts';
 
 interface Env {
   ASSETS: Fetcher;
@@ -20,6 +21,7 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url.href, 301);
     }
+    if (url.pathname.startsWith('/video/')) return serveVideo(request, env.ASSETS);
     if (url.pathname !== '/api/contact')
       return url.pathname.startsWith('/api/') ? reply(404, { error: 'not_found' }) : env.ASSETS.fetch(request);
     if (!accepting) return reply(503, { error: 'paused' });
