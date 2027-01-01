@@ -10,7 +10,7 @@ import { demoUrl } from '../data/site';
 const wide = await getImage({ src: image('g-day'), widths: [1280, 1800, 2400], width: 2400, quality: 74 }), tall = await getImage({ src: image('g-day-m'), width: 1100, quality: 72 });
 ---
 <Base clear>
-  <link slot="head" rel="preload" href="/house.gz" as="fetch" crossorigin />
+  <link slot="head" rel="preload" href="/house/shut.webp" as="image" fetchpriority="high" />
   <section class="grand" aria-label="アフターホーム">
     <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset={tall.src} /><img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high" /></picture>
     <HouseGrand client:load />
