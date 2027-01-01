@@ -25,8 +25,7 @@
     "astro": "^7.5.8",
     "react": "^19.3.1",
     "react-aria-components": "^1.23.0",
-    "react-dom": "^19.3.1",
-    "three": "^0.188.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -38,7 +37,6 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.188.0",
     "jsdom": "^27.0.1",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",

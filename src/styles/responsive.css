@@ -124,18 +124,6 @@
     height: auto;
     margin: 24px 0 0;
   }
-  .roof {
-    height: calc(100svh - 124px);
-    min-height: 520px;
-  }
-  .roof h1 {
-    left: 18px;
-    top: 120px;
-    font-size: 21vw;
-  }
-  .roof .flat {
-    width: 120%;
-  }
   .ask,
   .last,
   .end {

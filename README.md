@@ -29,9 +29,8 @@ npm run verify    # 上のすべてとビルド。公開の前に通す
 | `shared/` | 公開の状態と、問い合わせの入力の決まり。画面と受付の両方で使います |
 | `worker/` | 問い合わせを受け取り、メールで送る処理 |
 | `public/frames/m/` | 工事の流れで使う、家が分解される絵（使う7枚だけ。番号は `src/data/flow.ts` の `frame`） |
-| `public/house.gz` | トップで動く3Dの家（形と、工事の順番） |
-| `public/house.webp` `public/house-open.webp` | 3Dが使えない環境で、代わりに出すトップの家 |
-| `public/renew/` | 同じく、太陽光のページで代わりに出す絵 |
+| `public/house/` | トップの家の写真。分解した形で、階ごとに切り分けてある（`o` で始まるものは工事の前、`m-` は外壁だけの形） |
+| `public/video/` | 太陽光のページの動画（晴れの日、停電の夜）と、動く前に出す絵 |
 | `assets-src/` | 元データ。家の3D模型（`model/`、Blender）、デザイン案（`design/`）、画像 |
 | `docs/` | 設計の記録と、画面の記録 |
 
@@ -79,6 +78,5 @@ Cloudflare の Email Routing を使います。独自ドメインが Cloudflare 
 
 - 外壁の24色と色名は仮の見本です（`src/data/wall-colors.ts`）。
 - 3D模型を撮り直すときは、`assets-src/model/` の中で `pip install bpy pillow numpy` のあと `python render.py`、`python post.py` を実行します。CPUだけだと1時間ほどかかります。画像は `assets-src/images/` に出るので、使うものだけを `src/assets/` と `public/frames/m/`（幅720px）に写します。
-- トップの3Dの家を直すときは、`assets-src/model/house.py` か `export3d.py` を変えて、`assets-src/model/` の中で `python export3d.py` を実行します。色、光、工事の速さは `src/features/house3d/` にあります。
+- トップの家（`public/house/`）と太陽光のページの動画（`public/video/`）は、生成した画像から作りました。家の動きは `src/features/home/HouseLayer.tsx` と `src/styles/home.css`、名札の位置は `src/data/home.ts` にあります。
 - トップとお問い合わせの背景は `src/assets/g-*.jpg` です。どれも生成した画像です。
-- `public/renew/` の絵は、`python renew.py` で撮り直します。

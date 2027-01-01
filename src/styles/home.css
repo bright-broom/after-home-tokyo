@@ -28,28 +28,6 @@
   inset: 0;
   pointer-events: none;
 }
-.gh canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.9s;
-  touch-action: pan-y;
-  cursor: grab;
-  pointer-events: auto;
-}
-.gh.ready canvas {
-  opacity: 1;
-}
-.gh .flat {
-  position: absolute;
-  left: 50%;
-  bottom: 3%;
-  height: 92%;
-  width: auto;
-  transform: translateX(-50%);
-}
 .ctl {
   position: absolute;
   left: var(--x);
@@ -184,10 +162,10 @@
   text-decoration: underline 2px;
   text-underline-offset: 6px;
 }
-body:has(.grand) .head:not(.open) {
+body:has(.grand, .scene) .head:not(.open) {
   color: #fff;
 }
-body:has(.grand) .head:not(.open) :is(.cta, .menu) {
+body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
   background: #fff;
   color: var(--ink);
 }
@@ -259,11 +237,6 @@ body:has(.grand) .head:not(.open) :is(.cta, .menu) {
     flex: 1;
     width: auto;
     height: 34px;
-  }
-  .gh .flat {
-    width: 104%;
-    height: auto;
-    bottom: 130px;
   }
   .marks a {
     width: 118px;
@@ -626,5 +599,154 @@ body:has(.grand) .ask li span:first-child {
   }
   .act > * {
     padding: 12px 20px;
+  }
+}
+/* 写真の家。階ごとの写真を重ね、閉じているあいだは1枚の写真（.l-shut）だけを見せる */
+.hp {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: min(calc(100% - 128px), 62vw);
+  aspect-ratio: 1456 / 1604;
+  transform: translateX(-46.6%);
+}
+.hp .set,
+.ly,
+.ly img,
+.ly i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ly {
+  transform-origin: 0 0;
+  transform: var(--down, none);
+  opacity: 0;
+  transition:
+    transform 1.25s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0s 1.5s;
+}
+.ly.l-roof {
+  transition-delay: 0.05s, 1.5s;
+}
+.ly.l-pv {
+  transition-delay: 0.12s, 1.5s;
+}
+.ly.l-shut {
+  opacity: 1;
+  transition: opacity 0.22s 1.28s;
+}
+.ly i {
+  mix-blend-mode: multiply;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  transition: background-color 0.6s;
+}
+.gh.open .ly {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 1.7s cubic-bezier(0.3, 0, 0.15, 1),
+    opacity 0s;
+}
+.gh.open .ly.l-roof {
+  transition-delay: 0.09s, 0s;
+}
+.gh.open .ly.l-f2 {
+  transition-delay: 0.18s, 0s;
+}
+.gh.open .ly.l-shut {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.set.old {
+  opacity: 0;
+  transition: opacity 0.55s;
+}
+.gh.before .set.old {
+  opacity: 1;
+}
+.gh.before .set.new {
+  opacity: 0;
+  transition: opacity 0s 0.55s;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hp {
+    height: auto;
+    width: min(112vw, calc((100svh - 340px) * 0.908));
+    bottom: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ly,
+  .ly.l-shut,
+  .gh.open .ly,
+  .gh.open .ly.l-shut,
+  .set.old,
+  .gh.before .set.new {
+    transition: none;
+  }
+}
+.gh:not(.open) .t {
+  transition:
+    opacity 0.5s 0.95s,
+    visibility 0s 0.95s;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  /* 縦長の画面では、家の右側（パネル、玄関、蓄電池）を大きく見せ、言葉は動画の上と下に出す */
+  .scene {
+    display: flex;
+    flex-direction: column;
+  }
+  .scene.night {
+    background: #1d2733;
+  }
+  .scene video {
+    aspect-ratio: 1 / 1;
+    object-position: 72% 50%;
+  }
+  .scene :is(h1, h2),
+  .scene.night h2 {
+    position: relative;
+    order: -1;
+    top: auto;
+    padding: 40px 0 20px;
+    font-size: min(8.6vw, 58px);
+  }
+  .scene h1 {
+    padding-top: 122px;
+  }
+  .scene::before {
+    height: 180px;
+  }
+  .scene::after {
+    display: none;
+  }
+  .scene .foot-text {
+    position: relative;
+    bottom: auto;
+    margin: 0;
+    left: 0;
+    right: 0;
+    padding: 20px var(--x) 22px;
+    background: #14202c;
+  }
+  .scene .go a {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 8px;
+  }
+  .scene .pause {
+    right: 14px;
+    bottom: auto;
+    top: auto;
+    position: relative;
+    align-self: flex-end;
+    order: 3;
+    width: 100%;
+    padding-bottom: 14px;
+    background: #14202c;
   }
 }

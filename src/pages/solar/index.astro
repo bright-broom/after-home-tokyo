@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import { RoofStage } from '@/features/house3d/RoofStage';
+import { SceneVideo } from '@/features/solar/SceneVideo';
 import { SolarPage } from '@/features/solar/SolarPage';
 import { SolarSentence } from '@/features/solar/SolarSentence';
 ---
@@ -11,7 +11,18 @@ import { SolarSentence } from '@/features/solar/SolarSentence';
   overlay
 >
   <SolarPage>
-    <RoofStage slot="stage" client:load />
+    <SceneVideo
+      slot="sunny"
+      client:load
+      name="sunny"
+      label="晴れた日の家。屋根の太陽光パネルでつくった電気が、配管を通って蓄電池にたまっていく"
+    />
+    <SceneVideo
+      slot="outage"
+      client:visible
+      name="outage"
+      label="雨の夜の家。停電で明かりが消えたあと、蓄電池の電気で家の明かりが戻る"
+    />
     <SolarSentence slot="sentence" client:visible />
   </SolarPage>
 </Base>

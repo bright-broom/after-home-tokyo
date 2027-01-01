@@ -206,32 +206,6 @@
 .more .btn {
   margin-top: 20px;
 }
-.night {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  background: #121b33;
-  color: #fff;
-  overflow: hidden;
-}
-.night > div {
-  flex: 1 1 min(100%, 400px);
-  min-width: 0;
-  padding: clamp(48px, 5vw, 96px) var(--x);
-}
-.night h2 {
-  font-size: clamp(31px, 3.7vw, 70px);
-}
-.night p {
-  max-width: 30em;
-  margin-top: 20px;
-}
-.night img {
-  flex: 1.6 1 min(100%, 560px);
-  min-width: 0;
-  width: 100%;
-  height: auto;
-}
 .news li {
   border-top: 1px solid var(--ink);
 }

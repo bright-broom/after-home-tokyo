@@ -6,29 +6,45 @@ import { Rows } from '@/components/Rows';
 import { demoUrl } from '@/data/site';
 import { solarFaq, solarPlans } from '@/data/solar';
 
-/** stage は屋根の3D、sentence は文の中で選べる試算 */
-export function SolarPage({ stage, sentence }: { stage?: ReactNode; sentence?: ReactNode }) {
+/** sunny と outage は、晴れの日と停電の夜の動画。sentence は文の中で選べる試算 */
+export function SolarPage({
+  sunny,
+  outage,
+  sentence,
+}: {
+  sunny?: ReactNode;
+  outage?: ReactNode;
+  sentence?: ReactNode;
+}) {
   return (
     <>
-      {stage}
-      {sentence}
-      <section className="night">
-        <div>
-          <h2 className="big">
-            停電しても、
-            <br />
-            ためた電気が使えます。
-          </h2>
-          <p>
-            冷蔵庫や照明など、残したい場所を決めておけます。使える範囲と時間は、機種と電気の使い方によって異なります。
+      <section className="scene">
+        {sunny}
+        <h1>太陽光・蓄電池</h1>
+        <div className="foot-text">
+          <p>晴れた日は、電気をつくって、ためる。</p>
+          <p className="go">
+            <a className="btn inv" href="/contact/">
+              無料で相談する
+            </a>
+            <a className="btn ghost" href="/solar/estimate/">
+              発電を試算する
+            </a>
           </p>
         </div>
-        <Photo
-          name="t21"
-          alt="夜の住宅模型。部屋の明かりがついている"
-          widths={[640, 1000, 1700]}
-          sizes="(max-width: 1000px) 100vw, 60vw"
-        />
+      </section>
+      {sentence}
+      <section className="scene night">
+        {outage}
+        <h2>
+          停電しても、
+          <br />
+          ためた電気が使えます。
+        </h2>
+        <div className="foot-text">
+          <p>冷蔵庫や照明など、残したい場所を決めておけます。</p>
+          <p className="small">使える範囲と時間は、機種と電気の使い方によって異なります。映像はイメージです。</p>
+        </div>
       </section>
       <section className="split pale">
         <h2 className="big">

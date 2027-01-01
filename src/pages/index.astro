@@ -1,12 +1,12 @@
 ---
 import Base from '@/layouts/Base.astro';
 import { HomePage } from '@/features/home/HomePage';
-import { HouseGrand } from '@/features/house3d/HouseGrand';
+import { PhotoHouse } from '@/features/home/PhotoHouse';
 ---
 
 <Base overlay>
-  <link slot="head" rel="preload" href="/house.gz" as="fetch" crossorigin />
+  <link slot="head" rel="preload" href="/house/shut.webp" as="image" fetchpriority="high" />
   <HomePage>
-    <HouseGrand slot="house" client:load />
+    <PhotoHouse slot="house" client:load />
   </HomePage>
 </Base>

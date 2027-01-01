@@ -7,25 +7,40 @@ import { news } from '@/data/news';
 import { solarChecks } from '@/data/solar';
 import { works } from '@/data/works';
 import { ContactForm } from '@/features/contact/ContactForm';
-import { HouseGrand } from '@/features/house3d/HouseGrand';
-import { RoofStage } from '@/features/house3d/RoofStage';
+import { PhotoHouse } from '@/features/home/PhotoHouse';
 import { NewsPage } from '@/features/news/NewsPage';
 import { WallColor } from '@/features/services/WallColor';
 import { Checklist } from '@/features/solar/Checklist';
 import { Estimate } from '@/features/solar/Estimate';
+import { SceneVideo } from '@/features/solar/SceneVideo';
 import { Savings } from '@/features/solar/Savings';
 import { SolarSentence } from '@/features/solar/SolarSentence';
 import { CoolingOff } from '@/features/visit/CoolingOff';
 import { WorksPage } from '@/features/works/WorksPage';
 
-vi.mock('@/features/house3d/createHouse', () => ({ createHouse: () => new Promise(() => {}) }));
+// jsdom にない、大きさと画面内の位置を調べる機能を補う
+class Observer {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+vi.stubGlobal('ResizeObserver', Observer);
+vi.stubGlobal('IntersectionObserver', Observer);
+HTMLImageElement.prototype.decode = () => Promise.resolve();
+HTMLMediaElement.prototype.pause = () => {};
+// ブラウザは muted 属性を読んで音を消すが、jsdom は読まない
+Object.defineProperty(HTMLMediaElement.prototype, 'muted', {
+  get(this: HTMLMediaElement) {
+    return this.hasAttribute('muted');
+  },
+});
 vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
 
 const picture = { src: '/a.webp', srcSet: '/a.webp 640w', width: 640, height: 480 };
 const islands: Record<string, ReactElement> = {
   ContactForm: <ContactForm phone={null} paused />,
-  HouseGrand: <HouseGrand />,
-  RoofStage: <RoofStage />,
+  PhotoHouse: <PhotoHouse />,
+  SceneVideo: <SceneVideo name="sunny" label="晴れの日の家" />,
   NewsPage: <NewsPage items={news} />,
   WorksPage: <WorksPage pictures={Object.fromEntries(works.map((work) => [work.image, picture]))} />,
   WallColor: <WallColor picture={picture} />,

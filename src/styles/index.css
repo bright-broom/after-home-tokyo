@@ -19,5 +19,5 @@
 @import './home-sections.css';
 /* 画面の幅、動きを減らす設定、印刷 */
 @import './responsive.css';
-/* トップの3Dの家と写真 */
+/* トップの家と写真 */
 @import './home.css';
