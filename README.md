@@ -28,7 +28,7 @@ npm run verify    # 上のすべてとビルド。公開の前に通す
 | `src/components/` | 共通の部品。`ui/` は React Aria の入力や選択 |
 | `shared/` | 公開の状態と、問い合わせの入力の決まり。画面と受付の両方で使います |
 | `worker/` | 問い合わせを受け取り、メールで送る処理 |
-| `public/frames/` | 工事の流れで使う、家が分解される絵 |
+| `public/frames/m/` | 工事の流れで使う、家が分解される絵（使う7枚だけ。番号は `src/data/flow.ts` の `frame`） |
 | `public/house.gz` | トップで動く3Dの家（形と、工事の順番） |
 | `public/house.webp` `public/house-open.webp` | 3Dが使えない環境で、代わりに出すトップの家 |
 | `public/renew/` | 同じく、太陽光のページで代わりに出す絵 |
@@ -78,7 +78,7 @@ Cloudflare の Email Routing を使います。独自ドメインが Cloudflare 
 ## 注意
 
 - 外壁の24色と色名は仮の見本です（`src/data/wall-colors.ts`）。
-- 3D模型を撮り直すときは、`assets-src/model/` の中で `pip install bpy pillow numpy` のあと `python render.py`、`python post.py` を実行します。CPUだけだと1時間ほどかかります。画像は `assets-src/images/` に出るので、`src/assets/` と `public/frames/`（スマホ用は `m/`、幅720px）に写します。
+- 3D模型を撮り直すときは、`assets-src/model/` の中で `pip install bpy pillow numpy` のあと `python render.py`、`python post.py` を実行します。CPUだけだと1時間ほどかかります。画像は `assets-src/images/` に出るので、使うものだけを `src/assets/` と `public/frames/m/`（幅720px）に写します。
 - トップの3Dの家を直すときは、`assets-src/model/house.py` か `export3d.py` を変えて、`assets-src/model/` の中で `python export3d.py` を実行します。色、光、工事の速さは `src/features/house3d/` にあります。
 - トップとお問い合わせの背景は `src/assets/g-*.jpg` です。どれも生成した画像です。
-- `public/renew/` の絵は、`python renew.py` で撮り直します（10分ほど）。
+- `public/renew/` の絵は、`python renew.py` で撮り直します。

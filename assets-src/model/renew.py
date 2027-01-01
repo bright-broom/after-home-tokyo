@@ -54,11 +54,11 @@ if __name__=='__main__':
     from PIL import Image
     import numpy as np
     explode(0);light(46,38,5.0);look((16,-23,17.5),(-.45,-.5,2.55),54)
-    os.makedirs('out',exist_ok=True);dst='../../public/renew/';os.makedirs(dst+'m',exist_ok=True)
-    for c in('0','rwsg','g','wg','rwg','r','w','rs','rw','rg','rsg','rws'):
+    os.makedirs('out',exist_ok=True);dst='../../public/renew/';os.makedirs(dst,exist_ok=True)
+    for c in('rwsg',):  # サイトで使うのは、すべて直した姿だけ
         state(c);p=f'out/renew-{c}.png';shot(p,1360,1020,16)
         a=np.asarray(Image.open(p)).astype(float);h,w=a.shape[:2];x=np.arange(w)/w;y=np.arange(h)/h
         # 影だけを画面の端で消し、白い地に重ねる
         k=np.clip(np.minimum(np.minimum(x,1-x)[None,:],np.minimum(y,1-y)[:,None])/.07,0,1);k=k*k*(3-2*k);t=a[...,3]/255;soft=np.clip((.97-t)/.12,0,1);t=t*(1-soft*(1-k))
         im=Image.fromarray((a[...,:3]*t[...,None]+255*(1-t[...,None])).clip(0,255).astype('uint8'))
-        im.save(f'{dst}{c}.webp',quality=82,method=6);im.resize((800,600),Image.LANCZOS).save(f'{dst}m/{c}.webp',quality=80,method=6);print('T',c,flush=True)
+        im.save(f'{dst}{c}.webp',quality=82,method=6);print('T',c,flush=True)
