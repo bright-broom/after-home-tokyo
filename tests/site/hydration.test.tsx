@@ -7,8 +7,8 @@ import { news } from '@/data/news';
 import { solarChecks } from '@/data/solar';
 import { works } from '@/data/works';
 import { ContactForm } from '@/features/contact/ContactForm';
+import { BusinessSlides } from '@/features/home/BusinessSlides';
 import { PhotoHouse } from '@/features/home/PhotoHouse';
-import { ServiceFlow } from '@/features/home/ServiceFlow';
 import { NewsPage } from '@/features/news/NewsPage';
 import { WallColor } from '@/features/services/WallColor';
 import { Checklist } from '@/features/solar/Checklist';
@@ -42,8 +42,17 @@ const picture = { src: '/a.webp', srcSet: '/a.webp 640w', width: 640, height: 48
 const islands: Record<string, ReactElement> = {
   ContactForm: <ContactForm phone={null} paused />,
   PhotoHouse: <PhotoHouse />,
-  ServiceFlow: (
-    <ServiceFlow slides={[{ name: '外壁', text: '塗り替え', alt: '家', href: '/a/', picture, avif: '/a.avif 1w' }]} />
+  BusinessSlides: (
+    <BusinessSlides
+      slides={['外壁', '内装', '外構', '電化'].map((name) => ({
+        name,
+        text: '塗り替え',
+        alt: '家',
+        href: '/a/',
+        picture: { ...picture, sizes: '82vw' },
+        avif: '/a.avif 1w',
+      }))}
+    />
   ),
   SceneVideo: <SceneVideo name="sunny" label="晴れの日の家" />,
   NewsPage: <NewsPage items={news} />,

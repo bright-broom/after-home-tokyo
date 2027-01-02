@@ -37,7 +37,7 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 | 色、余白、文字の大きさ、ボタン | `src/styles/base.css`（色と余白は先頭の変数） |
 | トップの家（名札、場面、動き、写真） | README の「トップの家を直すとき」 |
 | 工事の一覧と詳細ページ | `src/data/services.ts`（写真は `src/assets/`）、`src/features/services/` |
-| トップの横に流れる工事の一覧 | 動きは `src/features/home/useDrift.ts`（速さは先頭の数字）、中身は `src/data/services.ts` |
+| トップの大きな写真の事業紹介 | 文言と写真は `src/data/slides.ts`、動きは `src/features/home/useSlides.ts`（時間は先頭の数字）、見た目は `home.css` の `.business-slides` |
 | トップのほかの区画 | `src/features/home/HomePage.tsx`、`src/styles/home.css` |
 | 問い合わせの項目と確認 | `shared/inquiry.ts`、`src/features/contact/` |
 | ページを足す | `src/pages/<URL>/index.astro`（近いページを写す）、`src/features/<題材>/`、`src/data/navigation.ts` |

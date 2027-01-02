@@ -13,7 +13,7 @@ export const kinds = [
   '水まわり',
 ] as const;
 
-/** トップとサービスのページに、同じ並びで出す */
+/** サービスのページに出す */
 export const services: Card[] = [
   {
     photo: 'i-wsolar',
