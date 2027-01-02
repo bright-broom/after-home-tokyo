@@ -14,9 +14,11 @@ export const sitemap: { title: string; links: { label: string; href: string }[] 
     title: '住まいの工事',
     links: [
       { label: 'サービス', href: '/services/' },
-      { label: '内装', href: '/services/#room' },
-      { label: '水まわり', href: '/services/#bath' },
       { label: '太陽光・蓄電池', href: '/solar/' },
+      { label: '外壁・屋根', href: '/services/exterior/' },
+      { label: '内装・水まわり', href: '/services/interior/' },
+      { label: '外構・お庭', href: '/services/garden/' },
+      { label: '給湯・浄水', href: '/services/energy/' },
       { label: 'かんたん発電試算', href: '/solar/estimate/' },
       { label: '太陽光の検討ガイド', href: '/solar/guide/' },
       { label: '傷みの見分け方', href: '/check/' },

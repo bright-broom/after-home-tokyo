@@ -1,5 +1,7 @@
+import { globSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import sharp from 'sharp';
 
 // ビルドのときだけ動く。ブラウザで動く部品からは読み込まず、結果の Picture を渡す
 
@@ -39,4 +41,13 @@ export async function optimize(name: string, options: PictureOptions = {}): Prom
     width: Number(result.attributes.width),
     height: Number(result.attributes.height),
   };
+}
+
+/** 写真が届くまで敷いておく、幅16の小さな写真（data URL、約150バイト）。透ける画像では下に残るので作らない */
+export async function preview(name: string): Promise<string | undefined> {
+  const [path] = globSync(`src/assets/${name}.{jpg,webp}`);
+  const image = sharp(path);
+  if ((await image.metadata()).hasAlpha) return undefined;
+  const small = await image.resize(16).webp({ quality: 30 }).toBuffer();
+  return `url(data:image/webp;base64,${small.toString('base64')})`;
 }

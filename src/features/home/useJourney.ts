@@ -3,7 +3,7 @@ import { prefersStillness } from '@/lib/screen';
 import { LENGTH, OPEN_AT, sceneAt, stillAt, type Phase } from './journey';
 
 // マウスの車輪の段差をならす時間（ミリ秒）
-const SMOOTH = 95;
+const SMOOTH = 45;
 
 /** スクロールの位置を、家の動きと時刻に変える。値は CSS の変数で渡し、React は場面が変わったときだけ描き直す */
 export function useJourney(root: RefObject<HTMLDivElement | null>) {

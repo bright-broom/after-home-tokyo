@@ -1,0 +1,13 @@
+---
+import Base from '@/layouts/Base.astro';
+import { DetailPage } from '@/features/services/DetailPage';
+import { garden } from '@/data/services';
+---
+
+<Base
+  title={garden.name}
+  description="カーポート、フェンス、人工芝、砂利敷き。駐車場、庭、敷地の境界まわりを整えます。"
+  overlay
+>
+  <DetailPage detail={garden} />
+</Base>

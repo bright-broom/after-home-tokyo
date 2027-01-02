@@ -43,6 +43,18 @@ def save(im, n, q=58, w=None):
     p.save(O + n + ".webp", quality=q + 20, method=5)
 
 
+ADD = 400  # 右に足す景色の幅
+ext = I("ext")  # 右へ 420 ずらして、景色の続きを描き足した写真
+
+
+def wide(im):  # 家が画面の中ほどに来るよう、右の景色を長くする
+    full = np.zeros((H, W + ADD * S, 3), np.float32)
+    full[:, 420 * S :] = ext[:, : W + ADD * S - 420 * S]
+    m = np.clip((np.arange(W) / S - 1412) / 40, 0, 1)[None, :, None]  # 塀の外の茂みで、なだらかにつなぐ
+    full[:, :W] = im * (1 - m) + full[:, :W] * m
+    return full
+
+
 night, out, old = I("night"), I("out"), I("old")
 # 停電のあと、この家だけに明かりが戻った夜
 hm = poly(
@@ -64,11 +76,11 @@ hm = poly(
 )[..., None]
 self = night * hm + out * (1 - hm)
 cols = {}
-for n, im in (("day", day), ("clean", clean), ("night", night), ("out", out), ("home", self)):
+for n, im in (("wide-day", wide(day)), ("wide-clean", wide(clean)), ("day", day), ("night", night), ("out", out), ("home", self)):
     e, c = sky(im.astype(np.uint8), n in ("night", "out", "home"))
     cols[n] = "#%02x%02x%02x" % tuple(int(np.clip(v, 0, 255)) for v in c[::-1])
     save(e, n)
-    save(e, n + "-m", 58, 1500)
+    save(e, n + "-m", 58, 1750 if n.startswith("wide") else 1500)
 save(old, "old")
 save(old, "old-m", 58, 1300)
 save(day, "new")
@@ -141,24 +153,12 @@ for n, m, b in (("m-f2", w2, "f2"), ("m-roof", wr, "roof"), ("m-f1", f1w, None),
     Image.merge("LA", (Image.new("L", al.shape[::-1], 0), Image.fromarray(al))).convert("RGBA").save(
         O + n + ".webp", quality=60, alpha_quality=70
     )
-# 谷を流れる霧（横につながる模様）
-w, h = 1400, 260
-z = np.zeros((h, w), np.float32)
-for s, g in ((90, 1), (44, 0.55), (20, 0.3), (9, 0.14)):
-    r = rng.normal(size=(h + 400, w)).astype(np.float32)
-    r = np.hstack([r] * 3)
-    r = cv2.GaussianBlur(r, (0, 0), s * 1.9, sigmaY=s * 0.55)[200 : 200 + h, w : 2 * w]
-    z += g * r / r.std()
-z = np.clip((z + 0.1) / 2.6, 0, 1) * np.sin(np.linspace(0, np.pi, h))[:, None] ** 1.3
-Image.merge("LA", (Image.new("L", (w, h), 255), Image.fromarray((z * 225).astype(np.uint8)))).convert(
-    "RGBA"
-).save(O + "m-mist.webp", quality=40, alpha_quality=50)
 # 画面で重ねる位置。写真の幅と高さを 100 として数える
 full = (H + UP * S) / S
 floors = {
     n: dict(left=box[n][0], top=box[n][1], width=box[n][2], rise=round(LIFTS[n] / full * 100, 2))
     for n in ("pv", "roof", "f2")
 }
-shape = dict(width=W // S, height=int(full), sky=UP, floors=floors)
-(REPO / "src/features/home/houseShape.json").write_text(json.dumps(shape, indent=2) + "\n")
+shape = dict(width=W // S, wide=W // S + ADD, height=int(full), sky=UP, floors=floors)
+(REPO / "src/components/house/houseShape.json").write_text(json.dumps(shape, indent=2) + "\n")
 print("空のいちばん上の色（stage.css の .stage の背景と同じにする）", cols)

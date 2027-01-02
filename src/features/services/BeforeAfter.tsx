@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 import { UiProvider } from '@/components/ui/UiProvider';
-import { HousePhoto } from './HousePhoto';
+import { HousePhoto } from '@/components/house/HousePhoto';
 
 /** 工事の前と後。同じ場所から撮った2枚の境目を、指や矢印キーで動かして見比べる */
 export function BeforeAfter() {

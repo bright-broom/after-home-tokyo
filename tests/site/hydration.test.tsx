@@ -13,6 +13,7 @@ import { WallColor } from '@/features/services/WallColor';
 import { Checklist } from '@/features/solar/Checklist';
 import { Estimate } from '@/features/solar/Estimate';
 import { SceneVideo } from '@/features/solar/SceneVideo';
+import { PowerDay } from '@/features/solar/PowerDay';
 import { Savings } from '@/features/solar/Savings';
 import { SolarSentence } from '@/features/solar/SolarSentence';
 import { CoolingOff } from '@/features/visit/CoolingOff';
@@ -46,6 +47,7 @@ const islands: Record<string, ReactElement> = {
   WallColor: <WallColor picture={picture} />,
   Checklist: <Checklist sections={solarChecks} />,
   Estimate: <Estimate />,
+  PowerDay: <PowerDay />,
   Savings: <Savings start={{ kwh: '5000', use: '40', yen: '31', cost: '130' }} />,
   SolarSentence: <SolarSentence />,
   CoolingOff: <CoolingOff />,

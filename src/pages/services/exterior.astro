@@ -1,0 +1,21 @@
+---
+import Base from '@/layouts/Base.astro';
+import { DetailPage } from '@/features/services/DetailPage';
+import { exterior } from '@/data/services';
+import { BeforeAfter } from '@/features/services/BeforeAfter';
+import { WallColor } from '@/features/services/WallColor';
+import { optimize } from '@/lib/images';
+
+const wall = await optimize('wallcut', { widths: [800, 1500], sizes: '58vw' });
+---
+
+<Base
+  title={exterior.name}
+  description="外壁の塗り替えと張り替え、屋根の補修とふき替え、雨どいの修理。外壁の色を画面で試せます。"
+  overlay
+>
+  <DetailPage detail={exterior} check>
+    <BeforeAfter slot="compare" client:visible />
+    <WallColor slot="wallColor" client:visible picture={wall} />
+  </DetailPage>
+</Base>

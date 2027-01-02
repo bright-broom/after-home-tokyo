@@ -1,0 +1,13 @@
+---
+import Base from '@/layouts/Base.astro';
+import { DetailPage } from '@/features/services/DetailPage';
+import { interior } from '@/data/services';
+---
+
+<Base
+  title={interior.name}
+  description="壁紙、床、間取りの変更、収納。キッチン、お風呂、洗面所、トイレの交換。1か所だけでも承ります。"
+  overlay
+>
+  <DetailPage detail={interior} />
+</Base>

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { marks } from '@/data/home';
-import shape from './houseShape.json';
+import shape from '@/components/house/houseShape.json';
 
 /** 開いた家の部分ごとの名札。階と一緒に上がる分（rise）は、家の寸法から取る */
 export function HouseMarks({ shown }: { shown: boolean }) {

@@ -36,15 +36,13 @@ const ready = (container: HTMLElement) =>
 const isAt = (container: HTMLElement, phase: string) =>
   vi.waitFor(() => expect(house(container).classList.contains(phase)).toBe(true));
 
-test('最初は朝と夜明け前の写真だけを読み、そろってから、開いた家と停電の写真を足す', async () => {
+test('最初は朝の写真だけを読み、出てから、開いた家の写真を足す', async () => {
   const { container } = show();
   expect([...container.querySelectorAll('img')].map((image) => image.getAttribute('src'))).toEqual([
-    expect.stringContaining('house/day.webp'),
-    expect.stringContaining('house/night.webp'),
+    expect.stringContaining('house/wide-day.webp'),
   ]);
   await ready(container);
   expect(container.querySelector('.floor.roof img')).toBeTruthy();
-  expect(container.querySelector('.v-out')).toBeTruthy();
 });
 test('家を開いて外壁の色を変え、閉じる', async () => {
   const user = userEvent.setup();

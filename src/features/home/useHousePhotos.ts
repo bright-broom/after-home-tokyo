@@ -13,10 +13,7 @@ const whenDecoded = (root: HTMLElement, selector: string, done: () => void) => {
   };
 };
 
-/**
- * 写真を、要る順に読む。
- * 最初は朝の写真だけ。出たら loaded で開いた家の写真を足し、それもそろったら ready で停電の写真を足す
- */
+/** 最初は朝の写真だけを読む。出たら loaded で開いた家の写真を足し、それもそろったら ready で開けるようにする */
 export function useHousePhotos(root: RefObject<HTMLElement | null>) {
   const [loaded, setLoaded] = useState(false);
   const [ready, setReady] = useState(false);

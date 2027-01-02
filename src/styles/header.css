@@ -33,9 +33,10 @@
 }
 .head nav a {
   padding: 14px 0;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
   text-decoration: none;
+  letter-spacing: 0.03em;
 }
 .head nav a:hover,
 .head nav a[aria-current] {
@@ -48,8 +49,8 @@
   padding: 0 34px;
   background: var(--ink);
   color: #fff;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
   text-decoration: none;
 }
 .head .menu {
@@ -60,7 +61,7 @@
   background: var(--ink);
   color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .bar {
   display: none;
@@ -86,10 +87,10 @@
   text-underline-offset: 4px;
 }
 /* 写真や動画で始まるページでは、ヘッダーを透かして重ねる */
-body:has(.grand, .scene) .head:not(.open) {
+body:has(.grand, .scene, .cover) .head:not(.open) {
   color: #fff;
 }
-body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
+body:has(.grand, .scene, .cover) .head:not(.open) :is(.cta, .menu) {
   background: #fff;
   color: var(--ink);
 }
@@ -135,7 +136,7 @@ body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
     display: block;
     padding: 9px 0;
     font-size: 19px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.6;
     text-decoration: none;
   }
@@ -158,7 +159,7 @@ body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
   .bar a {
     padding: 18px 8px calc(18px + env(safe-area-inset-bottom));
     background: #fff;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.6;
     text-align: center;
     text-decoration: none;

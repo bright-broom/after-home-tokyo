@@ -1,39 +1,5 @@
-.tool {
-  padding: clamp(64px, 7.5vw, 140px) 0 0 var(--x);
-  overflow: hidden;
-}
-.tool h2 {
-  font-size: clamp(40px, 8vw, 164px);
-  padding-right: 20px;
-}
-.tool .row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 32px 4vw;
-  margin-top: clamp(28px, 2.6vw, 52px);
-}
-.tool .row > div {
-  flex: 1 1 280px;
-  min-width: 0;
-  padding-right: 20px;
-}
-.tool .row p + p {
-  margin-top: 18px;
-}
-.tool .shotlink {
-  flex: 3 1 min(100%, 560px);
-  min-width: 0;
-}
-.tool img {
-  width: 100%;
-  height: auto;
-}
-.tool .btn {
-  margin-top: 28px;
-}
 .pt {
-  padding-top: clamp(64px, 7.5vw, 140px);
+  padding-top: var(--sec);
 }
 .hrow {
   display: flex;
@@ -55,11 +21,11 @@
 .steps h3 {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid var(--ink);
-  font-size: clamp(19px, 1.6vw, 28px);
-  font-weight: 500;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 400;
   line-height: 1.4;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.03em;
 }
 .steps h3 span {
   display: inline-block;
@@ -89,111 +55,11 @@
     gap: 22px 16px;
   }
 }
-/* トップの見出しは細く小さく、まわりの余白を広く取る */
-body:has(.grand) {
-  --sec: clamp(104px, 13vw, 232px);
-}
-h2.home-title,
-body:has(.grand) .end h2 {
-  font-size: clamp(25px, 2.5vw, 46px);
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0.03em;
-  font-feature-settings: 'palt';
-}
-body:has(.grand) .head nav a {
-  font-weight: 500;
-}
-.reforms {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: clamp(72px, 9vw, 168px) clamp(20px, 4vw, 72px);
-  padding: var(--sec) var(--x) calc(var(--sec) * 0.9);
-}
-.reforms article:first-child {
-  grid-column: 1 / -1;
-}
-.reforms img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-.reforms article:first-child img {
-  aspect-ratio: 2 / 1;
-}
-.reforms article:not(:first-child) img {
-  height: 37vw;
-  aspect-ratio: auto;
-}
-.reforms article:nth-child(2) img {
-  object-position: 88% 50%;
-}
-.reforms article > div {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  gap: 2px 32px;
-  margin-top: 20px;
-}
-.reforms article:not(:first-child) > div {
-  grid-template-columns: 1fr;
-}
-.reforms h2 {
-  font-size: clamp(20px, 1.7vw, 30px);
-  font-weight: 400;
-  letter-spacing: 0.03em;
-}
-.reforms p {
-  color: var(--sub);
-  font-size: 15px;
-}
-.reforms .links {
-  display: flex;
-  gap: 26px;
-}
-body:has(.grand) .text {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration-thickness: 1px;
-}
-.others {
-  padding: 0 var(--x) calc(var(--sec) * 0.4);
-}
-.others ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px clamp(16px, 2vw, 32px);
-}
-.others a {
-  display: block;
-  text-decoration: none;
-}
-.others img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-.others h2 {
-  margin-top: 14px;
-  font-size: 18px;
-  font-weight: 400;
-  letter-spacing: 0.03em;
-}
-.others a:hover h2 {
-  text-decoration: underline 1px;
-  text-underline-offset: 6px;
-}
-.others p {
-  color: var(--sub);
-  font-size: 14px;
-}
 /* お困りごとの一覧 */
 .ask {
   display: grid;
   row-gap: 40px;
-  padding: calc(var(--sec) * 0.75) var(--x);
+  padding: var(--sec) var(--x) 0;
 }
 .ask ul {
   columns: 2;
@@ -238,7 +104,7 @@ body:has(.grand) .text {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 0 7vw;
-  padding: calc(var(--sec) * 0.75) var(--x);
+  padding: calc(var(--sec) * 0.4) var(--x) var(--sec);
 }
 .last h2 {
   margin-bottom: 26px;
@@ -252,25 +118,6 @@ body:has(.grand) .text {
   gap: 0 26px;
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .reforms {
-    grid-template-columns: 1fr;
-    row-gap: 64px;
-  }
-  .reforms article > div,
-  .reforms article:not(:first-child) > div {
-    grid-template-columns: 1fr;
-    margin-top: 14px;
-  }
-  .reforms img,
-  .reforms article:first-child img,
-  .reforms article:not(:first-child) img {
-    height: auto;
-    aspect-ratio: 4 / 3;
-  }
-  .others ul {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 14px;
-  }
   .ask ul {
     columns: 1;
   }
@@ -286,5 +133,61 @@ body:has(.grand) .text {
   .last {
     grid-template-columns: 1fr;
     row-gap: 60px;
+  }
+}
+/* 会社の説明と強み。写真と言葉の列を、3つともそろえる */
+.about {
+  padding: var(--sec) var(--x) 0;
+}
+.about > div {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: 24px 5vw;
+  margin-bottom: clamp(56px, 7vw, 128px);
+}
+.about li {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 24px 5vw;
+}
+.about li + li {
+  margin-top: clamp(40px, 4vw, 76px);
+}
+.about h3 {
+  font-size: clamp(19px, 1.7vw, 32px);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+.about li p {
+  max-width: 28em;
+  margin: 14px 0 8px;
+  color: var(--sub);
+  font-size: 15px;
+}
+.about li img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .about > div,
+  .about li {
+    grid-template-columns: 1fr;
+  }
+  .about li picture {
+    order: -1;
+  }
+  .about li + li {
+    margin-top: 48px;
+  }
+  .about li {
+    gap: 16px;
+  }
+  .about li p {
+    margin: 6px 0 4px;
   }
 }

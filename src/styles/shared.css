@@ -1,12 +1,12 @@
 /* 2つ以上の題材で使う区画 */
 .title {
-  padding: clamp(40px, 6vw, 110px) var(--x) clamp(32px, 3.4vw, 60px);
+  padding: clamp(40px, 5vw, 92px) var(--x) clamp(36px, 3.6vw, 64px);
   background: var(--pale);
 }
 .title p {
   max-width: 32em;
   margin-top: 20px;
-  font-size: 18px;
+  font-size: 16px;
 }
 .split {
   display: flex;
@@ -34,15 +34,15 @@
   flex-wrap: wrap;
   gap: 2px 32px;
   padding: 20px 0;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .ink .rows > div {
   border-color: #3b4147;
 }
 .rows dt {
   flex: 0 0 220px;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 1.8;
 }
 .rows dd {
@@ -52,11 +52,11 @@
 }
 .faq details {
   padding: 22px 0;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .faq summary {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.7;
   cursor: pointer;
 }
@@ -64,13 +64,7 @@
   margin-top: 8px;
 }
 .works-h {
-  padding: clamp(40px, 6vw, 110px) var(--x) clamp(24px, 3vw, 48px);
-}
-.works-h h1 {
-  font-size: clamp(66px, 16vw, 310px);
-  line-height: 1.05;
-  letter-spacing: -0.09em;
-  white-space: nowrap;
+  padding: clamp(40px, 5vw, 92px) var(--x) clamp(24px, 3vw, 48px);
 }
 .doc {
   max-width: 860px;
@@ -78,8 +72,8 @@
 }
 .doc h2 {
   margin: 48px 0 10px;
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 500;
   line-height: 1.6;
 }
 .doc li {
@@ -105,15 +99,12 @@
   padding: clamp(36px, 5vw, 96px) var(--x) clamp(40px, 5vw, 80px);
   background: var(--dusk);
 }
-.contact h1 {
-  font-size: clamp(56px, 8vw, 160px);
-}
 .contact .info p + .tel {
   margin-top: 26px;
 }
 .tel {
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 400;
   line-height: 1.4;
 }
 .tel a {
@@ -136,9 +127,6 @@
   flex: 1 0 100%;
   padding: clamp(28px, 3.6vw, 72px) var(--x) 0;
 }
-.hero h1 {
-  font-size: clamp(48px, 8.6vw, 176px);
-}
 .hero .t p {
   max-width: 26em;
   margin-top: 18px;
@@ -146,7 +134,7 @@
 }
 .hero .t .wait {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .hero img {
   width: 74%;
@@ -205,13 +193,13 @@
 }
 .pts > li {
   padding-top: 16px;
-  border-top: 1px solid currentColor;
+  border-top: 1px solid rgb(128 138 146 / 0.45);
 }
 .pts h3 {
-  font-size: clamp(20px, 1.7vw, 28px);
-  font-weight: 600;
+  font-size: clamp(17px, 1.35vw, 24px);
+  font-weight: 400;
   line-height: 1.5;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.03em;
 }
 .pts p {
   margin-top: 6px;
@@ -221,19 +209,20 @@
 }
 .no {
   display: block;
-  font-size: clamp(56px, 5.4vw, 100px);
+  font-size: clamp(40px, 3.6vw, 68px);
   font-weight: 300;
   line-height: 1.15;
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
 }
 .more {
-  padding: clamp(44px, 5vw, 90px) var(--x);
-  border-top: 1px solid var(--ink);
+  padding: calc(var(--sec) * 0.6) var(--x);
+  border-top: 1px solid var(--line);
 }
 .more h2 {
-  font-size: clamp(20px, 1.7vw, 28px);
-  font-weight: 600;
+  font-size: clamp(19px, 1.6vw, 28px);
+  font-weight: 400;
   line-height: 1.6;
+  letter-spacing: 0.03em;
 }
 .more p {
   display: flex;
@@ -258,7 +247,7 @@
 }
 .jumpto a {
   padding: 10px 0;
-  font-weight: 600;
+  font-weight: 400;
   text-underline-offset: 6px;
 }
 .ext {
@@ -266,11 +255,11 @@
 }
 .ext li {
   padding: 18px 0;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .ext a {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 400;
   text-underline-offset: 5px;
 }
 .calc {
@@ -290,14 +279,14 @@
   min-width: 0;
 }
 .calc .out > p {
-  font-weight: 600;
+  font-weight: 400;
 }
 .calc .v {
   margin-bottom: 18px;
-  font-size: clamp(38px, 4.4vw, 80px);
-  font-weight: 400 !important;
+  font-size: clamp(34px, 3.4vw, 62px);
+  font-weight: 300 !important;
   line-height: 1.25;
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
   font-feature-settings: 'palt';
 }
 .calc .s {
@@ -321,18 +310,18 @@
   justify-content: space-between;
   gap: 0 20px;
   padding: 10px 0;
-  border-top: 1px solid #b9c0c5;
+  border-top: 1px solid var(--line);
   line-height: 1.7;
 }
 .calc dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: 400;
 }
 .calc .ui-select-button {
   height: 52px;
 }
 .soon {
-  font-size: 20px;
+  font-size: 18px;
 }
 @media (max-width: 760px) {
   .hero.near {
@@ -368,5 +357,82 @@
   }
   .rows dt {
     flex-basis: 100%;
+  }
+}
+/* 写真と言葉の組。どの題材でも、写真の比率、見出しの位置、間隔をそろえる（CardGrid） */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: clamp(44px, 4.4vw, 84px) clamp(16px, 2.2vw, 40px);
+}
+.cards.of-2 {
+  --n: 2;
+}
+.cards.of-3 {
+  --n: 3;
+}
+.cards.of-4 {
+  --n: 4;
+}
+.cards a {
+  display: block;
+  text-decoration: none;
+}
+.cards img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.cards :is(h2, h3) {
+  margin-top: 18px;
+  font-size: clamp(16px, 1.25vw, 22px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+.cards p {
+  margin-top: 4px;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.cards a:hover :is(h2, h3) {
+  text-decoration: underline 1px;
+  text-underline-offset: 6px;
+}
+/* 見出しと CardGrid の区画 */
+.jobs {
+  padding: var(--sec) var(--x) 0;
+}
+.jobs > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 10px 40px;
+  margin-bottom: clamp(28px, 3vw, 56px);
+}
+.jobs > div p {
+  max-width: 40em;
+}
+.jobs > .small {
+  margin-top: 28px;
+}
+.jobs + .more {
+  margin-top: var(--sec);
+}
+@media (max-width: 760px) {
+  .cards.of-3 {
+    --n: 1;
+  }
+  .cards.of-4 {
+    --n: 2;
+  }
+  .cards:is(.of-2, .of-4) {
+    gap: 32px 14px;
+  }
+  .cards :is(h2, h3) {
+    margin-top: 12px;
   }
 }

@@ -7,7 +7,7 @@
   align-items: end;
   align-content: end;
   gap: 0 5vw;
-  min-height: min(86svh, 56vw);
+  min-height: min(70svh, 44vw);
   padding: calc(var(--sec) * 0.75) var(--x) calc(var(--sec) * 0.6);
   overflow: hidden;
   background: #1d2b3a;
@@ -47,7 +47,7 @@
   padding: 48px var(--x) 40px;
   background: var(--ink);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
 }
 .foot > div {
   display: flex;

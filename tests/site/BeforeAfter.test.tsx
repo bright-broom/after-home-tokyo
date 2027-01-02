@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, test } from 'vitest';
-import { BeforeAfter } from '@/features/home/BeforeAfter';
+import { BeforeAfter } from '@/features/services/BeforeAfter';
 
 test('矢印キーで、工事の前と後の境目を動かせる', async () => {
   const user = userEvent.setup();

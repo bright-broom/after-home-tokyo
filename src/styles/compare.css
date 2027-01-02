@@ -8,12 +8,7 @@
   justify-content: space-between;
   align-items: end;
   gap: 8px 40px;
-  padding: 0 var(--x) 34px;
-}
-.compare-section h2 {
-  font-size: clamp(25px, 2.5vw, 46px);
-  font-weight: 400;
-  letter-spacing: 0.03em;
+  padding: 0 var(--x) 36px;
 }
 .compare-section > div p {
   color: var(--sub);

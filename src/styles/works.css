@@ -10,52 +10,47 @@
   padding: 7px 14px;
   background: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.95;
 }
-.work {
-  margin-bottom: clamp(64px, 8vw, 140px);
+/* 写真の比率と見出しの位置を、2列でそろえる */
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 5vw, 96px) clamp(16px, 2.2vw, 40px);
+  padding: clamp(24px, 3vw, 48px) var(--x) var(--sec);
 }
 .work .shot img {
   width: 100%;
-  height: clamp(280px, 54vw, 1000px);
+  height: auto;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
-.work:nth-child(3n + 2) {
-  margin-left: clamp(20px, 33vw, 640px);
-}
-.work:nth-child(3n + 2) .shot img {
-  height: clamp(260px, 44vw, 820px);
-}
-.work .tx {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 5vw;
-  padding: 22px 20px 0 var(--x);
-}
-.work:nth-child(3n + 2) .tx {
-  padding-left: 0;
-}
-.work .tx > div {
-  flex: 1.4 1 340px;
-  min-width: 0;
-}
 .work h2 {
-  font-size: clamp(30px, 3.9vw, 74px);
+  margin-top: 18px;
+  font-size: clamp(18px, 1.5vw, 27px);
+  font-weight: 400;
+}
+.work .tx p {
+  color: var(--sub);
+  font-size: 15px;
 }
 .work dl {
-  flex: 1 1 260px;
-  min-width: 0;
-  font-size: 15px;
-  line-height: 1.8;
+  margin-top: 12px;
+  font-size: 14px;
 }
 .work dl div {
   display: flex;
   gap: 20px;
-  padding: 9px 0;
-  border-top: 1px solid var(--ink);
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
 }
 .work dt {
   flex: 0 0 3em;
-  font-weight: 600;
+  color: var(--sub);
+}
+@media (max-width: 760px) {
+  .work-list {
+    grid-template-columns: 1fr;
+  }
 }

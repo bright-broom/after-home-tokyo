@@ -1,15 +1,15 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { CardGrid } from '@/components/CardGrid';
 import { ExternalLink } from '@/components/ExternalLink';
 import { Photo } from '@/components/Photo';
 import { flow } from '@/data/flow';
-import { others, reforms, troubles } from '@/data/home';
+import { strengths, troubles } from '@/data/home';
 import { news } from '@/data/news';
-import { alts } from '@/data/services';
-import { demoUrl } from '@/data/site';
+import { services } from '@/data/services';
 import { NewsList } from '@/features/news/NewsList';
 import { LENGTH } from './journey';
 
-/** 入口。家（house）を画面に留めたまま、スクロールで場面を進める */
+/** 入口。家（house）を短い間だけ画面に留め、スクロールで開く */
 function GrandEntrance({ house }: { house: ReactNode }) {
   return (
     <section className="grand" aria-label="アフターホーム" style={{ '--length': LENGTH } as CSSProperties}>
@@ -18,70 +18,37 @@ function GrandEntrance({ house }: { house: ReactNode }) {
   );
 }
 
-function Compare({ children }: { children: ReactNode }) {
+/** 何の会社で、何が強みなのか。入口のすぐ下で伝える */
+function About() {
   return (
-    <section className="compare-section">
+    <section className="about">
       <div>
-        <h2>工事の前と後</h2>
+        <h2 className="big">
+          <span className="nb">アフターホームは、</span>
+          <span className="nb">住宅のリフォームと</span>
+          <span className="nb">メンテナンスの会社です</span>
+        </h2>
         <p>
-          外壁、屋根、玄関、外構をまとめて直した場合のイメージです。
-          <a className="text" href="/works/">
-            施工例を見る
-          </a>
+          東京を中心に、住まいの工事と点検を承ります。工事の内容と金額、できないことを、契約の前にお伝えします。現地調査とお見積もりは無料です。
         </p>
       </div>
-      {children}
-    </section>
-  );
-}
-
-/** 太陽光のほかの大きな工事。写真の外に余白を取り、言葉は写真の下に小さく置く */
-function Reforms() {
-  return (
-    <section className="reforms" aria-label="リフォーム">
-      {reforms.map((reform, i) => (
-        <article key={reform.photo}>
-          <Photo
-            name={reform.photo}
-            alt={reform.alt}
-            widths={[700, 1200, 2000]}
-            sizes={i ? '(max-width: 760px) 100vw, 50vw' : '100vw'}
-            avif
-          />
-          <div>
-            <h2>{reform.name}</h2>
-            <p>{reform.text}</p>
-            <p className="links">
-              {reform.links.map(([label, href]) => (
-                <a key={href} className="text" href={href}>
+      <ul>
+        {strengths.map(({ photo, alt, name, text, link: [label, href] }) => (
+          <li key={name}>
+            <div>
+              <h3>{name}</h3>
+              <p>{text}</p>
+              {href.startsWith('/') ? (
+                <a className="text" href={href}>
                   {label}
                 </a>
-              ))}
-            </p>
-          </div>
-        </article>
-      ))}
-    </section>
-  );
-}
-
-function OtherServices() {
-  return (
-    <section className="others" aria-label="そのほかの工事とご相談">
-      <ul>
-        {others.map((item) => (
-          <li key={item.href}>
-            <a href={item.href}>
-              <Photo
-                name={item.image}
-                alt={alts[item.image] ?? ''}
-                widths={[500, 900, 1300]}
-                sizes="(max-width: 760px) 50vw, 25vw"
-                avif
-              />
-              <h2>{item.name}</h2>
-              <p>{item.text}</p>
-            </a>
+              ) : (
+                <ExternalLink className="text" href={href}>
+                  {label}
+                </ExternalLink>
+              )}
+            </div>
+            <Photo name={photo} alt={alt} widths={[700, 1100, 1700]} sizes="(max-width: 760px) 100vw, 58vw" avif />
           </li>
         ))}
       </ul>
@@ -89,34 +56,20 @@ function OtherServices() {
   );
 }
 
-function SimulatorGuide() {
+function Services() {
   return (
-    <section className="tool">
-      <h2 className="home-title">
-        ご自宅を3Dにして
-        <br />
-        お見せします
-      </h2>
-      <div className="row">
-        <div>
-          <p className="lead">
-            図面や写真をもとに、ご自宅の3Dを作成します。季節や時刻ごとの日当たり、パネルの置き方、カーポートの位置、外壁の色を、契約の前にご覧いただけます。
-          </p>
-          <p className="small">発電量は推定値です。計算の根拠は書面でお渡しします。画面はサンプルの家（架空）です。</p>
-          <ExternalLink className="btn" href={demoUrl}>
-            3Dを動かしてみる
-          </ExternalLink>
-        </div>
-        <a className="shotlink" href={demoUrl} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-          <Photo
-            name="p-tool"
-            alt="家の3Dに太陽光パネルと外構を配置し、13時の日当たりを表示した画面"
-            widths={[640, 1000, 1600]}
-            sizes="(max-width: 760px) 100vw, 70vw"
-            avif
-          />
-        </a>
+    <section className="jobs" aria-labelledby="jobs">
+      <div>
+        <h2 className="big" id="jobs">
+          承っている工事
+        </h2>
+        <p>
+          <a className="text" href="/business/">
+            法人・土地のご相談はこちら
+          </a>
+        </p>
       </div>
+      <CardGrid cards={services} />
     </section>
   );
 }
@@ -124,7 +77,7 @@ function SimulatorGuide() {
 function Troubles() {
   return (
     <section className="ask">
-      <h2 className="home-title">どんなことでお困りですか</h2>
+      <h2 className="big">どんなことでお困りですか</h2>
       <div>
         <ul>
           {troubles.map((trouble) => (
@@ -157,7 +110,7 @@ function FlowSummary() {
   return (
     <section className="pt">
       <div className="hrow">
-        <h2 className="home-title">工事の流れ</h2>
+        <h2 className="big">工事の流れ</h2>
         <a className="text" href="/flow/">
           流れと保証をくわしく見る
         </a>
@@ -181,14 +134,14 @@ function NewsAndRecruit() {
   return (
     <section className="last">
       <div>
-        <h2 className="home-title">お知らせ</h2>
+        <h2 className="big">お知らせ</h2>
         <NewsList items={news.slice(0, 3)} />
         <a className="text" href="/news/">
           すべて見る
         </a>
       </div>
       <div>
-        <h2 className="home-title">採用情報</h2>
+        <h2 className="big">採用情報</h2>
         <p>
           営業、施工・現場管理、事務。東京の新しい拠点で、はじめから一緒に働く人を探します。募集の開始は準備中です。
         </p>
@@ -205,15 +158,13 @@ function NewsAndRecruit() {
   );
 }
 
-/** house は入口の家、compare は工事の前と後を見比べる部品 */
-export function HomePage({ house, compare }: { house?: ReactNode; compare?: ReactNode }) {
+/** house は入口の家 */
+export function HomePage({ house }: { house?: ReactNode }) {
   return (
     <>
       <GrandEntrance house={house} />
-      <Compare>{compare}</Compare>
-      <Reforms />
-      <OtherServices />
-      <SimulatorGuide />
+      <About />
+      <Services />
       <Troubles />
       <FlowSummary />
       <NewsAndRecruit />

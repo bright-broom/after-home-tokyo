@@ -13,7 +13,7 @@
 }
 .signs h3 {
   font-size: clamp(20px, 1.6vw, 26px);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   letter-spacing: -0.02em;
 }
@@ -22,7 +22,7 @@
 }
 .urge {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--sub);
 }
 .urge.soon {

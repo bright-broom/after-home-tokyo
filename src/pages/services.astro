@@ -1,10 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
 import { ServicesPage } from '@/features/services/ServicesPage';
-import { WallColor } from '@/features/services/WallColor';
-import { optimize } from '@/lib/images';
-
-const wall = await optimize('wallcut', { widths: [800, 1500], sizes: '58vw' });
 ---
 
 <Base
@@ -12,7 +8,5 @@ const wall = await optimize('wallcut', { widths: [800, 1500], sizes: '58vw' });
   description="太陽光・蓄電池、エコキュート、オール浄水、外壁、屋根、外構、内装、水まわり。一か所の修理からまとめてのリフォームまで承ります。"
   tone="#eef1f2"
 >
-  <ServicesPage>
-    <WallColor slot="wallColor" client:visible picture={wall} />
-  </ServicesPage>
+  <ServicesPage />
 </Base>

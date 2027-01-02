@@ -73,6 +73,12 @@ const image = new URL('/og.jpg', origin).href;
     <script>
       import { setupMenu } from '@/components/site/menu';
       setupMenu(document.querySelector<HTMLElement>('.head')!);
+      // 最初の画面が出そろったら、下の写真も先に読んでおく。スクロールした先で写真を待たせないため。通信量を抑える設定の人には行わない
+      const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+      addEventListener('load', () => {
+        if (!saving)
+          for (const image of document.querySelectorAll<HTMLImageElement>('img[loading=lazy]')) image.loading = 'eager';
+      });
     </script>
   </body>
 </html>

@@ -2,7 +2,7 @@ import { Photo } from '@/components/Photo';
 import { Points } from '@/components/Points';
 import { Rows } from '@/components/Rows';
 import { flow } from '@/data/flow';
-import { services } from '@/data/services';
+import { kinds } from '@/data/services';
 import { fullAddress, has, info, site } from '@/data/site';
 import type { Pair } from '@/data/types';
 
@@ -19,7 +19,7 @@ const profile: Pair[] = [
   ['受付時間', site.hours],
 ];
 const numbers = [
-  { value: services.length, unit: '種類', text: '承っている工事' },
+  { value: kinds.length, unit: '種類', text: '承っている工事' },
   { value: flow.length, unit: '段階', text: 'ご相談から定期点検まで' },
   { value: 69, unit: '色', text: '外壁の色の見本' },
   { value: 0, unit: '円', text: '住まいの現地調査とお見積もり' },

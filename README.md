@@ -87,12 +87,13 @@ Cloudflare の Email Routing を使います。独自ドメインが Cloudflare 
 | 直すもの | 場所 |
 | --- | --- |
 | 言葉、名札、外壁の色 | `src/data/home.ts` |
-| 場面の順番と長さ | `src/features/home/journey.ts` |
-| 写真の重なり、光の線 | `src/features/home/HouseScene.tsx` |
+| 家が開く速さと長さ | `src/features/home/journey.ts` |
+| 昼、夜、停電の切り替え（太陽光のページ） | `src/features/solar/PowerDay.tsx`、`src/styles/solar.css` |
+| 写真の重なり | `src/features/home/HouseScene.tsx` |
 | 見た目 | `src/styles/stage.css` |
 | 写真と、階の位置、上がる高さ | `assets-src/house/` |
 
-写真を替えるときは、`assets-src/house/` の `.jpg` を差し替え、`pip install opencv-python numpy pillow onnxruntime` のあと次の順に実行します。写真と寸法（`src/features/home/houseShape.json`）が書き出されます。家の形が変わる場合は、`layers.py` と `export.py` の座標も直します。
+写真を替えるときは、`assets-src/house/` の `.jpg` を差し替え、`pip install opencv-python numpy pillow onnxruntime` のあと次の順に実行します。写真と寸法（`src/components/house/houseShape.json`）が書き出されます。家の形が変わる場合は、`layers.py` と `export.py` の座標も直します。
 
 ```bash
 cd assets-src/house

@@ -1,8 +1,7 @@
 /* 後に読み込むものほど優先される。順番を変えると見た目が変わるので、並べ替えない */
-@import '@fontsource/ibm-plex-sans-jp/latin-300.css';
+@import '@fontsource/ibm-plex-sans-jp/300.css';
 @import '@fontsource/ibm-plex-sans-jp/400.css';
 @import '@fontsource/ibm-plex-sans-jp/500.css';
-@import '@fontsource/ibm-plex-sans-jp/600.css';
 @import '@fontsource/dosis/latin-600.css';
 
 /* 全体。色と余白の変数、文字、ボタン、共通の部品と区画 */

@@ -1,21 +1,13 @@
 import type { ReactNode } from 'react';
+import { CardGrid } from '@/components/CardGrid';
 import { ExternalLink } from '@/components/ExternalLink';
 import { Faq } from '@/components/Faq';
 import { Photo } from '@/components/Photo';
-import { Rows } from '@/components/Rows';
 import { demoUrl } from '@/data/site';
 import { solarFaq, solarPlans } from '@/data/solar';
 
-/** sunny と outage は、晴れの日と停電の夜の動画。sentence は文の中で選べる試算 */
-export function SolarPage({
-  sunny,
-  outage,
-  sentence,
-}: {
-  sunny?: ReactNode;
-  outage?: ReactNode;
-  sentence?: ReactNode;
-}) {
+/** sunny は晴れの日の動画、power は昼から停電のあとまでを切り替えて見る部品。sentence は文の中で選べる試算 */
+export function SolarPage({ sunny, power, sentence }: { sunny?: ReactNode; power?: ReactNode; sentence?: ReactNode }) {
   return (
     <>
       <section className="scene">
@@ -34,27 +26,18 @@ export function SolarPage({
         </div>
       </section>
       {sentence}
-      <section className="scene night">
-        {outage}
-        <h2>
-          停電しても、
-          <br />
-          ためた電気が使えます。
-        </h2>
-        <div className="foot-text">
-          <p>冷蔵庫や照明など、残したい場所を決めておけます。</p>
-          <p className="small">使える範囲と時間は、機種と電気の使い方によって異なります。映像はイメージです。</p>
-        </div>
-      </section>
-      <section className="split pale">
-        <h2 className="big">
-          ご検討の状況に
-          <br />
-          合わせて
-        </h2>
+      <section className="power-section">
         <div>
-          <Rows rows={solarPlans} />
+          <h2 className="big">昼も、夜も、停電のときも</h2>
+          <p>場面を押すと、電気の流れが変わります。停電のときに残したい場所は、あらかじめ決めておけます。</p>
         </div>
+        {power}
+      </section>
+      <section className="jobs">
+        <div>
+          <h2 className="big">ご検討の状況に合わせて</h2>
+        </div>
+        <CardGrid cards={solarPlans} />
       </section>
       <section className="shade">
         <Photo

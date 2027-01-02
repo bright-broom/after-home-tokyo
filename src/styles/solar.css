@@ -31,8 +31,8 @@
 }
 .maker h2 {
   margin-bottom: 18px;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 400;
 }
 .maker p + p {
   margin-top: 18px;
@@ -45,32 +45,32 @@
 }
 .checks .legend {
   padding-bottom: 10px;
-  font-size: 21px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 500;
 }
 .checks .ui-check {
   padding: 12px 0;
-  border-top: 1px solid #b9c0c5;
+  border-top: 1px solid var(--line);
   line-height: 1.7;
 }
 /* 文のまま計算する */
 .sentence {
-  padding: calc(var(--sec) * 0.9) var(--x) calc(var(--sec) * 0.8);
+  padding: var(--sec) var(--x);
 }
 .sentence .say {
-  font-size: clamp(27px, 5.1vw, 104px);
-  font-weight: 500;
-  line-height: 1.62;
-  letter-spacing: -0.055em;
+  font-size: clamp(22px, 2.9vw, 58px);
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
   font-feature-settings: 'palt';
   word-break: normal;
 }
 .sentence output {
   display: block;
-  font-size: clamp(66px, 17.4vw, 350px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.075em;
+  font-size: clamp(54px, 8vw, 160px);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .sentence output small {
@@ -102,11 +102,11 @@
 .sentence .ui-select-button {
   display: inline-flex;
   width: auto;
-  height: 1.4em;
+  height: 1.6em;
   gap: 0.2em;
-  border-bottom-width: 0.055em;
+  border-bottom-width: 1px;
   font-size: inherit;
-  font-weight: 500;
+  font-weight: 300;
   letter-spacing: inherit;
   line-height: 1.4;
   white-space: nowrap;
@@ -115,7 +115,7 @@
   width: 0.24em;
   height: 0.24em;
   margin-right: 0.14em;
-  border-width: 0 0.05em 0.05em 0;
+  border-width: 0 1px 1px 0;
 }
 
 /* 太陽光のページの動画。言葉は、空いている空と足もとに置く */
@@ -156,15 +156,11 @@
   left: var(--x);
   top: calc(112px + 0.6vw);
   margin: 0;
-  font-size: clamp(30px, 3.7vw, 70px);
-  font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.03em;
+  font-size: clamp(32px, 3.9vw, 76px);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
   text-shadow: 0 0 22px rgb(8 28 60 / 0.45);
-}
-.scene.night h2 {
-  top: clamp(28px, 3.2vw, 60px);
-  font-size: clamp(26px, 2.9vw, 54px);
 }
 .scene .foot-text {
   position: absolute;
@@ -177,7 +173,7 @@
 .scene .foot-text p {
   margin: 0;
   font-size: clamp(17px, 1.5vw, 26px);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.7;
   text-wrap: balance;
 }
@@ -217,12 +213,12 @@
   text-underline-offset: 5px;
 }
 
-body:has(.scene) .crumbs {
+body:has(.scene, .cover) .crumbs {
   position: relative;
   z-index: 2;
   color: #fff;
 }
-body:has(.scene) .crumbs > * + *::before {
+body:has(.scene, .cover) .crumbs > * + *::before {
   color: #fff;
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
@@ -231,15 +227,11 @@ body:has(.scene) .crumbs > * + *::before {
     display: flex;
     flex-direction: column;
   }
-  .scene.night {
-    background: #1d2733;
-  }
   .scene video {
     aspect-ratio: 1 / 1;
     object-position: 72% 50%;
   }
-  .scene :is(h1, h2),
-  .scene.night h2 {
+  .scene :is(h1, h2) {
     position: relative;
     order: -1;
     top: auto;
@@ -279,5 +271,153 @@ body:has(.scene) .crumbs > * + *::before {
     width: 100%;
     padding-bottom: 14px;
     background: #14202c;
+  }
+}
+/* 昼から停電のあとまでの切り替え */
+.power-section {
+  padding-bottom: 0;
+}
+.power-section > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 10px 40px;
+  padding: 0 var(--x);
+  margin-bottom: clamp(28px, 3vw, 56px);
+}
+.power-section > div:first-child p {
+  max-width: 34em;
+}
+.power-view {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #17210f;
+}
+.power-view > div {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 1456 / 998;
+}
+.power-view :is(picture, svg, img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.power-view img {
+  background: none;
+  transition: opacity 0.7s;
+}
+.power-view :is(.v-night, .v-out, .v-home) {
+  opacity: 0;
+}
+.at-night .v-night,
+.at-outage .v-out,
+.at-back .v-home {
+  opacity: 1;
+}
+.power-view path {
+  fill: none;
+  stroke: #ffcf70;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.power-view path:first-child {
+  stroke-width: 12;
+  filter: blur(6px);
+}
+.power-view :is(.level, .supply) path {
+  stroke: #9df0ae;
+}
+/* 昼は屋根から蓄電池へ、たまった量が続いて伸びる */
+.at-day .charge path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.4s 0.3s;
+}
+.at-day .level path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s 1.5s;
+}
+/* 夜と復帰は、蓄電池から家へ戻る向きに伸びる */
+.power-view .supply path {
+  stroke-dashoffset: -1;
+}
+.power-view:is(.at-night, .at-back) .supply path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.2s 0.3s;
+}
+.power-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2.2vw, 40px);
+  margin-top: 28px;
+  padding: 0 var(--x);
+}
+.power-steps button {
+  display: block;
+  align-self: start;
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+}
+.power-steps button[data-selected] {
+  border-top-color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+.power-steps button:not([data-selected]) {
+  color: var(--sub);
+}
+.power-steps strong {
+  display: block;
+  font-size: clamp(17px, 1.4vw, 24px);
+  font-weight: 400;
+}
+.power-steps span {
+  font-size: 14px;
+  line-height: 1.85;
+}
+.power .now {
+  display: none;
+}
+.power .small {
+  padding: 20px var(--x) 0;
+}
+.shade {
+  margin-top: var(--sec);
+}
+@media (max-width: 760px) {
+  .power-view {
+    aspect-ratio: 1;
+  }
+  /* 家の部分を大きく見せる */
+  .power-view > div {
+    left: -86%;
+    width: 190%;
+  }
+  .power-steps {
+    gap: 0;
+    margin-top: 12px;
+  }
+  .power-steps button {
+    padding: 14px 0;
+    text-align: center;
+  }
+  .power-steps span {
+    display: none;
+  }
+  .power .now {
+    display: block;
+    padding: 4px var(--x) 0;
   }
 }

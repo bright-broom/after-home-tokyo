@@ -8,19 +8,19 @@
   align-items: center;
   gap: 0 4vw;
   padding: clamp(14px, 1.3vw, 26px) 0;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .long .n {
   flex: 0 0 1.05em;
-  font-size: clamp(80px, 10vw, 190px);
+  font-size: clamp(44px, 4.6vw, 88px);
   font-weight: 300;
   line-height: 1.05;
-  letter-spacing: -0.06em;
+  letter-spacing: 0;
 }
 .long h2 {
   flex: 1 1 210px;
   min-width: 0;
-  font-size: clamp(28px, 3.4vw, 64px);
+  font-size: clamp(20px, 1.9vw, 34px);
 }
 .long p {
   flex: 1.5 1 300px;

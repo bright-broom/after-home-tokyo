@@ -36,6 +36,7 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 | メニューとフッターの項目 | `src/data/navigation.ts` |
 | 色、余白、文字の大きさ、ボタン | `src/styles/base.css`（色と余白は先頭の変数） |
 | トップの家（名札、場面、動き、写真） | README の「トップの家を直すとき」 |
+| 工事の一覧と詳細ページ | `src/data/services.ts`（写真は `src/assets/`）、`src/features/services/` |
 | トップのほかの区画 | `src/features/home/HomePage.tsx`、`src/styles/home.css` |
 | 問い合わせの項目と確認 | `shared/inquiry.ts`、`src/features/contact/` |
 | ページを足す | `src/pages/<URL>/index.astro`（近いページを写す）、`src/features/<題材>/`、`src/data/navigation.ts` |
@@ -77,9 +78,11 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 
 ### 表示の速さ
 - 日本語の書体は、ビルドのたびに `build/siteFonts.ts` が文言から使う字を集めて作る。文言を変えても手作業はいらない。太さを増やすと、全ページで1つ約110KB増える。
+- 文字の太さは 300（見出し）、400、500 の3つ。見出しの大きさは `.giant` `.big` `.mid` に任せ、ページごとに決めない。写真と言葉の組は `CardGrid` で並べる。
+- 画面を留めてスクロールで進める演出は、トップの家（画面の高さの0.6倍）のほかに足さない。
 - 最初の画面に入る写真は `eager`、それより下は遅延読み込みのままにする。
 - トップの写真は AVIF と WebP の両方を出す（古いブラウザは WebP）。`src/assets/house/` の写真を替えるときは、同じ名前で `.webp` と `.avif`（画質58）の両方を置く。`-m` はスマホ用、`m-` は形だけの画像。作り方は README の「トップの家を直すとき」。`houseShape.json` は書き出されるものなので、手で直さない。
-- 押すまで見えない写真や動画は、見そうになってから読む（例：`PhotoHouse` の開いた家と停電の写真）。
+- 押すまで見えない写真や動画は、見そうになってから読む（例：`PhotoHouse` の開いた家の写真）。
 
 ### 文言と数字
 - 文言、数字、許可番号、実績を推測で作らない。未定のものは `src/data/site.ts` で `null` のままにすると「準備中」と出る。

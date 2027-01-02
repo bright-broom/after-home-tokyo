@@ -6,8 +6,7 @@ import { lead, paints } from '@/data/home';
 import { classes } from '@/lib/classes';
 import { HouseMarks } from './HouseMarks';
 import { HouseScene } from './HouseScene';
-import { SolarSteps } from './SolarSteps';
-import shape from './houseShape.json';
+import shape from '@/components/house/houseShape.json';
 import { useHousePhotos } from './useHousePhotos';
 import { useJourney } from './useJourney';
 
@@ -15,11 +14,12 @@ import { useJourney } from './useJourney';
 const proportions = {
   '--full': shape.height / shape.width,
   '--photo': (shape.height - shape.sky) / shape.width,
+  '--wide': shape.wide / shape.width,
   '--peak': shape.floors.pv.top,
   '--peak-rise': shape.floors.pv.rise,
 } as CSSProperties;
 
-/** 山あいに建つ1軒の家。スクロールで開いて中を見せ、閉じて発電し、停電の夜に明かりが戻るまでを同じ場所で見せる */
+/** 山あいに建つ1軒の家。スクロールか、ボタンで開いて中を見せる */
 export function PhotoHouse() {
   const root = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -45,11 +45,11 @@ export function PhotoHouse() {
     <UiProvider>
       <div ref={root} className={classes('stage', phase, ready && 'ready')} style={proportions}>
         {/* 先頭の白は写真のままの色なので、重ねない */}
-        <HouseScene phase={phase} loaded={loaded} ready={ready} color={color ? paints[color][1] : undefined} />
+        <HouseScene phase={phase} loaded={loaded} color={color ? paints[color][1] : undefined} />
         <HouseMarks shown={phase === 'open'} />
 
         <div className="intro" inert={phase !== 'shut'}>
-          <h1>住みたい未来を創る。</h1>
+          <h1>住みたい未来を創る</h1>
           <p>{lead}</p>
           <div className="act">
             <a className="btn inv" href="/contact/">
@@ -67,8 +67,6 @@ export function PhotoHouse() {
             閉じる
           </Button>
         </div>
-
-        <SolarSteps phase={phase} />
       </div>
     </UiProvider>
   );

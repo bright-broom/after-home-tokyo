@@ -68,8 +68,8 @@ const settle = (page: Page) =>
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   });
 
-// トップの入口で見る位置（画面の高さの何倍スクロールするか）。朝、開いた家、昼、夜、停電、復帰
-const scenes = [0, 0.9, 1.85, 2.3, 2.6, 3.2];
+// トップの入口で見る位置（画面の高さの何倍スクロールするか）。閉じた家、開いた家
+const scenes = [0, 0.55];
 
 /** 写真の入れ替わりなどが終わり、続けて撮った2枚が同じになるまで待つ */
 async function still(page: Page) {

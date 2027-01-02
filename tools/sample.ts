@@ -1,6 +1,7 @@
-// 1ページを、Claude の非公開ページ（アーティファクト）に載せられる形にする。
+// サイトのページを、Claude の非公開ページ（アーティファクト）に載せられる形にする。
 //   npm run sample -- "見本7（夏の朝）"           トップ
 //   npm run sample -- "見本7（太陽光）" /solar/   指定したページ
+//   npm run sample -- "見本8" / /solar/ /works/  何ページか。この中のリンクは見本の中で行き来でき、ほかは本番へつながる
 // .look/sample/ に書き出し、前の書き出しから変わったファイルを知らせる。
 // 一般公開の確認が AVIF を受け付けないので、写真は WebP だけにする
 import { createHash } from 'node:crypto';
@@ -9,7 +10,8 @@ import { basename, join, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { buildIfChanged, makeOut, openChrome, openPage, serve } from './site.ts';
 
-const [title, path = '/'] = process.argv.slice(2);
+const [title, ...rest] = process.argv.slice(2);
+const paths = rest.length ? rest : ['/'];
 if (!title) throw new Error('見本の名前を渡してください（例：npm run sample -- "見本7（夏の朝）"）');
 buildIfChanged();
 const out = `${makeOut()}/sample`;
@@ -19,10 +21,15 @@ mkdirSync(`${out}/img`, { recursive: true });
 
 const live = 'https://after-home.bright-broom.com';
 const read = (file: string) => readFileSync(join('dist', file), 'utf8');
-let html = read(`${path}index.html`);
+const pages = paths.map((path) => read(`${path}index.html`));
+/** 見本の中でのファイル名。先頭のページが入口になる */
+const pageFile = (path: string) =>
+  path === paths[0] ? 'index.html' : `${path.slice(1, -1).replaceAll('/', '-') || 'top'}.html`;
 
 // 動く部品。分かれたファイルを、部品ごとにまとめ直す
-const scripts = [...new Set([...html.matchAll(/(?:component|renderer)-url="([^"]+)"/g)].map((match) => match[1]))];
+const scripts = [
+  ...new Set([...pages.join('').matchAll(/(?:component|renderer)-url="([^"]+)"/g)].map((match) => match[1])),
+];
 const plain = (file: string) => basename(file).replace(/\.[\w-]{8}(?=\.\w+$)/, '');
 if (scripts.length)
   await build({
@@ -50,7 +57,9 @@ const local = (text: string) =>
 /** ビルドで作った写真を写す。名前から毎回変わる部分を外し、変わっていないものを送り直さずに済むようにする */
 const image = (file: string) => {
   const name = plain(file).replace(/\.[\w-]{8}_\w+(?=\.\w+$)/, '');
-  cpSync(join('dist', file), `${out}/img/${name}`);
+  const [from, to] = [join('dist', file), `${out}/img/${name}`];
+  // 同じ写真の大きさ違いは、大きいほうを残す
+  if (!existsSync(to) || statSync(to).size < statSync(from).size) cpSync(from, to);
   return `./img/${name}`;
 };
 
@@ -69,32 +78,41 @@ const inline = (css: string) =>
     const type = file.endsWith('.woff2') ? 'font/woff2' : 'image/svg+xml';
     return `url(data:${type};base64,${readFileSync(join('dist', file)).toString('base64')})`;
   });
-const sheets = [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => read(match[1]));
+const sheets = [
+  ...new Set([...pages.join('').matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => match[1])),
+].map(read);
 writeFileSync(`${out}/site.css`, local(inline(sheets.join(''))));
 
-html = html
-  .replace(/<link[^>]*rel="(stylesheet|modulepreload|canonical|sitemap|icon|preload)"[^>]*>/g, '')
-  .replace(/<script type="application\/ld[\s\S]*?<\/script>/g, '')
-  .replace(/<source type="image\/avif" srcset="[^"]* \d+w[^>]*>/gi, '')
-  // 大きさ違いの写真は、幅1600に近い1枚に絞る
-  .replace(/srcset="([^"]+ \d+w[^"]*)"( sizes="[^"]*")?/gi, (_, list: string) => {
-    const choices = list.split(', ').map((item) => item.split(' '));
-    const distance = (item: string[]) => Math.abs(Number.parseInt(item[1], 10) - 1600);
-    return `srcset="${choices.toSorted((a, b) => distance(a) - distance(b))[0][0]}"`;
-  })
-  .replace(/(<img[^>]*?)src="[^"]*"([^>]*?)srcset="([^"]*)"/gi, '$1src="$3"$2')
-  .replace(/(<img[^>]*?)srcset="([^"]*)"([^>]*?)src="[^"]*"/gi, '$1src="$2"$3')
-  .replace(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g, (_, file: string) => {
-    return `<script type="module">${read(file)}</script>`;
-  })
-  .replace(/\/_astro\/[\w.-]+\.avif/g, photos)
-  .replace(/\/_astro\/[^"&\s)]+/g, (file) => (file.endsWith('.js') ? `./js/${plain(file)}` : image(file)))
-  .replace(/(<a [^>]*?href=)"(\/[^"]*)"/g, (_, start: string, to: string) =>
-    to === path ? `${start}"#main"` : `${start}"${live}${to}" target="_blank" rel="noopener"`,
-  )
-  .replace(/<title>.*?<\/title>/, `<title>アフターホームの${title}</title>`)
-  .replace('</head>', '<link rel="stylesheet" href="./site.css"></head>');
-writeFileSync(`${out}/index.html`, local(html));
+const convert = (html: string, path: string) =>
+  html
+    .replace(/<link[^>]*rel="(stylesheet|modulepreload|canonical|sitemap|icon|preload)"[^>]*>/g, '')
+    .replace(/<script type="application\/ld[\s\S]*?<\/script>/g, '')
+    .replace(/<source type="image\/avif" srcset="[^"]* \d+w[^>]*>/gi, '')
+    // 大きさ違いの写真は、幅1600に近い1枚に絞る
+    .replace(/srcset="([^"]+ \d+w[^"]*)"( sizes="[^"]*")?/gi, (_, list: string) => {
+      const choices = list.split(', ').map((item) => item.split(' '));
+      const distance = (item: string[]) => Math.abs(Number.parseInt(item[1], 10) - 1600);
+      return `srcset="${choices.toSorted((a, b) => distance(a) - distance(b))[0][0]}"`;
+    })
+    .replace(/(<img[^>]*?)src="[^"]*"([^>]*?)srcset="([^"]*)"/gi, '$1src="$3"$2')
+    .replace(/(<img[^>]*?)srcset="([^"]*)"([^>]*?)src="[^"]*"/gi, '$1src="$2"$3')
+    .replace(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g, (_, file: string) => {
+      return `<script type="module">${read(file)}</script>`;
+    })
+    .replace(/\/_astro\/[\w.-]+\.avif/g, photos)
+    .replace(/\/_astro\/[^"&\s)]+/g, (file) => (file.endsWith('.js') ? `./js/${plain(file)}` : image(file)))
+    .replace(/(<a [^>]*?href=)"(\/[^"#]*)(#[^"]*)?"/g, (_, start: string, to: string, hash = '') => {
+      if (to === path) return `${start}"${hash || '#main'}"`;
+      return paths.includes(to)
+        ? `${start}"./${pageFile(to)}${hash}"`
+        : `${start}"${live}${to}${hash}" target="_blank" rel="noopener"`;
+    })
+    .replace(
+      /<title>.*?<\/title>/,
+      `<title>アフターホームの${title}</title><meta name="claude:search" content="アフターホームのホームページの見本。公開前のデザインを、パソコンとスマホで確かめるためのページ。">`,
+    )
+    .replace('</head>', '<link rel="stylesheet" href="./site.css"></head>');
+pages.forEach((html, i) => writeFileSync(`${out}/${pageFile(paths[i])}`, local(convert(html, paths[i]))));
 for (const file of globSync(`${out}/js/*.js`)) writeFileSync(file, local(photos(readFileSync(file, 'utf8'))));
 for (const folder of used)
   cpSync(`public/${folder}`, `${out}/${folder}`, { recursive: true, filter: (file) => !file.endsWith('.avif') });
@@ -104,8 +122,10 @@ const [site, browser] = await Promise.all([serve(out), openChrome()]);
 const problems = new Set<string>();
 for (const size of ['pc', 'sp'] as const) {
   const page = await openPage(browser, size, problems);
-  await page.goto(`${site.url}/`);
-  await page.waitForTimeout(1200);
+  for (const path of paths.toReversed()) {
+    await page.goto(`${site.url}/${pageFile(path)}`);
+    await page.waitForTimeout(700);
+  }
   await page.screenshot({ path: `${makeOut()}/sample-${size}.png` });
 }
 await browser.close();

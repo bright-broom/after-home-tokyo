@@ -54,10 +54,8 @@ async function buildFont(weight: string, letters: string) {
   ${range}
 }
 `;
-  // 300 は大きな数字にしか使わないので、英数字だけにする
   const css =
-    (weight === '300' ? '' : face(await subset('japanese', letters))) +
-    face(await subset('latin', latin), 'unicode-range: U+0000-00FF;');
+    face(await subset('japanese', letters)) + face(await subset('latin', latin), 'unicode-range: U+0000-00FF;');
   const sheet = join(folder, `plex-jp-${weight}.css`);
   writeFileSync(sheet, css);
   return sheet;

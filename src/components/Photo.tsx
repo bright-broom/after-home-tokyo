@@ -1,4 +1,4 @@
-import { optimize, optimizeAvif } from '@/lib/images';
+import { optimize, optimizeAvif, preview } from '@/lib/images';
 
 interface Props {
   name: string;
@@ -16,6 +16,7 @@ export async function Photo({ name, alt, widths, sizes, quality, eager = false, 
   const picture = await optimize(name, { widths, sizes, quality });
   const img = (
     <img
+      style={{ backgroundImage: await preview(name) }}
       src={picture.src}
       srcSet={picture.srcSet}
       sizes={sizes}

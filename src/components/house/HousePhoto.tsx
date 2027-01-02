@@ -1,8 +1,8 @@
 import { portrait } from '@/lib/screen';
 import { houseUrl } from './houseUrl';
 
-/** src/assets/house/ の写真。スマホ用の小さい写真（-m）も用意してあるもの */
-type Scenery = 'day' | 'night' | 'out' | 'home' | 'clean' | 'new' | 'old';
+/** src/assets/house/ の写真。スマホ用の小さい写真（-m）も用意してあるもの。wide- は、家が画面の中ほどに来るよう、右の景色を長くしたもの */
+type Scenery = 'wide-day' | 'wide-clean' | 'day' | 'night' | 'out' | 'home' | 'new' | 'old';
 /** 家の一部だけを切り抜いた写真。大きさは1つだけ */
 export type FloorName = 'pv' | 'roof' | 'f2';
 

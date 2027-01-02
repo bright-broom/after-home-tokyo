@@ -19,7 +19,7 @@ function WorkCard({ work, picture, hidden, first }: CardProps) {
       <div className="shot">
         <img
           {...picture}
-          sizes="100vw"
+          sizes="(max-width: 760px) 100vw, 50vw"
           alt={work.alt}
           loading={first ? 'eager' : 'lazy'}
           fetchPriority={first ? 'high' : undefined}
@@ -63,7 +63,7 @@ export function WorksPage({ pictures }: { pictures: WorkPictures }) {
         <KindFilter label="工事の種類" kinds={workKinds} selected={kind} onChange={setKind} />
       </section>
       {!works.some(matches) && <p className="none">この種類の施工例は準備中です。</p>}
-      <div>
+      <div className="work-list">
         {works.map((work, i) => (
           <WorkCard
             first={i === 0}

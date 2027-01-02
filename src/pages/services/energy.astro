@@ -1,0 +1,13 @@
+---
+import Base from '@/layouts/Base.astro';
+import { DetailPage } from '@/features/services/DetailPage';
+import { energy } from '@/data/services';
+---
+
+<Base
+  title={energy.name}
+  description="エコキュート、IH、オール電化への切り替え。家じゅうの水を浄水する装置の設置。"
+  overlay
+>
+  <DetailPage detail={energy} />
+</Base>

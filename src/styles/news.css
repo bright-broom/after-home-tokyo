@@ -1,9 +1,9 @@
 /* お知らせ */
 .news li {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .news li:last-child {
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .news a {
   display: flex;
@@ -24,8 +24,8 @@
 }
 .news .h {
   flex: 1 1 300px;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 400;
 }
 .newsbox {
   padding: 0 var(--x) var(--sec);
