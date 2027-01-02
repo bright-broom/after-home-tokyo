@@ -1,12 +1,31 @@
 ---
 import Base from '@/layouts/Base.astro';
+import { BeforeAfter } from '@/features/home/BeforeAfter';
 import { HomePage } from '@/features/home/HomePage';
 import { PhotoHouse } from '@/features/home/PhotoHouse';
 ---
 
 <Base overlay>
-  <link slot="head" rel="preload" href="/house/shut.avif" as="image" type="image/avif" fetchpriority="high" />
+  <link
+    slot="head"
+    rel="preload"
+    href="/house/day.avif"
+    as="image"
+    type="image/avif"
+    media="(min-width: 761px) and (min-aspect-ratio: 1/1)"
+    fetchpriority="high"
+  />
+  <link
+    slot="head"
+    rel="preload"
+    href="/house/day-m.avif"
+    as="image"
+    type="image/avif"
+    media="(max-width: 760px), (max-aspect-ratio: 1/1)"
+    fetchpriority="high"
+  />
   <HomePage>
     <PhotoHouse slot="house" client:load />
+    <BeforeAfter slot="compare" client:visible />
   </HomePage>
 </Base>

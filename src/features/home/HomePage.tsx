@@ -8,36 +8,29 @@ import { alts } from '@/data/services';
 import { demoUrl } from '@/data/site';
 import { NewsList } from '@/features/news/NewsList';
 import { LENGTH } from './journey';
-import { optimize, optimizeAvif } from '@/lib/images';
 
-/** 入口の風景。スマホには縦長の写真を使い、その上に家（house）を重ねる。画面に留めたまま、スクロールで場面を進める */
-async function GrandEntrance({ house }: { house: ReactNode }) {
-  const wide = await optimize('g-day', { widths: [1280, 1800, 2400], width: 2400, quality: 74 });
-  const wideAvif = await optimizeAvif('g-day', { widths: [1280, 1800, 2400], width: 2400 });
-  const tallAvif = await optimizeAvif('g-day-m', { width: 1100 });
-  const portrait = '(max-width: 760px), (max-aspect-ratio: 1/1)';
-  const tall = await optimize('g-day-m', { width: 1100, quality: 72 });
+/** 入口。家（house）を画面に留めたまま、スクロールで場面を進める */
+function GrandEntrance({ house }: { house: ReactNode }) {
   return (
     <section className="grand" aria-label="アフターホーム" style={{ '--length': LENGTH } as CSSProperties}>
-      <div className="stage">
-        <picture>
-          <source media={portrait} type="image/avif" srcSet={tallAvif.src} />
-          <source media={portrait} srcSet={tall.src} />
-          <source type="image/avif" srcSet={wideAvif.srcSet} sizes="100vw" />
-          <img
-            src={wide.src}
-            srcSet={wide.srcSet}
-            sizes="100vw"
-            width="2400"
-            height="1350"
-            alt=""
-            fetchPriority="high"
-          />
-        </picture>
-        <i className="sun" aria-hidden="true" />
-        {house}
-        <i className="dawn" aria-hidden="true" />
+      {house}
+    </section>
+  );
+}
+
+function Compare({ children }: { children: ReactNode }) {
+  return (
+    <section className="change">
+      <div>
+        <h2>工事の前と後</h2>
+        <p>
+          外壁、屋根、玄関、外構をまとめて直した場合のイメージです。
+          <a className="text" href="/works/">
+            施工例を見る
+          </a>
+        </p>
       </div>
+      {children}
     </section>
   );
 }
@@ -216,10 +209,12 @@ function NewsAndRecruit() {
   );
 }
 
-export function HomePage({ house }: { house?: ReactNode }) {
+/** house は入口の家、compare は工事の前と後を見比べる部品 */
+export function HomePage({ house, compare }: { house?: ReactNode; compare?: ReactNode }) {
   return (
     <>
       <GrandEntrance house={house} />
+      <Compare>{compare}</Compare>
       <Reforms />
       <OtherServices />
       <SimulatorGuide />

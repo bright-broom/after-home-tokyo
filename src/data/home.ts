@@ -1,15 +1,15 @@
 // トップの文言
 export const lead = '太陽光・蓄電池、外壁、屋根、外構、内装、水まわり。住まいの工事と点検を承ります。';
 
-/** 分解した家に付ける名前。at は、家の写真（1456×1604）の中の位置 */
+/** 開いた家に付ける名前。x と y は、閉じた家で線の先が指す位置（写真 1456×998 の中を 0〜100 で数える）。rise は、その階が開いたときに上がる高さ */
 export const marks = [
-  { name: '太陽光・蓄電池', text: '発電と停電への備え', href: '/solar/', side: 1, at: [905, 140] },
-  { name: '屋根', text: '補修、塗装、雨どい', href: '/services/#roof', side: -1, at: [290, 330] },
-  { name: '外壁', text: '塗り替え、張り替え', href: '/services/#wall', side: -1, at: [335, 700] },
-  { name: '内装', text: '壁紙、床、間取り', href: '/services/#room', side: 1, at: [905, 600] },
-  { name: '水まわり', text: 'キッチン、お風呂、浄水', href: '/services/#bath', side: 1, at: [845, 1124] },
-  { name: '給湯・電化', text: 'エコキュート、IH', href: '/services/#heat', side: 1, at: [1110, 1180] },
-  { name: '外構・お庭', text: 'カーポート、砂利敷き', href: '/services/#yard', side: -1, at: [200, 944] },
+  { name: '太陽光・蓄電池', text: '発電と停電への備え', href: '/solar/', x: 57.6, y: 42.1, rise: 17.6 },
+  { name: '屋根', text: '補修、塗装、雨どい', href: '/services/#roof', x: 54, y: 48.6, rise: 14.6 },
+  { name: '内装', text: '壁紙、床、間取り', href: '/services/#room', x: 62.5, y: 50.3, rise: 5.8 },
+  { name: '外壁', text: '塗り替え、張り替え', href: '/services/#wall', x: 57.2, y: 59.8, rise: 5.8 },
+  { name: '水まわり', text: 'キッチン、お風呂、浄水', href: '/services/#bath', x: 65.5, y: 66, rise: 0 },
+  { name: '外構・お庭', text: 'カーポート、砂利敷き', href: '/services/#yard', x: 53.5, y: 76, rise: 0 },
+  { name: '給湯・電化', text: 'エコキュート、IH', href: '/services/#heat', x: 82, y: 86, rise: 0 },
 ] as const;
 
 /** トップの家で試せる外壁の色 */
@@ -24,11 +24,12 @@ export const paints = [
   ['炭', '#4a4f54'],
 ] as const;
 
-/** 太陽光の場面に、スクロールに合わせて順に出す言葉 */
-export const filmCaptions = [
-  '昼は屋根で電気をつくり、余った分を蓄電池にためます。',
-  '夜に停電すると、家の明かりが消えます。',
-  '蓄電池にためた電気で、明かりが戻ります。',
+/** 太陽光の場面で、スクロールに合わせて順に出す言葉。phases は、その言葉を出している場面 */
+export const filmSteps = [
+  { time: '昼', text: '屋根で電気をつくり、余った分を蓄電池にためます。', phases: ['day'] },
+  { time: '夜', text: '日が沈んだあとは、ためた電気を使います。', phases: ['night'] },
+  { time: '停電', text: '町が停電すると、家の明かりも消えます。', phases: ['outage'] },
+  { time: '復帰', text: '蓄電池の電気で、家に明かりが戻ります。', phases: ['back'] },
 ] as const;
 export const filmNote = '使える範囲と時間は、機種と電気の使い方によって異なります。映像はイメージです。';
 
