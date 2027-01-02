@@ -18,6 +18,10 @@
   --h: calc(var(--w) * var(--full));
   /* 開いた家の上の端が、画面に収まるまで下げる */
   --pan: max(0px, var(--h) * (1 - (var(--peak) - var(--peak-rise) * var(--r)) / 100) - 95lvh);
+  /* 家（写真の幅の 71.5% の位置）を、画面の中ほどに置く */
+  --left: calc(61vw - var(--w) * 0.715);
+  /* 名札の左端。写真が画面の左へはみ出す幅では、画面の余白にそろえる */
+  --start: max(var(--w) * 0.3, var(--x) - var(--left));
   position: sticky;
   top: 0;
   height: 100lvh;
@@ -29,8 +33,7 @@
   .marks {
     position: absolute;
     bottom: 0;
-    /* 家（写真の幅の 71.5% の位置）を、画面の中ほどに置く */
-    left: calc(61vw - var(--w) * 0.715);
+    left: var(--left);
     width: var(--w);
     height: var(--h);
     translate: 0 calc(var(--pan) * var(--lift, 0));
@@ -158,9 +161,9 @@
   }
   .marks li {
     position: absolute;
-    left: 30%;
+    left: var(--start);
     top: calc((var(--y) - var(--rise) * var(--r)) * 1%);
-    width: calc((var(--to) - 30) * 1%);
+    width: calc(var(--to) * 1% - var(--start));
     border-top: 1px solid rgb(255 255 255 / 0.8);
   }
   .marks li::after {
@@ -242,6 +245,9 @@
       left: calc(50vw - var(--w) * 0.715);
       /* 開くと、下に名札が並ぶ分だけ上がる */
       bottom: calc(23svh + 10svh * var(--lift, 0) + var(--bar));
+    }
+    /* 上下を背景へ溶かす。枠ごと溶かすと、右へ長くした景色が切れる */
+    .world .wide {
       mask-image: linear-gradient(transparent, #000 16%, #000 86%, transparent);
     }
     & {
@@ -330,6 +336,10 @@
   }
 
   @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+    /* 正方形に近い画面でも、開いた屋根の上の端が画面に収まる大きさにする */
+    & {
+      --w: min(178vw, 112svh);
+    }
     .world {
       bottom: calc(24svh + var(--bar));
     }
