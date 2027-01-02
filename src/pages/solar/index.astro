@@ -1,9 +1,15 @@
 ---
 import Base from '@/layouts/Base.astro';
-import { PowerDay } from '@/features/solar/PowerDay';
+import { EnergyFlow } from '@/features/solar/EnergyFlow';
 import { SceneVideo } from '@/features/solar/SceneVideo';
 import { SolarPage } from '@/features/solar/SolarPage';
 import { SolarSentence } from '@/features/solar/SolarSentence';
+import { optimize, optimizeAvif } from '@/lib/images';
+
+// スマホでは家の部分を大きく見せるので、画面の幅より広い写真が要る
+const sizes = '(max-width: 760px) 143vw, 93vw';
+const options = { widths: [900, 1456, 2200], sizes };
+const [picture, modern] = await Promise.all([optimize('s-section', options), optimizeAvif('s-section', options)]);
 ---
 
 <Base
@@ -19,7 +25,7 @@ import { SolarSentence } from '@/features/solar/SolarSentence';
       name="sunny"
       label="晴れた日の家。屋根の太陽光パネルでつくった電気が、配管を通って蓄電池にたまっていく"
     />
-    <PowerDay slot="power" client:idle />
+    <EnergyFlow slot="power" client:visible picture={picture} avif={modern.srcSet} sizes={sizes} />
     <SolarSentence slot="sentence" client:visible />
   </SolarPage>
 </Base>

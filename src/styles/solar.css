@@ -273,151 +273,161 @@ body:has(.scene, .cover) .crumbs > * + *::before {
     background: #14202c;
   }
 }
-/* 昼から停電のあとまでの切り替え */
+/* 電気の流れ。家の断面の写真に、canvas の線を重ねる */
 .power-section {
-  padding-bottom: 0;
+  padding: var(--sec) var(--x);
 }
-.power-section > div:first-child {
+.power-section > p {
+  max-width: 40em;
+  margin-top: 14px;
+}
+.energy {
+  display: grid;
+  margin-top: 24px;
+}
+.energy-modes {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 10px 40px;
-  padding: 0 var(--x);
-  margin-bottom: clamp(28px, 3vw, 56px);
+  justify-self: start;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 30px;
+  background: #edf0f2;
 }
-.power-section > div:first-child p {
-  max-width: 34em;
+.energy-modes button {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 25px;
+  background: none;
+  font-size: 15px;
+  transition: background 0.2s;
 }
-.power-view {
+.energy-modes button[data-selected] {
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(20 44 57 / 0.1);
+  font-weight: 500;
+}
+.energy-view {
   position: relative;
-  aspect-ratio: 2 / 1;
   overflow: hidden;
-  background: #17210f;
+  margin-top: 20px;
+  aspect-ratio: 681 / 382;
+  background: #7390a4;
 }
-.power-view > div {
+.energy-view > div:first-child {
   position: absolute;
-  bottom: 0;
-  width: 100%;
-  aspect-ratio: 1456 / 998;
+  top: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 681 / 382;
 }
-.power-view :is(picture, svg, img) {
+.energy-view :is(img, canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.power-view img {
-  background: none;
-  transition: opacity 0.7s;
+.energy-view img {
+  object-fit: cover;
+  transition: filter 0.65s;
 }
-.power-view :is(.v-night, .v-out, .v-home) {
-  opacity: 0;
+.energy-view[data-mode='night'] img {
+  filter: saturate(0.75) brightness(0.72);
 }
-.at-night .v-night,
-.at-outage .v-out,
-.at-back .v-home {
-  opacity: 1;
+.energy-view[data-mode='outage'] img {
+  filter: saturate(0.7) brightness(0.56);
 }
-.power-view path {
-  fill: none;
-  stroke: #ffcf70;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1;
-  opacity: 0;
+.energy-tools {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
 }
-.power-view path:first-child {
-  stroke-width: 12;
-  filter: blur(6px);
+.energy-tools button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 30px;
+  background: rgb(29 54 73 / 0.82);
+  color: #fff;
+  font-size: 14px;
 }
-.power-view :is(.level, .supply) path {
-  stroke: #9df0ae;
+.energy-state {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px 48px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
 }
-/* 昼は屋根から蓄電池へ、たまった量が続いて伸びる */
-.at-day .charge path {
-  opacity: 1;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.4s 0.3s;
+.energy-state > div {
+  max-width: 42em;
 }
-.at-day .level path {
-  opacity: 1;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1s 1.5s;
-}
-/* 夜と復帰は、蓄電池から家へ戻る向きに伸びる */
-.power-view .supply path {
-  stroke-dashoffset: -1;
-}
-.power-view:is(.at-night, .at-back) .supply path {
-  opacity: 1;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.2s 0.3s;
-}
-.power-steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(16px, 2.2vw, 40px);
-  margin-top: 28px;
-  padding: 0 var(--x);
-}
-.power-steps button {
-  display: block;
-  align-self: start;
-  padding: 18px 0 0;
-  border: 0;
-  border-top: 1px solid var(--line);
-  background: none;
-  text-align: left;
-}
-.power-steps button[data-selected] {
-  border-top-color: var(--ink);
-  box-shadow: inset 0 2px 0 var(--ink);
-}
-.power-steps button:not([data-selected]) {
-  color: var(--sub);
-}
-.power-steps strong {
-  display: block;
-  font-size: clamp(17px, 1.4vw, 24px);
+.energy-state h3 {
+  font-size: clamp(19px, 1.5vw, 26px);
   font-weight: 400;
 }
-.power-steps span {
+.energy-state p {
+  margin-top: 8px;
+}
+.energy-state ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   font-size: 14px;
-  line-height: 1.85;
 }
-.power .now {
-  display: none;
+.energy-state li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
 }
-.power .small {
-  padding: 20px var(--x) 0;
+.energy-state li::before {
+  width: 20px;
+  height: 4px;
+  border-radius: 4px;
+  background: #11a9dc;
+  content: '';
+}
+.energy-state li[data-flow='charge']::before {
+  background: #eead2a;
+}
+.energy-state li[data-flow='discharge']::before {
+  background: #20ba55;
+}
+.energy > .small {
+  padding-top: 16px;
 }
 .shade {
   margin-top: var(--sec);
 }
 @media (max-width: 760px) {
-  .power-view {
-    aspect-ratio: 1;
+  .energy-modes {
+    justify-self: stretch;
   }
-  /* 家の部分を大きく見せる */
-  .power-view > div {
-    left: -86%;
-    width: 190%;
+  .energy-modes button {
+    flex: 1;
+    padding: 0;
   }
-  .power-steps {
-    gap: 0;
-    margin-top: 12px;
+  /* 車庫のある左側を切り、家の中の流れを大きく見せる */
+  .energy-view {
+    margin-inline: calc(var(--x) * -1);
+    aspect-ratio: 5 / 4;
   }
-  .power-steps button {
-    padding: 14px 0;
-    text-align: center;
+  .energy-view > div:first-child {
+    right: -9%;
   }
-  .power-steps span {
-    display: none;
+  /* 右下には蓄電池の流れがあるので、左下に置く */
+  .energy-tools {
+    right: auto;
+    left: 12px;
+    bottom: 12px;
   }
-  .power .now {
-    display: block;
-    padding: 4px var(--x) 0;
+  .energy-tools button {
+    padding: 0 14px;
+  }
+  .energy-state {
+    flex-direction: column;
   }
 }

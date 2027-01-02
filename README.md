@@ -88,7 +88,7 @@ Cloudflare の Email Routing を使います。独自ドメインが Cloudflare 
 | --- | --- |
 | 言葉、名札、外壁の色 | `src/data/home.ts` |
 | 家が開く速さと長さ | `src/features/home/journey.ts` |
-| 昼、夜、停電の切り替え（太陽光のページ） | `src/features/solar/PowerDay.tsx`、`src/styles/solar.css` |
+| 昼間、夜間、停電時の電気の流れ（太陽光のページ） | 文言は `src/data/solar.ts`、線の道すじは `src/features/solar/energyRoutes.ts`、描き方は `drawEnergy.ts`、写真は `src/assets/s-section.jpg` |
 | 写真の重なり | `src/features/home/HouseScene.tsx` |
 | 見た目 | `src/styles/stage.css` |
 | 写真と、階の位置、上がる高さ | `assets-src/house/` |
