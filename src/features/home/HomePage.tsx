@@ -63,7 +63,14 @@ function Troubles() {
           {troubles.map((trouble) => (
             <li key={trouble.q}>
               <a href={trouble.href}>
-                <span>{trouble.q}</span>
+                {/* 隣の言葉と同じ内容なので、読み上げでは飛ばす */}
+                <Photo name={trouble.photo} alt="" widths={[260, 560]} sizes="(max-width: 760px) 88px, 17vw" />
+                <span>
+                  {/* 読点で折り返す */}
+                  {trouble.q.split(/(?<=、)/).map((part) => (
+                    <b key={part}>{part}</b>
+                  ))}
+                </span>
                 <span>{trouble.name}</span>
               </a>
             </li>
@@ -88,24 +95,33 @@ function Troubles() {
 
 function FlowSummary() {
   return (
-    <section className="pt">
-      <div className="hrow">
+    <section className="flow-summary">
+      <div>
+        <Photo
+          name="n-siding"
+          alt="足場の上で、外壁の板を張る職人"
+          widths={[900, 1672]}
+          sizes="(max-width: 760px) 100vw, 46vw"
+          avif
+        />
         <h2 className="big">工事の流れ</h2>
+      </div>
+      <div>
+        <ol className="steps" aria-label="工事の流れ">
+          {flow.map((step, i) => (
+            <li key={step.name}>
+              <h3>
+                <span>{i + 1}</span>
+                {step.name}
+              </h3>
+              <p>{step.short}</p>
+            </li>
+          ))}
+        </ol>
         <a className="text" href="/flow/">
           流れと保証をくわしく見る
         </a>
       </div>
-      <ol className="steps flat7" aria-label="工事の流れ">
-        {flow.map((step, i) => (
-          <li key={step.name}>
-            <h3>
-              <span>{i + 1}</span>
-              {step.name}
-            </h3>
-            <p>{step.short}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
@@ -122,6 +138,13 @@ function NewsAndRecruit() {
       </div>
       <div>
         <h2 className="big">採用情報</h2>
+        <Photo
+          name="i-paper"
+          alt="壁紙を張る職人の後ろ姿"
+          widths={[700, 1300]}
+          sizes="(max-width: 760px) 90vw, 40vw"
+          avif
+        />
         <p>
           営業、施工・現場管理、事務。東京の新しい拠点で、はじめから一緒に働く人を探します。募集の開始は準備中です。
         </p>

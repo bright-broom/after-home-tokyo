@@ -1,28 +1,100 @@
-.pt {
-  padding-top: var(--sec);
+/* お困りごとの一覧。上の事業紹介と同じ地の色で、白いだけの画面が続かないようにする */
+.ask {
+  margin-top: var(--sec);
+  padding: clamp(44px, 5vw, 96px) var(--x);
+  background: linear-gradient(142deg, #edeae4, #e0e3e1);
 }
-.hrow {
+.ask ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 52px) clamp(14px, 1.5vw, 28px);
+  margin-top: clamp(28px, 3vw, 52px);
+}
+.ask li a {
+  display: grid;
+  gap: 5px;
+  text-decoration: none;
+}
+.ask li img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 9px;
+  object-fit: cover;
+}
+.ask li span {
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+.ask li b {
+  display: inline-block;
+  font-weight: inherit;
+}
+.ask li span:last-child {
+  color: var(--sub);
+  font-size: 14px;
+}
+.ask li a:hover span:first-of-type {
+  text-decoration: underline 1px;
+  text-underline-offset: 6px;
+}
+.ask p {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px 32px;
-  padding: 0 var(--x);
-  margin-bottom: clamp(24px, 3vw, 52px);
+  align-items: center;
+  gap: 4px 26px;
+  margin-top: clamp(28px, 3vw, 52px);
+  font-size: 15px;
 }
-.steps {
-  gap: clamp(10px, 1.1vw, 20px);
-  padding-bottom: clamp(64px, 7vw, 130px);
+/* 工事の流れ。施工の写真に見出しを重ね、7つの工程は迷わないよう縦1列に並べる */
+.flow-summary {
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  background: #14181b;
+  color: #fff;
+}
+.flow-summary > div:first-child {
+  position: relative;
+}
+.flow-summary img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.flow-summary > div:first-child::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgb(20 24 27 / 0.82));
+  content: '';
+}
+.flow-summary h2 {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(24px, 4vw, 72px);
+  left: var(--x);
+}
+.flow-summary > div:last-child {
+  padding: clamp(28px, 4vw, 80px) var(--x) clamp(40px, 4vw, 80px) clamp(20px, 5vw, 96px);
+}
+.flow-summary .text {
+  margin-top: 26px;
+  color: inherit;
 }
 .steps li {
-  flex: 1 0 clamp(148px, 11vw, 260px);
-  min-width: 0;
+  display: grid;
+  grid-template-columns: clamp(116px, 13vw, 230px) 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+  padding: clamp(15px, 1.5vw, 26px) 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
 }
 .steps h3 {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: 17px;
+  font-size: clamp(17px, 1.3vw, 23px);
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0.03em;
@@ -32,98 +104,27 @@
   width: 1.3em;
 }
 .steps p {
-  margin-top: 6px;
-  font-size: 14px;
+  color: rgb(255 255 255 / 0.8);
+  font-size: clamp(14px, 1.05vw, 18px);
   line-height: 1.75;
-}
-.steps.flat7 {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  margin-top: clamp(20px, 2.4vw, 40px);
-  padding-left: var(--x);
-  padding-right: var(--x);
-}
-/* 7つが横に入りきらない幅では、順番を迷わないように縦1列にする。
-   工程名と説明を横に置いて、1列にしても長くならないようにしている */
-@media (max-width: 1100px) {
-  .steps.flat7 {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .steps.flat7 li {
-    display: grid;
-    grid-template-columns: 116px 1fr;
-    align-items: baseline;
-    column-gap: 8px;
-    padding: 15px 0;
-    border-top: 1px solid var(--line);
-  }
-  .steps.flat7 li:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .steps.flat7 h3 {
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .steps.flat7 p {
-    margin: 0;
-    word-break: auto-phrase;
-  }
-}
-/* お困りごとの一覧 */
-.ask {
-  display: grid;
-  row-gap: 40px;
-  padding: var(--sec) var(--x) 0;
-}
-.ask ul {
-  columns: 2;
-  column-gap: 5vw;
-}
-.ask li {
-  break-inside: avoid;
-}
-.ask li a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 24px;
-  padding: 15px 0;
-  border-bottom: 1px solid #dde1e4;
-  text-decoration: none;
-}
-.ask li span:first-child {
-  font-size: clamp(16px, 1.15vw, 20px);
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-}
-.ask li span:last-child {
-  flex: none;
-  color: var(--sub);
-  font-size: 14px;
-}
-.ask li a:hover span:first-child {
-  text-decoration: underline 2px;
-  text-underline-offset: 7px;
-}
-.ask p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 26px;
-  margin-top: 26px;
-  font-size: 15px;
+  word-break: auto-phrase;
 }
 /* お知らせと採用 */
 .last {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 0 7vw;
-  padding: calc(var(--sec) * 0.4) var(--x) var(--sec);
+  padding: var(--sec) var(--x);
 }
 .last h2 {
   margin-bottom: 26px;
+}
+.last img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 20px;
+  object-fit: cover;
 }
 .last .text {
   margin-top: 20px;
@@ -133,18 +134,40 @@
   flex-wrap: wrap;
   gap: 0 26px;
 }
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .ask ul {
-    columns: 1;
-  }
-}
 @media (max-width: 760px) {
+  /* スマホでは写真を左に小さく置く。大きく並べると、先へ進むまでが長くなる */
+  .ask ul {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
   .ask li a {
-    display: block;
-    padding: 12px 0;
+    grid-template-columns: 88px 1fr;
+    align-content: center;
+    gap: 3px 16px;
+    padding: 8px 0;
+  }
+  .ask li + li {
+    border-top: 1px solid rgb(20 24 27 / 0.13);
+  }
+  .ask li img {
+    grid-row: 1 / 3;
+    margin: 0;
   }
   .ask li span {
-    display: block;
+    align-self: end;
+    font-size: 16px;
+  }
+  .ask li span:last-child {
+    align-self: start;
+  }
+  .flow-summary {
+    grid-template-columns: 1fr;
+  }
+  .flow-summary > div:first-child {
+    aspect-ratio: 16 / 10;
+  }
+  .flow-summary > div:last-child {
+    padding: 8px var(--x) 44px;
   }
   .last {
     grid-template-columns: 1fr;

@@ -54,51 +54,60 @@ export const strengths = [
   },
 ] as const;
 
-/** お困りごとから、該当する工事へ案内する */
+/** お困りごとから、該当する工事へ案内する。photo は、その工事の様子が分かるもの */
 export const troubles = [
   {
     q: '電気代が上がって困っている',
+    photo: 'i-panel',
     name: '太陽光・蓄電池',
     href: '/solar/',
   },
   {
     q: '蓄電池やパワコンが10年近くたつ',
+    photo: 's-solar',
     name: '蓄電池の入れ替え',
     href: '/solar/',
   },
   {
     q: 'お湯の出が悪い、給湯器が古い',
+    photo: 'i-heat',
     name: 'エコキュート',
     href: '/services/energy/',
   },
   {
     q: '火を使わないキッチンにしたい',
+    photo: 'n-ih',
     name: 'オール電化・IH',
     href: '/services/energy/',
   },
   {
     q: '水のにおいや味が気になる',
+    photo: 'i-tap',
     name: 'オール浄水',
     href: '/services/energy/#water',
   },
-  { q: 'お風呂や台所を新しくしたい', name: '水まわり', href: '/services/interior/#bath' },
+  { q: 'お風呂や台所を新しくしたい', photo: 'n-wash', name: '水まわり', href: '/services/interior/#bath' },
   {
     q: '壁紙や床が傷んできた、部屋を広げたい',
+    photo: 'n-floor',
     name: '内装',
     href: '/services/interior/',
   },
   {
     q: '外壁を触ると白い粉がつく',
+    photo: 'i-paint',
     name: '外壁リフォーム',
     href: '/services/exterior/',
   },
   {
     q: '瓦のズレや雨どいが心配',
+    photo: 'n-gutter',
     name: '屋根の修繕',
     href: '/services/exterior/#roof',
   },
   {
     q: '駐車場や庭を使いやすくしたい',
+    photo: 'i-carport',
     name: '外構・お庭',
     href: '/services/garden/',
   },
