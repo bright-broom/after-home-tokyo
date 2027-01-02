@@ -56,15 +56,19 @@ const local = (text: string) =>
     .replaceAll('.avif', '.webp');
 /** ビルドで作った写真を写す。名前から毎回変わる部分を外し、変わっていないものを送り直さずに済むようにする */
 const image = (file: string) => {
-  const name = plain(file).replace(/\.[\w-]{8}_\w+(?=\.\w+$)/, '');
+  // トップの家の写真（大きさ違いがなく、名前の後ろに _ が付かない）は、同じ名前の別の写真と混ざらないよう分けておく
+  const sized = /\.[\w-]{8}_\w+(?=\.\w+$)/;
+  const name = sized.test(file) ? plain(file).replace(sized, '') : `house-${plain(file)}`;
   const [from, to] = [join('dist', file), `${out}/img/${name}`];
   // 同じ写真の大きさ違いは、大きいほうを残す
   if (!existsSync(to) || statSync(to).size < statSync(from).size) cpSync(from, to);
   return `./img/${name}`;
 };
 
-// AVIF は、同じ写真の WebP に置き換える。大きさ違いがあれば、いちばん大きいもの
-const stem = (file: string) => basename(file).split('.')[0];
+// AVIF は、同じ写真の WebP に置き換える。大きさ違いがあれば、いちばん大きいもの。
+// 「roof」のように、トップの家の部品とほかの写真が同じ名前のことがあるので、大きさ違いの有無でも分ける
+const stem = (file: string) =>
+  `${basename(file).split('.')[0]}${/\.[\w-]{8}_\w+\.\w+$/.test(file) ? '（大きさ違い）' : ''}`;
 const webp: Record<string, string> = {};
 for (const file of globSync('dist/_astro/*.webp').toSorted((a, b) => statSync(a).size - statSync(b).size))
   webp[stem(file)] = `/_astro/${basename(file)}`;
