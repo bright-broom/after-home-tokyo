@@ -15,8 +15,15 @@ const lowered = (floor: Floor) => {
   if (!matrix) return undefined;
   const [a, b, c, d, x, y] = matrix;
   const percent = (value: number, size: number) => `${((value / size) * 100).toFixed(3)}%`;
-  const move = `translate(${percent(x, photoSize.width)}, ${percent(y, photoSize.height)})`;
-  return { '--down': `${move} matrix(${a}, ${b}, ${c}, ${d}, 0, 0)` } as CSSProperties;
+  // 開き具合（--house）に合わせて、home.css が元の位置と持ち上げた位置のあいだを動かす
+  return {
+    '--a': a - 1,
+    '--b': b,
+    '--c': c,
+    '--d': d - 1,
+    '--dx': percent(x, photoSize.width),
+    '--dy': percent(y, photoSize.height),
+  } as CSSProperties;
 };
 
 /** 家の写真の1階分。mask は外壁だけの形で、paint の色をそこに重ねる */

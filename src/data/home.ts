@@ -24,19 +24,16 @@ export const paints = [
   ['炭', '#4a4f54'],
 ] as const;
 
+/** 太陽光の場面に、スクロールに合わせて順に出す言葉 */
+export const filmCaptions = [
+  '昼は屋根で電気をつくり、余った分を蓄電池にためます。',
+  '夜に停電すると、家の明かりが消えます。',
+  '蓄電池にためた電気で、明かりが戻ります。',
+] as const;
+export const filmNote = '使える範囲と時間は、機種と電気の使い方によって異なります。映像はイメージです。';
+
 /** トップに大きく載せる工事。写真1枚に、言葉は1行だけ */
 export const panes = [
-  {
-    photo: 'p-solar',
-    tall: 'p-solar-m',
-    alt: '緑に囲まれた白い塗り壁と木の家。黒い屋根に太陽光パネルが並ぶ',
-    name: '太陽光・蓄電池',
-    text: '屋根で電気をつくり、ためて、家で使います。',
-    links: [
-      ['くわしく見る', '/solar/'],
-      ['発電を試算する', '/solar/estimate/'],
-    ],
-  },
   {
     photo: 'p-room',
     tall: 'p-room-m',

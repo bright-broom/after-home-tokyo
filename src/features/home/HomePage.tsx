@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ExternalLink } from '@/components/ExternalLink';
 import { Photo } from '@/components/Photo';
 import { flow } from '@/data/flow';
@@ -7,10 +7,10 @@ import { news } from '@/data/news';
 import { alts } from '@/data/services';
 import { demoUrl } from '@/data/site';
 import { NewsList } from '@/features/news/NewsList';
+import { LENGTH } from './journey';
 import { optimize, optimizeAvif } from '@/lib/images';
-import { Pane } from './Pane';
 
-/** 入口の風景。スマホには縦長の写真を使い、その上に3Dの家（house）を重ねる */
+/** 入口の風景。スマホには縦長の写真を使い、その上に家（house）を重ねる。画面に留めたまま、スクロールで場面を進める */
 async function GrandEntrance({ house }: { house: ReactNode }) {
   const wide = await optimize('g-day', { widths: [1280, 1800, 2400], width: 2400, quality: 74 });
   const wideAvif = await optimizeAvif('g-day', { widths: [1280, 1800, 2400], width: 2400 });
@@ -18,14 +18,56 @@ async function GrandEntrance({ house }: { house: ReactNode }) {
   const portrait = '(max-width: 760px), (max-aspect-ratio: 1/1)';
   const tall = await optimize('g-day-m', { width: 1100, quality: 72 });
   return (
-    <section className="grand" aria-label="アフターホーム">
-      <picture>
-        <source media={portrait} type="image/avif" srcSet={tallAvif.src} />
-        <source media={portrait} srcSet={tall.src} />
-        <source type="image/avif" srcSet={wideAvif.srcSet} sizes="100vw" />
-        <img src={wide.src} srcSet={wide.srcSet} sizes="100vw" width="2400" height="1350" alt="" fetchPriority="high" />
-      </picture>
-      {house}
+    <section className="grand" aria-label="アフターホーム" style={{ '--length': LENGTH } as CSSProperties}>
+      <div className="stage">
+        <picture>
+          <source media={portrait} type="image/avif" srcSet={tallAvif.src} />
+          <source media={portrait} srcSet={tall.src} />
+          <source type="image/avif" srcSet={wideAvif.srcSet} sizes="100vw" />
+          <img
+            src={wide.src}
+            srcSet={wide.srcSet}
+            sizes="100vw"
+            width="2400"
+            height="1350"
+            alt=""
+            fetchPriority="high"
+          />
+        </picture>
+        <i className="sun" aria-hidden="true" />
+        {house}
+        <i className="dawn" aria-hidden="true" />
+      </div>
+    </section>
+  );
+}
+
+/** 太陽光のほかの大きな工事。写真の外に余白を取り、言葉は写真の下に小さく置く */
+function Reforms() {
+  return (
+    <section className="reforms" aria-label="リフォーム">
+      {panes.map((pane, i) => (
+        <article key={pane.photo}>
+          <Photo
+            name={pane.photo}
+            alt={pane.alt}
+            widths={[700, 1200, 2000]}
+            sizes={i ? '(max-width: 760px) 100vw, 50vw' : '100vw'}
+            avif
+          />
+          <div>
+            <h2>{pane.name}</h2>
+            <p>{pane.text}</p>
+            <p className="links">
+              {pane.links.map(([label, href]) => (
+                <a key={href} className="text" href={href}>
+                  {label}
+                </a>
+              ))}
+            </p>
+          </div>
+        </article>
+      ))}
     </section>
   );
 }
@@ -178,9 +220,7 @@ export function HomePage({ house }: { house?: ReactNode }) {
   return (
     <>
       <GrandEntrance house={house} />
-      {panes.map((pane) => (
-        <Pane key={pane.photo} {...pane} />
-      ))}
+      <Reforms />
       <OtherServices />
       <SimulatorGuide />
       <Troubles />

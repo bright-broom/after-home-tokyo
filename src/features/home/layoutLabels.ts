@@ -9,7 +9,8 @@ export function layoutLabels(element: HTMLElement) {
   const tall = isTallScreen();
   const width = element.clientWidth;
   const scale = house.offsetWidth / photoSize.width;
-  const left = house.getBoundingClientRect().left - element.getBoundingClientRect().left;
+  // 家は動かしたり拡大したりするので、画面上の位置ではなく、開いて止まったときの位置から数える
+  const left = house.offsetLeft - house.offsetWidth * 0.466;
   const offset = tall ? width / 2 - 14 : Math.min(width / 2 - 205, 610 * scale + 190);
   const gap = tall ? 34 : 66;
   for (const side of [-1, 1]) {

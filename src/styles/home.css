@@ -1,26 +1,47 @@
-/* トップの入口。画面いっぱいの風景に、完成した家を建てる */
+/* トップの入口。画面に留めた .stage の中で、家が開き、窓の先の太陽光の場面へ進む */
 .grand {
-  position: relative;
-  height: max(calc(100svh - 40px), 640px);
-  overflow: hidden;
-  background: #26331a;
+  height: calc(100lvh + var(--length) * 100svh);
+  background: #0e141b;
   color: #fff;
 }
-.grand picture img {
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  min-height: 560px;
+  overflow: hidden;
+  /* スマホでは、ブラウザの下の帯に隠れる分だけ、ボタンを上へずらす */
+  --lift: calc(100lvh - 100svh);
+}
+.stage > picture img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 100%;
+  scale: var(--zoom, 1);
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
 }
-.grand::before {
+.stage::before {
   content: '';
   position: absolute;
   z-index: 1;
   inset: 0 0 45%;
   background: linear-gradient(rgb(8 28 54 / 0.5), rgb(8 28 54 / 0.2) 60%, transparent);
   pointer-events: none;
+}
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  /* 左に置く言葉の下地。家が開いたら消す */
+  .stage::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0 50% 0 0;
+    background: linear-gradient(90deg, rgb(10 24 38 / 0.55), transparent);
+    opacity: calc(1 - var(--house, 0) * 2);
+    pointer-events: none;
+  }
 }
 .gh {
   position: absolute;
@@ -32,7 +53,7 @@
   position: absolute;
   left: var(--x);
   right: var(--x);
-  bottom: 30px;
+  bottom: calc(30px + var(--lift));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -91,7 +112,7 @@
 }
 .gh.open .marks {
   opacity: 1;
-  transition: opacity 0.6s 1s;
+  transition: opacity 0.4s;
 }
 .marks li {
   position: absolute;
@@ -199,14 +220,11 @@ body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
   align-self: start;
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .grand {
-    height: max(calc(100svh - 124px), 520px);
-  }
-  .grand picture img {
+  .stage > picture img {
     height: calc(100% - 84px);
     object-position: 50% 100%;
   }
-  .grand::after {
+  .stage::after {
     content: '';
     position: absolute;
     z-index: 1;
@@ -217,7 +235,7 @@ body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
     background: linear-gradient(transparent, #1f2a15 60%);
   }
   .ctl {
-    bottom: 14px;
+    bottom: calc(14px + var(--lift));
     gap: 8px;
   }
   .ctl .btn {
@@ -304,58 +322,44 @@ body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
 .gh .t {
   position: absolute;
   z-index: 1;
-  inset: 0;
-  top: calc(80px + 1.4vw);
-  text-align: center;
-  pointer-events: none;
-  transition: opacity 0.5s;
+  left: var(--x);
+  top: calc(50svh - 40px);
+  translate: 0 -50%;
+  opacity: calc(1 - var(--house, 0) * 3);
 }
-.gh.open .t {
-  opacity: 0;
+.gh:not(.shut) .t {
   visibility: hidden;
-  transition:
-    opacity 0.5s,
-    visibility 0s 0.5s;
 }
-.gh h1,
-.pane h2 {
+.gh h1 {
   margin: 0;
-  font-size: clamp(34px, 4.5vw, 84px);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-.gh .t p,
-.pane > div p {
-  margin: 8px auto 0;
-  font-size: clamp(15px, 1.2vw, 21px);
-  font-weight: 500;
-  line-height: 1.8;
-}
-.gh .t p,
-.pane > div p {
-  text-wrap: balance;
+  font-size: clamp(38px, 4.6vw, 96px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 26px rgb(8 24 48 / 0.45);
 }
 .gh .t p {
-  text-shadow: 0 0 16px rgb(8 24 48 / 0.5);
-}
-.act,
-.pane .go {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
+  max-width: 27em;
+  margin: 18px 0 0;
+  font-size: clamp(15px, 1.1vw, 20px);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 16px rgb(8 24 48 / 0.6);
+  text-wrap: balance;
 }
 .act {
-  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
 }
-.act > *,
-.pane .go a {
-  min-width: 232px;
-  padding: 15px 20px;
+.act > * {
+  min-width: 212px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 500;
   pointer-events: auto;
 }
-.gh.open .act > * {
+.gh[class] .t[inert] * {
   pointer-events: none;
 }
 .gh .ctl {
@@ -365,200 +369,8 @@ body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
 .gh .ctl[inert] > * {
   pointer-events: none;
 }
-.gh:is(.open, .before) .ctl {
+.gh.open .ctl {
   opacity: 1;
-  transition: opacity 0.5s 0.6s;
-}
-.pane {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: min(calc(100svh - 24px), 62vw);
-  min-height: 560px;
-  padding: clamp(56px, 6vw, 112px) 20px clamp(36px, 3.6vw, 64px);
-  overflow: hidden;
-  text-align: center;
-  background: var(--pale);
-}
-.pane + .pane {
-  margin-top: 12px;
-}
-.grand + .pane {
-  margin-top: 12px;
-}
-.pane img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 60%;
-}
-.pane > :not(picture) {
-  position: relative;
-}
-@media (min-aspect-ratio: 1/1) {
-  .pane img {
-    scale: var(--zoom, 1);
-    transform-origin: 0 0;
-  }
-  .pane img[style*='zoom:1.'] {
-    object-position: 0 30%;
-  }
-}
-.small4 {
-  padding: 12px 0 0;
-}
-.small4 ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.small4 a {
-  display: block;
-  padding-bottom: 12px;
-  text-decoration: none;
-  overflow: hidden;
-}
-.small4 img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-.small4 h2 {
-  margin: 18px 22px 0;
-  font-size: clamp(20px, 1.9vw, 34px);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-}
-.small4 a:hover h2 {
-  text-decoration: underline 2px;
-  text-underline-offset: 6px;
-}
-.small4 p {
-  margin: 2px 22px 0;
-  color: var(--sub);
-  font-size: 15px;
-}
-body:has(.grand) {
-  --sec: clamp(88px, 10vw, 180px);
-}
-body:has(.grand) main :is(.giant.s, .last h2),
-body:has(.grand) .tool h2,
-body:has(.grand) .end h2 {
-  font-size: clamp(30px, 3.3vw, 62px);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.03em;
-}
-body:has(.grand) .ask {
-  grid-template-columns: 1fr;
-  row-gap: 34px;
-  background: #fff;
-}
-body:has(.grand) .ask h2 br {
-  display: none;
-}
-body:has(.grand) .ask ul {
-  columns: 2;
-  column-gap: 5vw;
-}
-body:has(.grand) .ask li {
-  break-inside: avoid;
-}
-body:has(.grand) .ask li a {
-  border-top: 0;
-  border-bottom: 1px solid #c9ced2;
-}
-body:has(.grand) .ask li:last-child a {
-  border-bottom-color: #c9ced2;
-}
-body:has(.grand) .ask li span:first-child {
-  font-size: clamp(17px, 1.3vw, 23px);
-  letter-spacing: -0.01em;
-}
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .gh .t {
-    top: 86px;
-    bottom: 0;
-  }
-  .gh h1 {
-    font-size: min(9.4vw, 64px);
-  }
-  .gh .t p {
-    width: 21em;
-    max-width: calc(100% - 40px);
-  }
-  .act {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
-    margin: 0;
-  }
-  .act > *,
-  .pane .go a {
-    flex: 1;
-    min-width: 0;
-    padding: 16px 8px;
-  }
-  .pane {
-    height: max(calc(100svh - 110px), 560px);
-    padding: 44px 20px 24px;
-  }
-  .pane h2 {
-    font-size: min(9.4vw, 64px);
-  }
-  .pane > div p {
-    max-width: 21em;
-  }
-  .pane img {
-    object-position: var(--at, 50% 60%);
-  }
-  .pane + .pane,
-  .grand + .pane {
-    margin-top: 8px;
-  }
-  .small4 {
-    padding-top: 8px;
-  }
-  .small4 ul {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .small4 h2 {
-    margin: 12px 14px 0;
-  }
-  .small4 p {
-    margin: 0 14px;
-    font-size: 14px;
-  }
-  body:has(.grand) .ask ul {
-    columns: 1;
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .pane img {
-      animation: settle linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 60%;
-    }
-    @keyframes settle {
-      from {
-        transform: scale(1.07);
-      }
-      to {
-        transform: none;
-      }
-    }
-  }
 }
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) {
   /* 色見本は右下の名札に重なるので、ボタンの上に置く */
@@ -584,31 +396,19 @@ body:has(.grand) .ask li span:first-child {
     height: 30px;
   }
 }
-@media (min-aspect-ratio: 1/1) and (max-height: 780px) {
-  .gh .t {
-    top: 74px;
-  }
-  .gh h1 {
-    font-size: clamp(32px, 3.7vw, 54px);
-  }
-  .gh .t p {
-    margin-top: 2px;
-  }
-  .act {
-    margin-top: 10px;
-  }
-  .act > * {
-    padding: 12px 20px;
-  }
-}
 /* 写真の家。階ごとの写真を重ね、閉じているあいだは1枚の写真（.l-shut）だけを見せる */
 .hp {
   position: absolute;
   left: 50%;
-  bottom: 0;
-  height: min(calc(100% - 128px), 62vw);
+  bottom: 26px;
+  height: min(calc(100% - 170px), 62vw);
   aspect-ratio: 1456 / 1604;
-  transform: translateX(-46.6%);
+  translate: -46.6%;
+  scale: var(--zoom, 1);
+  transform-origin: 46.7% 46.6%;
+  /* 閉じている間は、大きく右に置く。開くにつれて中央へ寄せる */
+  --shut: calc(1 - var(--house, 0));
+  transform: translate(calc(var(--shut) * 20vw), calc(var(--shut) * -17%)) scale(calc(1 + var(--shut) * 0.36));
 }
 .hp .set,
 .ly,
@@ -620,45 +420,41 @@ body:has(.grand) .ask li span:first-child {
   height: 100%;
 }
 .ly {
+  /* 開き具合（--house）を、上の階ほど少し先に動かす。--q は、まだ閉じている割合 */
+  --go: clamp(0, var(--house, 0) * 1.16 - var(--late, 0.16), 1);
+  --q: calc(1 - var(--go));
   transform-origin: 0 0;
-  transform: var(--down, none);
+  transform: translate(calc(var(--dx, 0%) * var(--q)), calc(var(--dy, 0%) * var(--q)))
+    matrix(
+      calc(1 + var(--a, 0) * var(--q)),
+      calc(var(--b, 0) * var(--q)),
+      calc(var(--c, 0) * var(--q)),
+      calc(1 + var(--d, 0) * var(--q)),
+      0,
+      0
+    );
   opacity: 0;
-  transition:
-    transform 1.25s cubic-bezier(0.5, 0, 0.3, 1),
-    opacity 0s 1.5s;
 }
 .ly.l-roof {
-  transition-delay: 0.05s, 1.5s;
+  --late: 0.07;
 }
 .ly.l-pv {
-  transition-delay: 0.12s, 1.5s;
+  --late: 0;
 }
 .ly.l-shut {
   opacity: 1;
-  transition: opacity 0.22s 1.28s;
+}
+.gh.ready.lifted .ly {
+  opacity: 1;
+}
+.gh.ready.lifted .ly.l-shut {
+  opacity: 0;
 }
 .ly i {
   mix-blend-mode: multiply;
   mask-size: 100% 100%;
   -webkit-mask-size: 100% 100%;
   transition: background-color 0.6s;
-}
-.gh.open .ly {
-  transform: none;
-  opacity: 1;
-  transition:
-    transform 1.7s cubic-bezier(0.3, 0, 0.15, 1),
-    opacity 0s;
-}
-.gh.open .ly.l-roof {
-  transition-delay: 0.09s, 0s;
-}
-.gh.open .ly.l-f2 {
-  transition-delay: 0.18s, 0s;
-}
-.gh.open .ly.l-shut {
-  opacity: 0;
-  transition: opacity 0.2s;
 }
 .set.old {
   opacity: 0;
@@ -674,24 +470,414 @@ body:has(.grand) .ask li span:first-child {
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .hp {
     height: auto;
-    width: min(112vw, calc((100svh - 340px) * 0.908));
-    bottom: 96px;
+    width: min(112vw, calc((100svh - 300px) * 0.908));
+    bottom: calc(104px + var(--lift));
+    transform: translate(0, calc(var(--shut) * -8%)) scale(calc(1 + var(--shut) * 0.14));
+  }
+  .gh .t {
+    inset: 96px 0 0;
+    translate: none;
+    text-align: center;
+  }
+  .gh h1 {
+    font-size: min(8.6vw, 60px);
+  }
+  .gh .t p {
+    width: 23em;
+    max-width: calc(100% - 40px);
+    margin: 6px auto 0;
+    font-size: 14px;
+  }
+  .act {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    /* 最初の画面では、上のお知らせと下の固定のボタンの分だけ隠れる */
+    bottom: calc(138px + var(--lift));
+    margin: 0;
+  }
+  .act > * {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 8px;
+  }
+  .ctl {
+    bottom: calc(84px + var(--lift));
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ly,
-  .ly.l-shut,
-  .gh.open .ly,
-  .gh.open .ly.l-shut,
-  .set.old,
-  .gh.before .set.new {
-    transition: none;
+
+/* 夜明け。暗い谷に左の空から光が差し、家と言葉が現れる。動かさない設定では、明けた姿だけを見せる */
+.sun,
+.dawn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sun {
+  z-index: 2;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 236 196 / 0.95),
+    rgb(255 196 112 / 0.5) 22%,
+    rgb(255 170 90 / 0.16) 55%,
+    transparent
+  );
+  inset: auto;
+  left: 9%;
+  top: 31%;
+  width: max(62vw, 62vh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  mix-blend-mode: screen;
+  opacity: calc(0.62 - 0.5 * var(--house, 0));
+  animation: rise 3.4s cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+}
+.dawn {
+  z-index: 3;
+  background: linear-gradient(100deg, #0b1730, #050b18 60%);
+  opacity: 0;
+  animation: dawn 2.8s cubic-bezier(0.5, 0, 0.3, 1) backwards;
+}
+.gh .t > * {
+  animation: appear 1.2s 1.5s ease-out backwards;
+}
+.gh .t > :nth-child(n + 2) {
+  animation-delay: 1.9s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26%) scale(0.2);
+  }
+  45% {
+    opacity: 1;
   }
 }
-.gh:not(.open) .t {
-  transition:
-    opacity 0.5s 0.95s,
-    visibility 0s 0.95s;
+@keyframes dawn {
+  from {
+    opacity: 0.93;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 2階の窓の先に広がる、太陽光の場面 */
+.sunlit {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  background: #0e141b;
+  opacity: clamp(0, var(--gate, 0) * 12, 1);
+}
+.sunlit[inert] {
+  visibility: hidden;
+}
+.view {
+  --w: max(100vw, 100lvh * 16 / 9);
+  position: absolute;
+  top: 50%;
+  left: calc((100vw - var(--w)) / 2);
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  translate: 0 -50%;
+  scale: calc(1.14 - 0.14 * var(--gate, 0));
+  transform-origin: 55% 50%;
+}
+.view :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.v-lit {
+  opacity: var(--night, 0);
+}
+.v-off {
+  opacity: var(--outage, 0);
+}
+.v-back {
+  opacity: var(--light, 0);
+}
+.view path {
+  fill: none;
+  stroke: #ffc65c;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1 - var(--on));
+  /* 長さ0の線でも、丸い端が点として残るのを隠す */
+  opacity: clamp(0, var(--on) * 20, 1);
+}
+.view path:first-child {
+  stroke-width: 20;
+  filter: blur(9px);
+}
+.view .charge {
+  --on: clamp(0, (var(--charge, 0) - 0.3) * 2.5, 1);
+  opacity: calc(1 - var(--night, 0));
+}
+.view .level {
+  --on: clamp(0, (var(--charge, 0) - 0.6) * 2.5, 1);
+}
+.view .level path {
+  stroke: #8fe6a0;
+}
+.view .supply path {
+  stroke: #8fe6a0;
+}
+.view .supply {
+  --on: var(--supply, 0);
+}
+/* 電気は蓄電池から上へ戻るので、線の終わりから描く */
+.view .supply path {
+  stroke-dashoffset: calc(-1 + var(--on));
+}
+.beam {
+  transform: translateX(calc(var(--charge, 0) * 2700px));
+  opacity: calc(1 - var(--night, 0));
+}
+.sunlit::after {
+  content: '';
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(12deg, rgb(8 13 19 / 0.86) 12%, rgb(8 13 19 / 0.5) 34%, transparent 62%);
+}
+.say {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  right: var(--x);
+  bottom: calc(clamp(28px, 4vw, 64px) + var(--lift));
+  display: grid;
+  justify-items: start;
+  opacity: calc(var(--gate, 0) * 4 - 3);
+}
+.say h2 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.lines {
+  display: grid;
+  margin: 4px 0 6px;
+}
+.lines p {
+  grid-area: 1 / 1;
+  align-self: end;
+  font-size: clamp(22px, 2.35vw, 42px);
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.lines p.on {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+.say .go {
+  display: flex;
+  gap: 12px;
+}
+.say .go a {
+  min-width: 168px;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.say .small {
+  margin-top: 10px;
+  color: #d5dce2;
+  font-size: 13px;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  /* 縦長の画面では、パネルの端、玄関、蓄電池が入る所を見せる */
+  .view {
+    --w: max(100vw, 64svh * 16 / 9);
+    top: 0;
+    left: calc((100vw - var(--w)) * 0.8);
+    translate: none;
+    transform-origin: 75% 40%;
+    mask-image: linear-gradient(#000 88%, transparent);
+  }
+  .sunlit::after {
+    display: none;
+  }
+  .say {
+    justify-items: stretch;
+    bottom: calc(88px + var(--lift));
+  }
+  .lines p {
+    align-self: start;
+    font-size: min(5.9vw, 34px);
+  }
+  .say .go {
+    margin: 6px 0 8px;
+  }
+  .say .go a {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* トップの見出しは細く小さく、まわりの余白を広く取る */
+body:has(.grand) {
+  --sec: clamp(104px, 13vw, 232px);
+}
+body:has(.grand) main :is(.giant.s, .last h2),
+body:has(.grand) .tool h2,
+body:has(.grand) .end h2 {
+  font-size: clamp(25px, 2.5vw, 46px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+body:has(.grand) .head nav a {
+  font-weight: 500;
+}
+.reforms {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(72px, 9vw, 168px) clamp(20px, 4vw, 72px);
+  padding: var(--sec) var(--x) calc(var(--sec) * 0.9);
+}
+.reforms article:first-child {
+  grid-column: 1 / -1;
+}
+.reforms img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.reforms article:first-child img {
+  aspect-ratio: 2 / 1;
+}
+.reforms article:not(:first-child) img {
+  height: 37vw;
+  aspect-ratio: auto;
+}
+.reforms article:nth-child(2) img {
+  object-position: 88% 50%;
+}
+.reforms article > div {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 2px 32px;
+  margin-top: 20px;
+}
+.reforms article:not(:first-child) > div {
+  grid-template-columns: 1fr;
+}
+.reforms h2 {
+  font-size: clamp(20px, 1.7vw, 30px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.reforms p {
+  color: var(--sub);
+  font-size: 15px;
+}
+.reforms .links {
+  display: flex;
+  gap: 26px;
+}
+body:has(.grand) .text {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+}
+.small4 {
+  padding: 0 var(--x) calc(var(--sec) * 0.4);
+}
+.small4 ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px clamp(16px, 2vw, 32px);
+}
+.small4 a {
+  display: block;
+  text-decoration: none;
+}
+.small4 img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.small4 h2 {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.small4 a:hover h2 {
+  text-decoration: underline 1px;
+  text-underline-offset: 6px;
+}
+.small4 p {
+  color: var(--sub);
+  font-size: 14px;
+}
+body:has(.grand) .ask {
+  grid-template-columns: 1fr;
+  row-gap: 40px;
+  background: #fff;
+}
+body:has(.grand) .ask h2 br {
+  display: none;
+}
+body:has(.grand) .ask ul {
+  columns: 2;
+  column-gap: 5vw;
+}
+body:has(.grand) .ask li {
+  break-inside: avoid;
+}
+body:has(.grand) .ask li a {
+  border-top: 0;
+  border-bottom: 1px solid #dde1e4;
+}
+body:has(.grand) .ask li span:first-child {
+  font-size: clamp(16px, 1.15vw, 20px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+body:has(.grand) .ask li span:last-child {
+  color: var(--sub);
+  font-size: 14px;
+}
+body:has(.grand) .last {
+  background: #fff;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .reforms {
+    grid-template-columns: 1fr;
+    row-gap: 64px;
+  }
+  .reforms article > div,
+  .reforms article:not(:first-child) > div {
+    grid-template-columns: 1fr;
+    margin-top: 14px;
+  }
+  .reforms img,
+  .reforms article:first-child img,
+  .reforms article:not(:first-child) img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .small4 ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 14px;
+  }
+  body:has(.grand) .ask ul {
+    columns: 1;
+  }
 }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
