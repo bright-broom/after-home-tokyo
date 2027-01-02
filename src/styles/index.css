@@ -5,21 +5,26 @@
 @import '@fontsource/ibm-plex-sans-jp/600.css';
 @import '@fontsource/dosis/latin-600.css';
 
-/* 色と余白の変数、文字、ボタン */
+/* 全体。色と余白の変数、文字、ボタン、共通の部品と区画 */
 @import './base.css';
-/* React Aria の部品 */
 @import './ui.css';
 @import './header.css';
-/* ページをまたいで使う区画 */
-@import './sections.css';
+@import './shared.css';
+@import './site.css';
+/* 題材ごと。src/features/ と同じ名前で、そのページにだけ効く */
+@import './business.css';
+@import './services.css';
+@import './works.css';
+@import './flow.css';
+@import './company.css';
+@import './sustainability.css';
+@import './news.css';
+@import './inspection.css';
 @import './contact.css';
-/* 下層ページ */
-@import './pages.css';
-/* トップ。入口、工事の前と後、そのほかの区画の順 */
+/* トップの入口と、工事の前と後 */
 @import './stage.css';
 @import './compare.css';
 @import './home.css';
-/* 太陽光のページ */
 @import './solar.css';
-/* 画面の幅、動きを減らす設定、印刷 */
-@import './responsive.css';
+/* 動きを減らす設定と印刷 */
+@import './preferences.css';

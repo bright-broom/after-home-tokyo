@@ -1,0 +1,40 @@
+/* お知らせ */
+.news li {
+  border-top: 1px solid var(--ink);
+}
+.news li:last-child {
+  border-bottom: 1px solid var(--ink);
+}
+.news a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 20px 0;
+  text-decoration: none;
+  line-height: 1.8;
+}
+.news a:hover .h {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.news .k {
+  min-width: 6em;
+  font-size: 14px;
+  line-height: 2.05;
+}
+.news .h {
+  flex: 1 1 300px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.newsbox {
+  padding: 0 var(--x) var(--sec);
+  min-height: 40vh;
+}
+p.when {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.newsbox .none {
+  padding: 24px 0;
+}

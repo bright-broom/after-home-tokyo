@@ -93,3 +93,81 @@ body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
   background: #fff;
   color: var(--ink);
 }
+.notice {
+  position: relative;
+  z-index: 6;
+  padding: 8px 20px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+}
+@media (max-width: 1240px) {
+  .head .right {
+    display: contents;
+  }
+  .head nav {
+    display: none;
+  }
+  .head .cta {
+    display: none;
+  }
+  .head .menu {
+    display: block;
+    margin-left: auto;
+  }
+  .head.open {
+    background: #fff;
+  }
+  .head.open .all {
+    flex: 1 0 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 24px 32px;
+    padding: 16px var(--x) 40px 0;
+  }
+  .head .all p {
+    font-size: 14px;
+    color: var(--sub);
+  }
+  .head .all a {
+    display: block;
+    padding: 9px 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+  .head .all a[aria-current] {
+    text-decoration: underline 2px;
+    text-underline-offset: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .head .cta {
+    display: none;
+  }
+  .bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bar a {
+    padding: 18px 8px calc(18px + env(safe-area-inset-bottom));
+    background: #fff;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+  }
+  .bar a:last-child {
+    background: var(--ink);
+    color: #fff;
+  }
+  .bar a:only-child {
+    grid-column: 1 / -1;
+  }
+}

@@ -12,9 +12,13 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "astro check && tsc -p worker",
     "test": "vitest run",
+    "test:changed": "vitest run --changed",
     "test:watch": "vitest",
+    "look": "node tools/look.ts",
+    "compare": "node tools/compare.ts",
+    "sample": "node tools/sample.ts",
     "check": "npm run format:check && npm run lint && npm run typecheck",
-    "verify": "npm run check && npm test && npm run build"
+    "verify": "node tools/verify.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.13",
@@ -37,9 +41,12 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "jsdom": "^27.0.1",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
     "subset-font": "^2.10.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",

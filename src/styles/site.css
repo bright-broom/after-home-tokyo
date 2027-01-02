@@ -1,0 +1,110 @@
+/* 最後のお問い合わせ、フッター、パンくず */
+/* 最後のお問い合わせ。同じ山並みの夕暮れに、言葉を重ねる */
+.end {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  align-content: end;
+  gap: 0 5vw;
+  min-height: min(86svh, 56vw);
+  padding: calc(var(--sec) * 0.75) var(--x) calc(var(--sec) * 0.6);
+  overflow: hidden;
+  background: #1d2b3a;
+  color: #fff;
+}
+.end > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.end::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(10 24 44 / 0.28), rgb(10 24 44 / 0.1) 40%, rgb(10 20 26 / 0.62));
+}
+.end > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+.end h2 {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin-bottom: clamp(30px, 6vw, 120px);
+}
+.end > p {
+  font-size: 17px;
+}
+.end .btn {
+  min-width: 320px;
+  margin-top: 18px;
+  font-size: 16px;
+}
+.foot {
+  padding: 48px var(--x) 40px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+}
+.foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 28px 72px;
+}
+.foot nav {
+  flex: 1 1 min(100%, 640px);
+  min-width: 0;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 28px 32px;
+}
+.foot nav p {
+  margin-bottom: 6px;
+  color: #aab1b7;
+  font-size: 14px;
+}
+.foot nav a {
+  display: block;
+  padding: 6px 0;
+  line-height: 1.7;
+  text-decoration: none;
+}
+.foot nav a:hover {
+  text-decoration: underline;
+}
+.foot .c {
+  margin-top: 24px;
+  font-size: 13px;
+  color: #aab1b7;
+}
+.crumbs.over {
+  position: relative;
+  z-index: 4;
+  top: 82px;
+  height: 0;
+  padding-top: 0;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .end {
+    min-height: 0;
+    padding-top: 72px;
+  }
+  .end h2 {
+    margin-bottom: 150px;
+  }
+}
+@media (max-width: 760px) {
+  .end {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+  .end .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}

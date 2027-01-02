@@ -4,16 +4,41 @@
 
 Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScript 6、Cloudflare Workers。
 
-## コマンド
+## 進め方（短い時間で終えるために）
 
-| コマンド | 内容 |
+1. 下の「どこを直すか」で場所を決め、そのファイルだけを読む。全体を読み直さない。
+2. 直したら `npm run look -- <URL>` で撮り、できた絵を見る。撮影や見比べのスクリプトを新しく作らない。
+3. 共通の部品や CSS（`base` `ui` `header` `shared` `site`）を直したとき、整理だけのときは `npm run compare -- HEAD` で、ほかのページが変わっていないかを見る。1ページだけの変更では要らない。
+4. 終える前に `npm run verify` を1回。途中は `npm run test:changed` で足りる。
+5. 見た目の変更は、本番に出す前に見本で見せる。`npm run sample -- "見本の名前"` で書き出し、新しい非公開のアーティファクトとして載せる。同じ見本を直すときは「変わった」と出たファイルだけを送る。
+
+| コマンド | 内容 | 目安 |
+| --- | --- | --- |
+| `npm run look -- /solar/ /contact/` | パソコンとスマホの画面を撮る。エラー、読めないファイル、横のはみ出しも出る。省くとトップ（場面6つと全体） | 10秒 |
+| `npm run compare -- HEAD` | 直す前と全ページを見比べ、変わったページだけを出す。`origin/main` なら本番と比べる。後ろに URL を足すと、そのページだけ | 80秒 |
+| `npm run sample -- "名前" /solar/` | 見本を `.look/sample/` に書き出す | 5秒 |
+| `npm run verify` | 整形、検査、型、試験、ビルドを並べて動かす。**変更を終える前に必ず通す** | 30秒 |
+| `npm run test:changed` | 直したところに関わる試験だけ | |
+| `npm run format` | 整形を直す（Oxfmt） | |
+| `npm run dev` | 開発。フォームの送信は動かない | |
+| `npm run preview` | Worker も含めて、本番と同じ仕組みで動かす | |
+
+`look` `compare` `sample` はパソコンの Chrome を使う。できたものは `.look/` に入り、Git には入らない。
+
+## どこを直すか
+
+題材の名前は、ページの中身、文言、見た目でそろえてある。例：太陽光なら `src/features/solar/`、`src/data/solar.ts`、`src/styles/solar.css`。
+
+| 直すもの | 場所 |
 | --- | --- |
-| `npm run dev` | 開発。フォームの送信は動かない |
-| `npm run preview` | Worker も含めて、本番と同じ仕組みで動かす |
-| `npm run check` | 整形、検査（Oxlint）、型の確認 |
-| `npm test` | Vitest。1つだけなら `npx vitest run tests/contact` |
-| `npm run verify` | 上のすべてとビルド。**変更を終える前に必ず通す** |
-| `npm run format` | 整形を直す（Oxfmt） |
+| 文言、数字 | `src/data/<題材>.ts`（一部は `〜Page.tsx` の中） |
+| 会社名、電話番号、住所 | `src/data/site.ts` |
+| メニューとフッターの項目 | `src/data/navigation.ts` |
+| 色、余白、文字の大きさ、ボタン | `src/styles/base.css`（色と余白は先頭の変数） |
+| トップの家（名札、場面、動き、写真） | README の「トップの家を直すとき」 |
+| トップのほかの区画 | `src/features/home/HomePage.tsx`、`src/styles/home.css` |
+| 問い合わせの項目と確認 | `shared/inquiry.ts`、`src/features/contact/` |
+| ページを足す | `src/pages/<URL>/index.astro`（近いページを写す）、`src/features/<題材>/`、`src/data/navigation.ts` |
 
 ## フォルダ
 
@@ -25,9 +50,10 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 | `src/components/` | 複数の題材で使う部品。`ui/` は React Aria、`site/` はヘッダーとフッター |
 | `src/data/` | 文言と会社情報。題材ごとに1ファイル |
 | `src/lib/` | 画像の変換、SEO、本公開前の確認 |
-| `src/styles/` | CSS。`index.css` の読み込み順が優先順位になる。1つのページでしか使わない短い名前は、`stage.css` のように外側のクラスの中に入れ子で書く |
+| `src/styles/` | CSS。`src/features/` と同じ名前のファイルは、その題材にだけ効く。2つ以上の題材で使うものは `shared.css`、トップの入口は `stage.css`。スマホ用の決まりも同じファイルの最後に書く。`index.css` の読み込み順が優先順位になる |
 | `shared/` | 画面と Worker の両方で使うもの（入力の確認、公開の状態） |
 | `build/` | ビルドのときだけ動く処理（書体をサイトで使う字に絞る） |
+| `tools/` | 画面の撮影、見比べ、見本づくり、確認。共通の処理は `site.ts` |
 | `worker/` | 問い合わせの受付とメール、動画の配信 |
 | `public/` | 変換せずにそのまま配るもの。キャッシュの期間は `_headers` |
 | `tests/` | `.test.ts` は node、`.test.tsx` は jsdom で動く |

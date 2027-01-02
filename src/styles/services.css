@@ -1,0 +1,117 @@
+/* サービス一覧と、外壁の色 */
+.wall {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  background: var(--grey);
+  overflow: hidden;
+}
+.wall .p {
+  flex: 1.35 1 560px;
+  min-width: 0;
+  transition: background 0.5s;
+}
+.wall .p img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+.wall .c {
+  flex: 1 1 440px;
+  min-width: 0;
+  padding: clamp(56px, 6.4vw, 120px) var(--x);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+.wall .name {
+  margin-left: -0.03em;
+  font-size: clamp(80px, 12vw, 240px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.wall .note {
+  margin-top: 20px;
+  font-size: 15px;
+}
+.svc {
+  display: flex;
+  flex-wrap: wrap;
+  scroll-margin-top: 0;
+}
+.svc.alt {
+  flex-direction: row-reverse;
+}
+.svc > div {
+  flex: 1 1 min(100%, 500px);
+  min-width: 0;
+}
+.svc .ph {
+  position: relative;
+  min-height: clamp(300px, 46vw, 900px);
+  background: var(--pale);
+}
+.svc .ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.svc .tx {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(28px, 4vw, 76px) var(--x) clamp(52px, 4vw, 76px);
+  border-bottom: 1px solid var(--ink);
+}
+.svc h2 {
+  font-size: clamp(32px, 3.9vw, 74px);
+}
+.svc h2 + p {
+  margin-top: 16px;
+}
+.svc li {
+  padding: 10px 0;
+  border-top: 1px solid #cfd4d8;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.svc .small {
+  margin-top: 10px;
+}
+.wall .ui-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.wall .ui-swatches button {
+  height: clamp(46px, 4.4vw, 76px);
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(20 23 26 / 0.12);
+}
+.wall .ui-swatches button[data-selected] {
+  box-shadow:
+    0 0 0 3px var(--grey),
+    0 0 0 6px var(--ink);
+}
+.svc .tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 4px 12px;
+  background: #fff;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .wall .p,
+  .wall .c {
+    flex-basis: 100%;
+  }
+}

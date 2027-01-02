@@ -1,0 +1,31 @@
+/* 傷みの見分け方 */
+.signs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: clamp(36px, 4vw, 68px) clamp(20px, 2.6vw, 44px);
+  margin-top: clamp(28px, 3.4vw, 60px);
+}
+.signs svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+}
+.signs h3 {
+  font-size: clamp(20px, 1.6vw, 26px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+.signs p + p {
+  margin-top: 8px;
+}
+.urge {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.urge.soon {
+  color: #a3341c;
+  font-size: 20px;
+}

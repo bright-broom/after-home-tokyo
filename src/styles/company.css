@@ -1,0 +1,61 @@
+/* 会社案内 */
+.co-h {
+  overflow: hidden;
+  background: #ece8e4;
+}
+.co-h h1 {
+  position: relative;
+  z-index: 1;
+  padding: clamp(40px, 5vw, 96px) var(--x) 0;
+}
+.co-h img {
+  width: clamp(420px, 82vw, 1600px);
+  max-width: none;
+  height: auto;
+  margin: clamp(-190px, -9.5vw, 10px) 0 0 auto;
+}
+.co {
+  padding: var(--sec) var(--x) 0;
+}
+.co .big {
+  max-width: 17em;
+}
+.co .g {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px 5vw;
+  margin-top: clamp(32px, 4vw, 72px);
+  font-size: 17px;
+}
+.co .g p + p {
+  margin-top: 18px;
+  font-weight: 600;
+}
+.nums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 36px 2vw;
+  padding: var(--sec) var(--x);
+  background: #ece8e4;
+}
+.nums .v {
+  font-size: clamp(88px, 10.5vw, 210px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+.nums .v span {
+  margin-left: 0.1em;
+  font-size: 0.26em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.nums p + p {
+  margin-top: 8px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .co-h img {
+    margin-top: -14px;
+  }
+}

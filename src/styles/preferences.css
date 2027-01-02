@@ -1,0 +1,17 @@
+/* 動きを減らす設定と、印刷。どのページにも効くので最後に読む */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .bar {
+    display: none !important;
+  }
+}

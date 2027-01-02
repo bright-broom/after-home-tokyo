@@ -1,3 +1,94 @@
+.tool {
+  padding: clamp(64px, 7.5vw, 140px) 0 0 var(--x);
+  overflow: hidden;
+}
+.tool h2 {
+  font-size: clamp(40px, 8vw, 164px);
+  padding-right: 20px;
+}
+.tool .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 32px 4vw;
+  margin-top: clamp(28px, 2.6vw, 52px);
+}
+.tool .row > div {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding-right: 20px;
+}
+.tool .row p + p {
+  margin-top: 18px;
+}
+.tool .shotlink {
+  flex: 3 1 min(100%, 560px);
+  min-width: 0;
+}
+.tool img {
+  width: 100%;
+  height: auto;
+}
+.tool .btn {
+  margin-top: 28px;
+}
+.pt {
+  padding-top: clamp(64px, 7.5vw, 140px);
+}
+.hrow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 32px;
+  padding: 0 var(--x);
+  margin-bottom: clamp(24px, 3vw, 52px);
+}
+.steps {
+  gap: clamp(10px, 1.1vw, 20px);
+  padding-bottom: clamp(64px, 7vw, 130px);
+}
+.steps li {
+  flex: 1 0 clamp(148px, 11vw, 260px);
+  min-width: 0;
+}
+.steps h3 {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+  font-size: clamp(19px, 1.6vw, 28px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.steps h3 span {
+  display: inline-block;
+  width: 1.3em;
+}
+.steps p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.steps.flat7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: clamp(20px, 2.4vw, 40px);
+  padding-left: var(--x);
+  padding-right: var(--x);
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .steps.flat7 {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 28px;
+  }
+}
+@media (max-width: 760px) {
+  .steps.flat7 {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+}
 /* トップの見出しは細く小さく、まわりの余白を広く取る */
 body:has(.grand) {
   --sec: clamp(104px, 13vw, 232px);

@@ -1,3 +1,58 @@
+.shade .btn {
+  margin-top: 28px;
+}
+.shade {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--ink);
+  color: #fff;
+}
+.shade img {
+  flex: 1.3 1 min(100%, 520px);
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  object-fit: cover;
+}
+.shade > div {
+  flex: 1 1 min(100%, 400px);
+  min-width: 0;
+  padding: clamp(40px, 5vw, 96px) var(--x);
+}
+.shade p {
+  margin-top: 20px;
+}
+.shade .small {
+  color: #aab1b7;
+}
+.maker {
+  padding: var(--sec) var(--x) clamp(44px, 5vw, 90px);
+}
+.maker h2 {
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.maker p + p {
+  margin-top: 18px;
+}
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 40px clamp(20px, 3vw, 48px);
+  margin-top: 40px;
+}
+.checks .legend {
+  padding-bottom: 10px;
+  font-size: 21px;
+  font-weight: 600;
+}
+.checks .ui-check {
+  padding: 12px 0;
+  border-top: 1px solid #b9c0c5;
+  line-height: 1.7;
+}
 /* 文のまま計算する */
 .sentence {
   padding: calc(var(--sec) * 0.9) var(--x) calc(var(--sec) * 0.8);
@@ -131,16 +186,18 @@
   font-size: 14px;
   font-weight: 400;
 }
-.scene .go {
+.scene .links {
+  flex-wrap: wrap;
+  padding-top: 32px;
   display: flex;
   justify-content: center;
   gap: 14px;
   margin-top: 12px;
 }
-.scene .foot-text .go {
+.scene .foot-text .links {
   margin-top: 12px;
 }
-.scene .go a {
+.scene .links a {
   min-width: 232px;
   padding: 15px 20px;
   font-size: 16px;
@@ -207,7 +264,7 @@ body:has(.scene) .crumbs > * + *::before {
     padding: 20px var(--x) 22px;
     background: #14202c;
   }
-  .scene .go a {
+  .scene .links a {
     flex: 1;
     min-width: 0;
     padding: 16px 8px;

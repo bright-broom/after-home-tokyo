@@ -1,0 +1,78 @@
+/* 法人・土地 */
+.tiles {
+  padding: var(--sec) var(--x) clamp(64px, 7vw, 130px);
+}
+.tiles h2 {
+  margin-bottom: clamp(24px, 3.4vw, 60px);
+}
+.tile-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(36px, 3.6vw, 64px) clamp(12px, 1.6vw, 28px);
+}
+.tile {
+  flex: 1 1 36%;
+  min-width: 0;
+  text-decoration: none;
+}
+.tile .ph {
+  overflow: hidden;
+  background: var(--pale);
+}
+.tile img {
+  width: 100%;
+  height: clamp(250px, 30vw, 580px);
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tile:hover img {
+  transform: scale(1.035);
+}
+.tile p {
+  margin-top: 4px;
+  line-height: 1.8;
+}
+.tile-list.even .tile {
+  flex: 0 1 calc(50% - clamp(6px, 0.8vw, 14px));
+}
+.tile-list.even .tile:last-child:nth-child(odd) {
+  flex-basis: 100%;
+}
+.tile h2 {
+  margin: 16px 0 0 !important;
+  padding: 0 !important;
+  font-size: clamp(25px, 2.5vw, 46px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 760px) {
+  .tiles {
+    padding: 64px 0;
+  }
+  .tiles h2 {
+    padding: 0 20px 20px;
+    margin: 0;
+  }
+  .tile-list {
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    padding: 4px 20px;
+  }
+  .tile {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+  .tile img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .tile-list.even .tile,
+  .tile-list.even .tile:last-child:nth-child(odd) {
+    flex: 0 0 80%;
+  }
+}

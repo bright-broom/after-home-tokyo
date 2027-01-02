@@ -1,0 +1,24 @@
+/* サステナビリティ */
+.goals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 0 clamp(24px, 4vw, 72px);
+  margin-top: clamp(28px, 3.4vw, 60px);
+}
+.goals li {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--ink);
+}
+.goals .no {
+  flex: 0 0 1.25em;
+}
+.goals h3 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.goals p {
+  margin-top: 4px;
+}

@@ -23,7 +23,7 @@ export function SolarPage({
         <h1>太陽光・蓄電池</h1>
         <div className="foot-text">
           <p>晴れた日は、電気をつくって、ためる。</p>
-          <p className="go">
+          <p className="links">
             <a className="btn inv" href="/contact/">
               無料で相談する
             </a>

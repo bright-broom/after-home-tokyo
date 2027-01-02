@@ -14,7 +14,8 @@ npm run dev       # 画面を見ながら編集（フォームの送信は動き
 npm run preview   # Cloudflare と同じ仕組みで動かす（フォームの受付も動きます）
 npm test          # 試験（Vitest）
 npm run check     # 整形、検査、型の確認
-npm run verify    # 上のすべてとビルド。公開の前に通す
+npm run verify    # 上のすべてと試験、ビルド。公開の前に通す
+npm run look      # 画面を撮って .look/ に置く（ほかの道具は AGENTS.md）
 ```
 
 ## 中身

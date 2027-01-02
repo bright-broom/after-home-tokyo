@@ -1,0 +1,61 @@
+/* 施工例 */
+.shot {
+  position: relative;
+  background: var(--pale);
+}
+.shot .tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 7px 14px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.95;
+}
+.work {
+  margin-bottom: clamp(64px, 8vw, 140px);
+}
+.work .shot img {
+  width: 100%;
+  height: clamp(280px, 54vw, 1000px);
+  object-fit: cover;
+}
+.work:nth-child(3n + 2) {
+  margin-left: clamp(20px, 33vw, 640px);
+}
+.work:nth-child(3n + 2) .shot img {
+  height: clamp(260px, 44vw, 820px);
+}
+.work .tx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 5vw;
+  padding: 22px 20px 0 var(--x);
+}
+.work:nth-child(3n + 2) .tx {
+  padding-left: 0;
+}
+.work .tx > div {
+  flex: 1.4 1 340px;
+  min-width: 0;
+}
+.work h2 {
+  font-size: clamp(30px, 3.9vw, 74px);
+}
+.work dl {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.work dl div {
+  display: flex;
+  gap: 20px;
+  padding: 9px 0;
+  border-top: 1px solid var(--ink);
+}
+.work dt {
+  flex: 0 0 3em;
+  font-weight: 600;
+}
