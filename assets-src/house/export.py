@@ -1,4 +1,4 @@
-"""3番目。サイトで使う大きさの写真を public/house/ に、家の寸法を houseShape.json に書き出す。
+"""3番目。サイトで使う大きさの写真を src/assets/house/ に、家の寸法を houseShape.json に書き出す。
 
 python export.py
 """
@@ -10,7 +10,7 @@ from PIL import Image
 from layers import F, H, I, L, LIFTS, R, S, W, bare, clean, cutF, cutL, cutR, day, f2, lay, over, poly
 
 REPO = Path(__file__).parents[2]
-O = f"{REPO}/public/house/"
+O = f"{REPO}/src/assets/house/"
 UP = 180  # 上に継ぎ足す空の高さ
 WW = 2400  # 書き出す幅
 k = WW / W

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { HousePhoto, type FloorName } from './HousePhoto';
+import { houseUrl } from './houseUrl';
 import type { Phase } from './journey';
 import shape from './houseShape.json';
 
@@ -15,7 +16,7 @@ const descriptions: Record<Phase, string> = {
 /** 外壁だけの形に、選んだ色を重ねる */
 function Paint({ name, color }: { name: 'f1' | 'f2' | 'roof' | 'day'; color?: string }) {
   if (!color) return null;
-  const mask = `url(/house/m-${name}.webp)`;
+  const mask = `url(${houseUrl(`m-${name}.webp`)})`;
   return <i className={`paint p-${name}`} style={{ backgroundColor: color, maskImage: mask, WebkitMaskImage: mask }} />;
 }
 

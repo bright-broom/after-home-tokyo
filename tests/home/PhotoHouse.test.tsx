@@ -39,8 +39,8 @@ const isAt = (container: HTMLElement, phase: string) =>
 test('最初は朝と夜明け前の写真だけを読み、そろってから、開いた家と停電の写真を足す', async () => {
   const { container } = show();
   expect([...container.querySelectorAll('img')].map((image) => image.getAttribute('src'))).toEqual([
-    '/house/day.webp',
-    '/house/night.webp',
+    expect.stringContaining('house/day.webp'),
+    expect.stringContaining('house/night.webp'),
   ]);
   await ready(container);
   expect(container.querySelector('.floor.roof img')).toBeTruthy();
