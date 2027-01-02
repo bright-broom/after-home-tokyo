@@ -10,12 +10,27 @@ export const site = {
   hours: '平日9:00〜18:00',
 };
 
+/** 今のアフターホーム株式会社の情報。after-home.com の会社案内にあるもの */
+export const company = {
+  name: 'アフターホーム株式会社',
+  business: '住宅リフォーム全般、リフォームとメンテナンス、省エネ設備の提案・設置・販売、損害保険の代理店業務',
+  headOffice: '〒612-0841 京都府京都市伏見区深草大亀谷東久宝寺町26-8',
+  headOfficePhone: '075-600-2775',
+  branches: [
+    ['岡山営業所', '〒701-0204 岡山県岡山市南区大福528-6'],
+    ['高松営業所', '〒760-0080 香川県高松市木太町786-1 2F 201'],
+    ['愛媛営業所', '〒790-0035 愛媛県松山市藤原2丁目1番27号'],
+  ] as [string, string][],
+  area: '関西全域、中国・四国地方',
+  supports: '認定NPO法人 児童虐待防止協会',
+};
+
 const pending = {
-  phone: [null, '東京の電話番号'],
+  phone: ['050-8880-4740', 'お客様窓口の電話番号'],
   address: [null, '池袋オフィスの住所'],
   representative: [null, '代表者名'],
   founded: [null, '設立年月'],
-  capital: [null, '資本金'],
+  capital: ['300万円', '資本金'],
   licenses: [null, '建設業許可、電気工事業登録などの番号'],
   area: [null, '対応する市区町村'],
   batteryWarranty: [null, '保証年数'],

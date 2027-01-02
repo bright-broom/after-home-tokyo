@@ -3,20 +3,25 @@ import { Points } from '@/components/Points';
 import { Rows } from '@/components/Rows';
 import { flow } from '@/data/flow';
 import { kinds } from '@/data/services';
-import { fullAddress, has, info, site } from '@/data/site';
+import { company, fullAddress, has, info, site } from '@/data/site';
 import type { Pair } from '@/data/types';
 
+const tokyo = has('area') ? `東京都 ${info('area')}、群馬県など関東` : '東京都、群馬県など関東';
 const profile: Pair[] = [
-  ['会社名', site.name + (site.nameNote ?? '')],
+  ['会社名', company.name],
   ['代表者', info('representative')],
-  ['所在地', fullAddress()],
-  ['電話番号', info('phone')],
+  ['本社', company.headOffice],
+  ['東京の拠点', fullAddress()],
+  ...company.branches,
+  ['お客様窓口', info('phone')],
+  ['本社の電話番号', company.headOfficePhone],
+  ['受付時間', site.hours],
   ['設立', info('founded')],
   ['資本金', info('capital')],
-  ['事業内容', '住宅リフォーム全般、リフォームとメンテナンス、省エネ設備の提案・設置・販売'],
+  ['事業内容', company.business],
   ['許可・登録', info('licenses')],
-  ['対応エリア', has('area') ? `東京都 ${info('area')}、群馬県など関東` : '東京都、群馬県など関東'],
-  ['受付時間', site.hours],
+  ['対応エリア', `${company.area}、${tokyo}`],
+  ['応援している団体', company.supports],
 ];
 const numbers = [
   { value: kinds.length, unit: '種類', text: '承っている工事' },
@@ -36,18 +41,7 @@ const teams: Pair[] = [
   ['協力会社', '電気、屋根、外壁、給排水、外構の専門の工事'],
 ];
 /** 決まっていないため、まだ載せていない情報 */
-const later = [
-  '施工の件数',
-  '社員数',
-  '拠点の一覧',
-  'グループ会社',
-  '主要取引先',
-  '主要取引銀行',
-  '認証',
-  '協賛',
-  '公式SNS',
-  '動画',
-];
+const later = ['施工の件数', '社員数', 'グループ会社', '主要取引先', '主要取引銀行', '認証', '公式SNS', '動画'];
 
 export function CompanyPage() {
   return (
