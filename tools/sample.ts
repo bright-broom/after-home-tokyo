@@ -54,8 +54,18 @@ const image = (file: string) => {
   return `./img/${name}`;
 };
 
+// トップの家の写真。AVIF は、同じ名前の WebP に置き換える
+const webp = Object.fromEntries(
+  globSync('dist/_astro/*.webp').map((file) => [plain(file), `/_astro/${basename(file)}`]),
+);
+const photos = (code: string) =>
+  code.replace(/\/_astro\/[\w.-]+\.(?:avif|webp|jpg)/g, (file) =>
+    image(webp[plain(file).replace('.avif', '.webp')] ?? file),
+  );
+
 const inline = (css: string) =>
-  css.replace(/url\((["']?)\/(_astro\/[^)"']+)\1\)/g, (_, _mark, file: string) => {
+  css.replace(/url\((["']?)(\/_astro\/[^)"']+)\1\)/g, (_, _mark, file: string) => {
+    if (!/\.(woff2|svg)$/.test(file)) return `url(${image(file)})`;
     const type = file.endsWith('.woff2') ? 'font/woff2' : 'image/svg+xml';
     return `url(data:${type};base64,${readFileSync(join('dist', file)).toString('base64')})`;
   });
@@ -65,7 +75,7 @@ writeFileSync(`${out}/site.css`, local(inline(sheets.join(''))));
 html = html
   .replace(/<link[^>]*rel="(stylesheet|modulepreload|canonical|sitemap|icon|preload)"[^>]*>/g, '')
   .replace(/<script type="application\/ld[\s\S]*?<\/script>/g, '')
-  .replace(/<source type="image\/avif" srcset="\/_astro[^>]*>/gi, '')
+  .replace(/<source type="image\/avif" srcset="[^"]* \d+w[^>]*>/gi, '')
   // 大きさ違いの写真は、幅1600に近い1枚に絞る
   .replace(/srcset="([^"]+ \d+w[^"]*)"( sizes="[^"]*")?/gi, (_, list: string) => {
     const choices = list.split(', ').map((item) => item.split(' '));
@@ -77,6 +87,7 @@ html = html
   .replace(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g, (_, file: string) => {
     return `<script type="module">${read(file)}</script>`;
   })
+  .replace(/\/_astro\/[\w.-]+\.avif/g, photos)
   .replace(/\/_astro\/[^"&\s)]+/g, (file) => (file.endsWith('.js') ? `./js/${plain(file)}` : image(file)))
   .replace(/(<a [^>]*?href=)"(\/[^"]*)"/g, (_, start: string, to: string) =>
     to === path ? `${start}"#main"` : `${start}"${live}${to}" target="_blank" rel="noopener"`,
@@ -84,7 +95,7 @@ html = html
   .replace(/<title>.*?<\/title>/, `<title>アフターホームの${title}</title>`)
   .replace('</head>', '<link rel="stylesheet" href="./site.css"></head>');
 writeFileSync(`${out}/index.html`, local(html));
-for (const file of globSync(`${out}/js/*.js`)) writeFileSync(file, local(readFileSync(file, 'utf8')));
+for (const file of globSync(`${out}/js/*.js`)) writeFileSync(file, local(photos(readFileSync(file, 'utf8'))));
 for (const folder of used)
   cpSync(`public/${folder}`, `${out}/${folder}`, { recursive: true, filter: (file) => !file.endsWith('.avif') });
 
