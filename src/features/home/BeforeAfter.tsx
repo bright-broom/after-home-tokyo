@@ -16,12 +16,12 @@ export function BeforeAfter() {
         style={{ '--at': `${at}%` } as CSSProperties}
       >
         <SliderTrack className="compare-track">
-          <HousePhoto name="new" small alt="工事のあとの家。白い外壁、黒い屋根と太陽光パネル、木の玄関、カーポート" />
-          <div className="before">
-            <HousePhoto name="old" small alt="工事の前の家。さびた屋根、汚れてひびの入った外壁、草の伸びた庭" />
+          <HousePhoto name="new" alt="工事のあとの家。白い外壁、黒い屋根と太陽光パネル、木の玄関、カーポート" />
+          <div className="old">
+            <HousePhoto name="old" alt="工事の前の家。さびた屋根、汚れてひびの入った外壁、草の伸びた庭" />
           </div>
-          <span className="tag l">工事の前</span>
-          <span className="tag r">工事のあと</span>
+          <span className="side l">工事の前</span>
+          <span className="side r">工事のあと</span>
           <SliderThumb className="compare-thumb" />
         </SliderTrack>
       </Slider>

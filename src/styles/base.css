@@ -152,6 +152,12 @@ button {
   color: var(--ink);
   border-color: #fff;
 }
+/* 写真や動画の上に置く、透けたボタン */
+.btn.ghost {
+  border-color: rgb(255 255 255 / 0.75);
+  background: rgb(10 20 24 / 0.35);
+  color: #fff;
+}
 .text {
   display: inline-block;
   padding: 12px 0;

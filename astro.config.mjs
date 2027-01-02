@@ -16,6 +16,7 @@ export default defineConfig({
     // React Aria の文言は日本語だけを入れる
     plugins: [{ ...optimizeLocales.vite({ locales: ['ja-JP'] }), enforce: 'pre' }],
     // 書体の小さなファイルをCSSに埋め込まない（最初の表示が重くなるため）
-    build: { assetsInlineLimit: 0 },
+    // CSS の入れ子は、iPhone の iOS 15 でも読める書き方に直して出す
+    build: { assetsInlineLimit: 0, cssTarget: ['safari15.4', 'chrome108', 'firefox110'] },
   },
 });

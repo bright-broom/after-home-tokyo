@@ -1,21 +1,30 @@
-const portrait = '(max-width: 760px), (max-aspect-ratio: 1/1)';
+import { portrait } from '@/lib/screen';
 
-/** public/house/ の写真1枚。small があるものは、スマホに小さいほうを渡す */
+/** public/house/ の写真。スマホ用の小さい写真（-m）も用意してあるもの */
+type Scenery = 'day' | 'night' | 'out' | 'home' | 'clean' | 'new' | 'old';
+/** 家の一部だけを切り抜いた写真。大きさは1つだけ */
+export type FloorName = 'pv' | 'roof' | 'f2';
+
+const isFloor = (name: string): name is FloorName => name === 'pv' || name === 'roof' || name === 'f2';
+
+/** public/house/ の写真1枚。軽い AVIF を先に、古いブラウザには WebP を渡す */
 export function HousePhoto({
   name,
   className,
-  small = false,
   alt = '',
 }: {
-  name: string;
+  name: Scenery | FloorName;
   className?: string;
-  small?: boolean;
   alt?: string;
 }) {
   return (
     <picture>
-      {small && <source media={portrait} type="image/avif" srcSet={`/house/${name}-m.avif`} />}
-      {small && <source media={portrait} srcSet={`/house/${name}-m.webp`} />}
+      {!isFloor(name) && (
+        <>
+          <source media={portrait} type="image/avif" srcSet={`/house/${name}-m.avif`} />
+          <source media={portrait} srcSet={`/house/${name}-m.webp`} />
+        </>
+      )}
       <source type="image/avif" srcSet={`/house/${name}.avif`} />
       <img className={className} src={`/house/${name}.webp`} alt={alt} />
     </picture>

@@ -1,15 +1,18 @@
 // トップの文言
 export const lead = '太陽光・蓄電池、外壁、屋根、外構、内装、水まわり。住まいの工事と点検を承ります。';
 
-/** 開いた家に付ける名前。x と y は、閉じた家で線の先が指す位置（写真 1456×998 の中を 0〜100 で数える）。rise は、その階が開いたときに上がる高さ */
+/**
+ * 開いた家に付ける名前。x と y は、閉じた家で線の先が指す位置（写真の幅と高さを 0〜100 で数える）。
+ * floor は、その部分が一緒に持ち上がる階。動かない部分は null
+ */
 export const marks = [
-  { name: '太陽光・蓄電池', text: '発電と停電への備え', href: '/solar/', x: 57.6, y: 42.1, rise: 17.6 },
-  { name: '屋根', text: '補修、塗装、雨どい', href: '/services/#roof', x: 54, y: 48.6, rise: 14.6 },
-  { name: '内装', text: '壁紙、床、間取り', href: '/services/#room', x: 62.5, y: 50.3, rise: 5.8 },
-  { name: '外壁', text: '塗り替え、張り替え', href: '/services/#wall', x: 57.2, y: 59.8, rise: 5.8 },
-  { name: '水まわり', text: 'キッチン、お風呂、浄水', href: '/services/#bath', x: 65.5, y: 66, rise: 0 },
-  { name: '外構・お庭', text: 'カーポート、砂利敷き', href: '/services/#yard', x: 53.5, y: 76, rise: 0 },
-  { name: '給湯・電化', text: 'エコキュート、IH', href: '/services/#heat', x: 82, y: 86, rise: 0 },
+  { name: '太陽光・蓄電池', text: '発電と停電への備え', href: '/solar/', x: 57.6, y: 42.1, floor: 'pv' },
+  { name: '屋根', text: '補修、塗装、雨どい', href: '/services/#roof', x: 54, y: 48.6, floor: 'roof' },
+  { name: '内装', text: '壁紙、床、間取り', href: '/services/#room', x: 62.5, y: 50.3, floor: 'f2' },
+  { name: '外壁', text: '塗り替え、張り替え', href: '/services/#wall', x: 57.2, y: 59.8, floor: 'f2' },
+  { name: '水まわり', text: 'キッチン、お風呂、浄水', href: '/services/#bath', x: 65.5, y: 66, floor: null },
+  { name: '外構・お庭', text: 'カーポート、砂利敷き', href: '/services/#yard', x: 53.5, y: 76, floor: null },
+  { name: '給湯・電化', text: 'エコキュート、IH', href: '/services/#heat', x: 82, y: 86, floor: null },
 ] as const;
 
 /** トップの家で試せる外壁の色 */
@@ -24,20 +27,19 @@ export const paints = [
   ['炭', '#4a4f54'],
 ] as const;
 
-/** 太陽光の場面で、スクロールに合わせて順に出す言葉。phases は、その言葉を出している場面 */
-export const filmSteps = [
-  { time: '昼', text: '屋根で電気をつくり、余った分を蓄電池にためます。', phases: ['day'] },
-  { time: '夜', text: '日が沈んだあとは、ためた電気を使います。', phases: ['night'] },
-  { time: '停電', text: '町が停電すると、家の明かりも消えます。', phases: ['outage'] },
-  { time: '復帰', text: '蓄電池の電気で、家に明かりが戻ります。', phases: ['back'] },
+/** 太陽光の場面で、スクロールに合わせて順に出す言葉。phase は、その言葉を出す場面（src/features/home/journey.ts） */
+export const solarSteps = [
+  { phase: 'day', time: '昼', text: '屋根で電気をつくり、余った分を蓄電池にためます。' },
+  { phase: 'night', time: '夜', text: '日が沈んだあとは、ためた電気を使います。' },
+  { phase: 'outage', time: '停電', text: '町が停電すると、家の明かりも消えます。' },
+  { phase: 'back', time: '復帰', text: '蓄電池の電気で、家に明かりが戻ります。' },
 ] as const;
-export const filmNote = '使える範囲と時間は、機種と電気の使い方によって異なります。映像はイメージです。';
+export const solarNote = '使える範囲と時間は、機種と電気の使い方によって異なります。映像はイメージです。';
 
-/** トップに大きく載せる工事。写真1枚に、言葉は1行だけ */
-export const panes = [
+/** トップに大きく載せる工事。先頭は幅いっぱい、あとの2つは横に並べる */
+export const reforms = [
   {
     photo: 'p-room',
-    tall: 'p-room-m',
     alt: '大きな窓から庭の緑が見える、白と木のキッチンとダイニング',
     name: '内装・水まわり',
     text: 'キッチン、お風呂、洗面所、トイレ、壁紙、床、間取り。',
@@ -48,7 +50,6 @@ export const panes = [
   },
   {
     photo: 'g-home',
-    at: '90% 60%',
     alt: '高台に建つ、白い塗り壁と木の家。手前に木のデッキと庭、奥に街並みが見える',
     name: '外壁・屋根',
     text: '塗り替え、張り替え、ふき替え、雨どいの修理。',
@@ -59,8 +60,6 @@ export const panes = [
   },
   {
     photo: 'p-yard',
-    tall: 'p-yard-m',
-    zoom: 1.18,
     alt: '石のアプローチが木の玄関ドアへ続き、両側に緑が茂る玄関まわり',
     name: '外構・お庭',
     text: 'カーポート、フェンス、人工芝、砂利敷き。',

@@ -8,3 +8,4 @@ dist/
 .DS_Store
 __pycache__/
 assets-src/model/out/
+assets-src/house/out/

@@ -29,9 +29,9 @@ npm run verify    # 上のすべてとビルド。公開の前に通す
 | `shared/` | 公開の状態と、問い合わせの入力の決まり。画面と受付の両方で使います |
 | `worker/` | 問い合わせを受け取り、メールで送る処理 |
 | `public/frames/m/` | 工事の流れで使う、家が分解される絵（使う7枚だけ。番号は `src/data/flow.ts` の `frame`） |
-| `public/house/` | トップの家の写真。分解した形で、階ごとに切り分けてある（`o` で始まるものは工事の前、`m-` は外壁だけの形） |
+| `public/house/` | トップの家の写真。分解した形で、階ごとに切り分けてある（`old` は工事の前、`-m` はスマホ用、`m-` は外壁や霧の形だけの画像） |
 | `public/video/` | 太陽光のページの動画（晴れの日、停電の夜）と、動く前に出す絵 |
-| `assets-src/` | 元データ。家の3D模型（`model/`、Blender）、デザイン案（`design/`）、画像 |
+| `assets-src/` | 元データ。家の3D模型（`model/`、Blender）、トップの家の写真（`house/`）、デザイン案（`design/`）、画像 |
 | `docs/` | 設計の記録と、画面の記録 |
 
 開発の決まりは [AGENTS.md](AGENTS.md) にまとめています。
@@ -78,5 +78,24 @@ Cloudflare の Email Routing を使います。独自ドメインが Cloudflare 
 
 - 外壁の24色と色名は仮の見本です（`src/data/wall-colors.ts`）。
 - 3D模型を撮り直すときは、`assets-src/model/` の中で `pip install bpy pillow numpy` のあと `python render.py`、`python post.py` を実行します。CPUだけだと1時間ほどかかります。画像は `assets-src/images/` に出るので、使うものだけを `src/assets/` と `public/frames/m/`（幅720px）に写します。
-- トップの家（`public/house/`）と太陽光のページの動画（`public/video/`）は、生成した画像から作りました。家の動きは `src/features/home/HouseLayer.tsx` と `src/styles/home.css`、名札の位置は `src/data/home.ts` にあります。
+- トップの家（`public/house/`）と太陽光のページの動画（`public/video/`）は、生成した画像から作りました。
 - トップとお問い合わせの背景は `src/assets/g-*.jpg` です。どれも生成した画像です。
+
+### トップの家を直すとき
+
+| 直すもの | 場所 |
+| --- | --- |
+| 言葉、名札、外壁の色 | `src/data/home.ts` |
+| 場面の順番と長さ | `src/features/home/journey.ts` |
+| 写真の重なり、光の線 | `src/features/home/HouseScene.tsx` |
+| 見た目 | `src/styles/stage.css` |
+| 写真と、階の位置、上がる高さ | `assets-src/house/` |
+
+写真を替えるときは、`assets-src/house/` の `.jpg` を差し替え、`pip install opencv-python numpy pillow onnxruntime` のあと次の順に実行します。写真と寸法（`src/features/home/houseShape.json`）が書き出されます。家の形が変わる場合は、`layers.py` と `export.py` の座標も直します。
+
+```bash
+cd assets-src/house
+python enlarge.py <拡大のモデル.onnx>   # Real-ESRGAN の2倍。できた写真は out/ に入る
+python layers.py                        # 切り分けの確認。out/check.png を見る
+python export.py                        # public/house/ と houseShape.json を書き出す
+```

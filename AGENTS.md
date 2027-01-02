@@ -25,7 +25,7 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 | `src/components/` | 複数の題材で使う部品。`ui/` は React Aria、`site/` はヘッダーとフッター |
 | `src/data/` | 文言と会社情報。題材ごとに1ファイル |
 | `src/lib/` | 画像の変換、SEO、本公開前の確認 |
-| `src/styles/` | CSS。`index.css` の読み込み順が優先順位になる |
+| `src/styles/` | CSS。`index.css` の読み込み順が優先順位になる。1つのページでしか使わない短い名前は、`stage.css` のように外側のクラスの中に入れ子で書く |
 | `shared/` | 画面と Worker の両方で使うもの（入力の確認、公開の状態） |
 | `build/` | ビルドのときだけ動く処理（書体をサイトで使う字に絞る） |
 | `worker/` | 問い合わせの受付とメール、動画の配信 |
@@ -52,7 +52,7 @@ Astro 7（静的な書き出し）、React 19、React Aria Components、TypeScri
 ### 表示の速さ
 - 日本語の書体は、ビルドのたびに `build/siteFonts.ts` が文言から使う字を集めて作る。文言を変えても手作業はいらない。太さを増やすと、全ページで1つ約110KB増える。
 - 最初の画面に入る写真は `eager`、それより下は遅延読み込みのままにする。
-- トップの写真は AVIF と WebP の両方を出す（古いブラウザは WebP）。`public/house/` の写真を替えるときは、同じ名前で `.webp` と `.avif`（画質58）の両方を置く。`-m` はスマホ用、`m-` は形だけの画像。作り方は `assets-src/house/` にある。
+- トップの写真は AVIF と WebP の両方を出す（古いブラウザは WebP）。`public/house/` の写真を替えるときは、同じ名前で `.webp` と `.avif`（画質58）の両方を置く。`-m` はスマホ用、`m-` は形だけの画像。作り方は README の「トップの家を直すとき」。`houseShape.json` は書き出されるものなので、手で直さない。
 - 押すまで見えない写真や動画は、見そうになってから読む（例：`PhotoHouse` の開いた家と停電の写真）。
 
 ### 文言と数字

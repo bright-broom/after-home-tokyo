@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { ExternalLink } from '@/components/ExternalLink';
 import { Photo } from '@/components/Photo';
 import { flow } from '@/data/flow';
-import { others, panes, troubles } from '@/data/home';
+import { others, reforms, troubles } from '@/data/home';
 import { news } from '@/data/news';
 import { alts } from '@/data/services';
 import { demoUrl } from '@/data/site';
@@ -20,7 +20,7 @@ function GrandEntrance({ house }: { house: ReactNode }) {
 
 function Compare({ children }: { children: ReactNode }) {
   return (
-    <section className="change">
+    <section className="compare-section">
       <div>
         <h2>工事の前と後</h2>
         <p>
@@ -39,20 +39,20 @@ function Compare({ children }: { children: ReactNode }) {
 function Reforms() {
   return (
     <section className="reforms" aria-label="リフォーム">
-      {panes.map((pane, i) => (
-        <article key={pane.photo}>
+      {reforms.map((reform, i) => (
+        <article key={reform.photo}>
           <Photo
-            name={pane.photo}
-            alt={pane.alt}
+            name={reform.photo}
+            alt={reform.alt}
             widths={[700, 1200, 2000]}
             sizes={i ? '(max-width: 760px) 100vw, 50vw' : '100vw'}
             avif
           />
           <div>
-            <h2>{pane.name}</h2>
-            <p>{pane.text}</p>
+            <h2>{reform.name}</h2>
+            <p>{reform.text}</p>
             <p className="links">
-              {pane.links.map(([label, href]) => (
+              {reform.links.map(([label, href]) => (
                 <a key={href} className="text" href={href}>
                   {label}
                 </a>
@@ -67,7 +67,7 @@ function Reforms() {
 
 function OtherServices() {
   return (
-    <section className="small4" aria-label="そのほかの工事とご相談">
+    <section className="others" aria-label="そのほかの工事とご相談">
       <ul>
         {others.map((item) => (
           <li key={item.href}>
@@ -92,7 +92,7 @@ function OtherServices() {
 function SimulatorGuide() {
   return (
     <section className="tool">
-      <h2 className="giant s">
+      <h2 className="home-title">
         ご自宅を3Dにして
         <br />
         お見せします
@@ -124,11 +124,7 @@ function SimulatorGuide() {
 function Troubles() {
   return (
     <section className="ask">
-      <h2 className="giant s">
-        どんなことで
-        <br />
-        お困りですか
-      </h2>
+      <h2 className="home-title">どんなことでお困りですか</h2>
       <div>
         <ul>
           {troubles.map((trouble) => (
@@ -161,7 +157,7 @@ function FlowSummary() {
   return (
     <section className="pt">
       <div className="hrow">
-        <h2 className="giant s">工事の流れ</h2>
+        <h2 className="home-title">工事の流れ</h2>
         <a className="text" href="/flow/">
           流れと保証をくわしく見る
         </a>
@@ -185,14 +181,14 @@ function NewsAndRecruit() {
   return (
     <section className="last">
       <div>
-        <h2 className="big">お知らせ</h2>
+        <h2 className="home-title">お知らせ</h2>
         <NewsList items={news.slice(0, 3)} />
         <a className="text" href="/news/">
           すべて見る
         </a>
       </div>
       <div>
-        <h2 className="big">採用情報</h2>
+        <h2 className="home-title">採用情報</h2>
         <p>
           営業、施工・現場管理、事務。東京の新しい拠点で、はじめから一緒に働く人を探します。募集の開始は準備中です。
         </p>

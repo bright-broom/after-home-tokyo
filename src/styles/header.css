@@ -85,3 +85,11 @@
 .crumbs a {
   text-underline-offset: 4px;
 }
+/* 写真や動画で始まるページでは、ヘッダーを透かして重ねる */
+body:has(.grand, .scene) .head:not(.open) {
+  color: #fff;
+}
+body:has(.grand, .scene) .head:not(.open) :is(.cta, .menu) {
+  background: #fff;
+  color: var(--ink);
+}

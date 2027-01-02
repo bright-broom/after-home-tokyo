@@ -1,0 +1,570 @@
+/*
+ * トップの入口。山あいに建つ1軒の家を画面に留め、スクロールで、開く、発電する、夜になる、明かりが戻る、と進める。
+ * --lift や --night などの進み具合は useJourney.ts が渡す。
+ * 短い名前を使うので、ほかのページに効かないよう、すべて .stage の中に書く
+ */
+.grand {
+  height: calc(100lvh + var(--length) * 100svh);
+  background: #101a24;
+  color: #fff;
+}
+.stage {
+  /* スマホでは、ブラウザの下の帯に隠れる分だけ、言葉を上へずらす */
+  --bar: calc(100lvh - 100svh);
+  /* 階を持ち上げる高さの割合。横に長い画面では、上が切れないように低くする */
+  --r: 1;
+  /* 写真の大きさ。幅か、空を除いた高さの、足りないほうに合わせる。--full などは houseShape.json の値（PhotoHouse.tsx が渡す） */
+  --w: max(100vw, 100lvh / var(--photo));
+  --h: calc(var(--w) * var(--full));
+  /* 開いた家の上の端が、画面に収まるまで下げる */
+  --pan: max(0px, var(--h) * (1 - (var(--peak) - var(--peak-rise) * var(--r)) / 100) - 95lvh);
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  min-height: 560px;
+  overflow: hidden;
+  background: linear-gradient(#1e5289 30%, #17210f 62%);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#001533 30%, #0a1110 62%);
+    opacity: var(--night, 0);
+    animation: dawn 3s 0.2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+  }
+  /* 写真の枠と、その上に重ねる名札の枠。写真の上のほうは、継ぎ足した空 */
+  .world,
+  .marks {
+    position: absolute;
+    bottom: 0;
+    left: calc((100vw - var(--w)) * 0.75);
+    width: var(--w);
+    height: var(--h);
+    translate: 0 calc(var(--pan) * var(--lift, 0));
+  }
+  .world :is(picture, .parts, svg) {
+    position: absolute;
+    inset: 0;
+  }
+  .world img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .floor {
+    position: absolute;
+    /* 写真の中で、階ごとに上がる高さ（写真の高さを 100 とする）。位置と高さは HouseScene.tsx が渡す */
+    transform: translateY(calc(var(--h) * var(--rise) / 100 * var(--r) * var(--lift, 0) * -1));
+  }
+  .world .floor picture {
+    position: static;
+  }
+  .paint {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    transition: background-color 0.5s;
+  }
+  /* 2階が下りている間だけ、1階の中を暗くする */
+  .dim {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(56.5% 68.1%, 68.9% 62.1%, 86.9% 69.3%, 75.5% 78.2%);
+    background: rgb(24 14 6 / 0.7);
+    opacity: calc(1 - var(--lift, 0) * 1.2);
+  }
+  /* 閉じている間は、切り分ける前の写真そのものを見せる */
+  &.ready :is(.v-day, .p-day) {
+    opacity: calc(1 - var(--lift, 0) * 16);
+  }
+  .v-night {
+    opacity: var(--night, 0);
+  }
+  .v-out {
+    opacity: var(--outage, 0);
+  }
+  .v-home {
+    opacity: var(--back, 0);
+  }
+  .v-dawn {
+    opacity: 0;
+    animation: dawn 3s 0.2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+  }
+  .sun {
+    position: absolute;
+    left: 9.7%;
+    top: 41%;
+    width: 58%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(255 244 214 / 0.9),
+      rgb(255 206 128 / 0.42) 16%,
+      rgb(255 176 92 / 0.12) 48%,
+      transparent
+    );
+    mix-blend-mode: screen;
+    opacity: calc(0.6 * (1 - var(--night, 0)));
+    animation: rise 4.2s 0.5s cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+  }
+  /* 谷を流れる霧 */
+  .mist {
+    position: absolute;
+    left: 0;
+    top: 43%;
+    width: 56%;
+    height: 15%;
+    background: url(/house/m-mist.webp) 0 0 / auto 100% repeat-x;
+    mask-image: linear-gradient(90deg, #000 70%, transparent);
+    opacity: calc(0.5 - 0.26 * var(--night, 0));
+    animation: drift 110s linear infinite;
+  }
+  .mist.far {
+    top: 47%;
+    width: 54%;
+    height: 20%;
+    opacity: calc(0.34 - 0.2 * var(--night, 0));
+    animation-duration: 64s;
+  }
+  .mist.far {
+    animation-name: drift-near;
+  }
+  /* 光の線。--on は、どこまで届いたか */
+  .world svg {
+    width: 100%;
+    height: 100%;
+  }
+  .world path {
+    fill: none;
+    stroke: #ffcf70;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: calc(1 - var(--on));
+    /* 長さ0の線でも、丸い端が点として残るのを隠す */
+    opacity: clamp(0, var(--on) * 20, 1);
+  }
+  .world path:first-child {
+    stroke-width: 12;
+    filter: blur(6px);
+  }
+  .charge {
+    --on: clamp(0, (var(--charge, 0) - 0.35) * 2.6, 1);
+    opacity: calc(1 - var(--night, 0));
+  }
+  .level {
+    --on: clamp(0, (var(--charge, 0) - 0.62) * 2.6, 1);
+  }
+  .supply {
+    --on: var(--supply, 0);
+  }
+  .world :is(.level, .supply) path {
+    stroke: #9df0ae;
+  }
+  /* 電気は蓄電池から上へ戻るので、線の終わりから描く */
+  .world .supply path {
+    stroke-dashoffset: calc(-1 + var(--on));
+  }
+  .beam {
+    transform: translateX(calc(var(--charge, 0) * 1500px)) skewX(-38deg);
+    opacity: calc(1 - var(--night, 0));
+  }
+  /* 言葉の下地。左下の森を少しだけ沈める */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 30% 30% 0 0;
+    background: radial-gradient(farthest-side at 0 100%, rgb(6 14 18 / 0.78), rgb(6 14 18 / 0.4) 50%, transparent);
+    pointer-events: none;
+  }
+
+  /* 名札の下地。明るい霧の上でも読めるように、縦に薄く沈める */
+  .marks::before {
+    content: '';
+    position: absolute;
+    inset: 0 38% 0 0;
+    background: linear-gradient(
+      90deg,
+      transparent 8%,
+      rgb(8 24 36 / 0.1) 26%,
+      rgb(8 24 36 / 0.32) 46%,
+      rgb(8 24 36 / 0.36) 62%,
+      rgb(8 24 36 / 0.14) 84%,
+      transparent
+    );
+  }
+
+  /* 言葉と操作。どの場面でも、同じ左下に置く */
+  :is(.intro, .tour, .solar-steps) {
+    position: absolute;
+    z-index: 2;
+    left: var(--x);
+    bottom: calc(clamp(30px, 4.4vw, 76px) + var(--bar));
+  }
+  .intro {
+    /* 最初の画面では、上のお知らせの分だけ下が隠れる */
+    bottom: calc(clamp(30px, 4.4vw, 76px) + 40px + var(--bar));
+    opacity: calc(1 - var(--leave, 0));
+  }
+  &:not(.shut) .intro,
+  .solar-steps[inert],
+  .tour[inert],
+  .marks[inert] {
+    visibility: hidden;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 4.4vw, 92px);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  .intro p {
+    max-width: 30em;
+    margin-top: 10px;
+    font-size: clamp(15px, 1.1vw, 20px);
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+  .act {
+    display: flex;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .btn {
+    min-width: 196px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .intro > * {
+    animation: appear 1.4s 1.9s ease-out backwards;
+  }
+  .intro > :nth-child(n + 2) {
+    animation-delay: 2.4s;
+  }
+
+  /* 開いた家の名札。左に縦にそろえ、細い線で家の部分へつなぐ */
+  .marks {
+    z-index: 1;
+    pointer-events: none;
+  }
+  .marks li {
+    position: absolute;
+    left: 30%;
+    top: calc((var(--y) - var(--rise) * var(--r)) * 1%);
+    width: calc((var(--to) - 30) * 1%);
+    border-top: 1px solid rgb(255 255 255 / 0.8);
+  }
+  .marks li::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: -4.5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .marks a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    padding: 5px 0;
+    color: #fff;
+    line-height: 1.6;
+    text-decoration: none;
+    text-shadow: 0 0 12px rgb(6 18 28 / 0.9);
+    pointer-events: auto;
+  }
+  .marks strong {
+    font-size: clamp(16px, 1.25vw, 22px);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .marks span {
+    font-size: 13px;
+  }
+  .marks a:hover strong {
+    text-decoration: underline 1px;
+    text-underline-offset: 6px;
+  }
+  .tour {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .tour .ui-swatches {
+    display: flex;
+    gap: 6px;
+  }
+  .tour .ui-swatches button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 50%;
+  }
+  .tour .ui-swatches button[data-selected] {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .tour .btn {
+    min-width: 96px;
+  }
+
+  /* 太陽光の場面の言葉 */
+  .solar-steps h2 {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+  .lines {
+    display: grid;
+    margin: 6px 0 18px;
+  }
+  .lines p {
+    grid-area: 1 / 1;
+    align-self: end;
+    max-width: 17em;
+    font-size: clamp(25px, 2.7vw, 52px);
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .lines p.on {
+    opacity: 1;
+    transition: opacity 0.5s 0.2s;
+  }
+  .clock {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: min(420px, 100%);
+    margin: 0 0 24px;
+    padding: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.35);
+    list-style: none;
+  }
+  .clock::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    width: 100%;
+    height: 1px;
+    background: #fff;
+    transform: scaleX(var(--clock, 0));
+    transform-origin: 0 0;
+  }
+  .clock li {
+    padding-top: 8px;
+    font-size: 14px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .clock li.on {
+    opacity: 1;
+  }
+  .solar-steps .links {
+    flex-wrap: wrap;
+    padding-top: 32px;
+    margin: 0;
+    display: flex;
+    gap: 12px;
+  }
+  .solar-steps .small {
+    margin-top: 12px;
+    color: #d5dce2;
+    font-size: 13px;
+  }
+  @media (min-aspect-ratio: 18/10) {
+    & {
+      --r: 0.74;
+    }
+  }
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    & {
+      --w: max(178vw, min(192vw, 88svh));
+      --pan: 0px;
+    }
+    .world {
+      left: calc(50vw - var(--w) * 0.715);
+      bottom: calc(33svh + var(--bar));
+      mask-image: linear-gradient(transparent, #000 16%, #000 86%, transparent);
+    }
+    &::before,
+    & {
+      background: linear-gradient(#1e5289 30%, #17210f 66%);
+    }
+    &::before {
+      background: linear-gradient(#001533 30%, #0a1110 66%);
+    }
+    &::after {
+      display: none;
+    }
+    .intro {
+      inset: 92px 20px calc(138px + var(--bar));
+      text-align: center;
+    }
+    h1 {
+      font-size: min(8.4vw, 62px);
+    }
+    .intro p {
+      margin: 4px auto 0;
+      font-size: 14px;
+      text-wrap: balance;
+    }
+    .act {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+    }
+    .btn {
+      flex: 1;
+      min-width: 0;
+      padding: 15px 8px;
+    }
+    /* 名札は線を引かず、家の下に並べる */
+    .marks {
+      left: 20px;
+      right: 20px;
+      bottom: calc(122px + var(--bar));
+      width: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 18px;
+    }
+    .marks li {
+      position: static;
+      width: auto;
+      border-color: rgb(255 255 255 / 0.3);
+    }
+    .marks::before,
+    .marks li::after,
+    .marks span {
+      display: none;
+    }
+    .marks a {
+      padding: 7px 0;
+    }
+    .marks strong {
+      font-size: 15px;
+    }
+    .tour {
+      right: 20px;
+      bottom: calc(80px + var(--bar));
+    }
+    .tour {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tour .ui-swatches {
+      gap: 5px;
+    }
+    .tour .ui-swatches button {
+      width: 29px;
+      height: 29px;
+    }
+    .tour .btn {
+      flex: none;
+      min-width: 72px;
+      padding: 8px;
+    }
+    .solar-steps {
+      right: 20px;
+      bottom: calc(76px + var(--bar));
+    }
+    .lines {
+      margin: 2px 0 10px;
+    }
+    .lines p {
+      font-size: min(5.6vw, 34px);
+    }
+    .clock {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .clock li {
+      padding-top: 4px;
+      font-size: 13px;
+    }
+    .solar-steps .small {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+    .world {
+      bottom: calc(24svh + var(--bar));
+    }
+    .solar-steps,
+    .tour {
+      bottom: calc(28px + var(--bar));
+    }
+  }
+  /* 小さなスマホ。言葉が増える場面では、家を上へ寄せる */
+  @media (max-width: 760px) and (max-height: 720px) {
+    .world {
+      transition: bottom 0.7s;
+    }
+    &:not(.shut) .world {
+      bottom: calc(43svh + var(--bar));
+    }
+    .tour .ui-swatches {
+      gap: 3px;
+    }
+    .tour .ui-swatches button {
+      width: 26px;
+      height: 26px;
+    }
+  }
+}
+
+@keyframes dawn {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14%) scale(0.3);
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  to {
+    background-position-x: calc(var(--h) * 0.8077);
+  }
+}
+
+@keyframes drift-near {
+  to {
+    background-position-x: calc(var(--h) * 1.0769);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
