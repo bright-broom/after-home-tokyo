@@ -27,7 +27,7 @@ export const company = {
 
 const pending = {
   phone: ['050-8880-4740', 'お客様窓口の電話番号'],
-  address: [null, '池袋オフィスの住所'],
+  address: ['池袋本町3-26-12 豊島ビル201', '東京の拠点の住所'],
   representative: [null, '代表者名'],
   founded: [null, '設立年月'],
   capital: ['300万円', '資本金'],
@@ -43,6 +43,8 @@ type PendingKey = keyof typeof pending;
 export const has = (key: PendingKey) => pending[key][0] !== null;
 /** 決まっていればその値、未定なら「準備中」 */
 export const info = (key: PendingKey): string => pending[key][0] ?? '準備中';
-export const fullAddress = () => (has('address') ? `東京都豊島区${info('address')}` : '東京都豊島区（番地は準備中）');
+export const postalCode = '170-0011';
+export const fullAddress = () =>
+  has('address') ? `〒${postalCode} 東京都豊島区${info('address')}` : '東京都豊島区（番地は準備中）';
 export const missing = () => (Object.keys(pending) as PendingKey[]).filter((k) => !has(k)).map((k) => pending[k][1]);
 export const telHref = () => (has('phone') ? `tel:${info('phone').replace(/[^\d+]/g, '')}` : null);

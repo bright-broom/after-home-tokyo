@@ -1,5 +1,5 @@
 import { sitemap } from '@/data/navigation';
-import { has, info, site } from '@/data/site';
+import { has, info, postalCode, site } from '@/data/site';
 
 export interface Crumb {
   name: string;
@@ -37,6 +37,7 @@ function organization(origin: URL) {
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'JP',
+        postalCode,
         addressRegion: '東京都',
         addressLocality: '豊島区',
         streetAddress: info('address'),
