@@ -7,6 +7,8 @@ const DWELL = 5000;
 const AUTO = 1500;
 /** 人が押したときに移る時間。待たせないよう、自動より短くする */
 const MANUAL = 700;
+/** 動きを減らす設定の人が、自分で送ったときの時間。急に飛ばず、長くも動かない */
+const CALM = 300;
 /** 指で払ったとみなす幅（px） */
 const SWIPE = 45;
 
@@ -26,7 +28,7 @@ export function useSlides(stage: RefObject<HTMLElement | null>, count: number, p
   const move = (step: number, time = MANUAL) => {
     // 動いている途中に置き直すと、見えている写真が消える
     if (!step || performance.now() < busyUntil.current) return;
-    const ms = prefersStillness() ? 0 : time;
+    const ms = prefersStillness() ? CALM : time;
     busyUntil.current = performance.now() + ms;
     setView(({ at }) => ({ at: at + step, low: step > 0 ? at - 1 : at - count + 2, time: ms }));
     restart.current();

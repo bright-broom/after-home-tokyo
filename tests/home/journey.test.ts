@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { LENGTH, OPEN_AT, sceneAt, stillAt } from '@/features/home/journey';
+import { LENGTH, OPEN_AT, sceneAt } from '@/features/home/journey';
 
 test('スクロールで家が開き、開いたまま次の区画へ進む', () => {
   expect(sceneAt(0)).toEqual({ phase: 'shut', lift: 0, leave: 0 });
@@ -11,7 +11,10 @@ test('家を留めておく長さは、画面1つ分より短い', () => {
   expect(LENGTH).toBeLessThan(1);
 });
 
-test('動きを減らす設定では、途中の形を出さない', () => {
-  for (let at = 0; at <= LENGTH; at += 0.05) expect([0, 1]).toContain(stillAt(at).lift);
-  expect(stillAt(LENGTH).phase).toBe('open');
+test('家は、途中で飛ばずに少しずつ開く', () => {
+  for (let at = 0; at < LENGTH; at += 0.01) {
+    const step = sceneAt(at + 0.01).lift - sceneAt(at).lift;
+    expect(step).toBeGreaterThanOrEqual(0);
+    expect(step).toBeLessThan(0.05);
+  }
 });

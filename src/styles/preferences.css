@@ -9,6 +9,10 @@
     animation: none !important;
     transition: none !important;
   }
+  /* 自分で送った写真だけは短く動かす。指を離したとたんに絵が飛ぶと、故障に見える */
+  .slide-stage:not([data-dragging]) ul {
+    transition: transform var(--time) ease-out !important;
+  }
 }
 @media print {
   .bar {

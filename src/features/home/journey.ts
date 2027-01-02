@@ -16,6 +16,3 @@ export function sceneAt(at: number) {
   const phase: Phase = lift > 0.85 ? 'open' : 'shut';
   return { phase, lift, leave: part(at, 0, 0.16) };
 }
-
-/** 動きを減らす設定の人には、途中を見せず、場面だけを切り替える */
-export const stillAt = (at: number) => sceneAt(at < 0.25 ? 0 : OPEN_AT);

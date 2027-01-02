@@ -38,6 +38,11 @@
     height: var(--h);
     translate: 0 calc(var(--pan) * var(--lift, 0));
   }
+  /* 動く部分を、先に1枚ずつの絵にしておく。スマホで毎回描き直すと、コマが落ちる */
+  .world,
+  .floor {
+    will-change: transform, translate;
+  }
   .world picture,
   .parts {
     position: absolute;
@@ -239,12 +244,12 @@
   @media (max-width: 760px), (max-aspect-ratio: 1/1) {
     & {
       --w: max(178vw, min(192vw, 88svh));
-      --pan: 0px;
+      /* 開くと、下に名札が並ぶ分だけ家が上がる */
+      --pan: -10svh;
     }
     .world {
       left: calc(50vw - var(--w) * 0.715);
-      /* 開くと、下に名札が並ぶ分だけ上がる */
-      bottom: calc(23svh + 10svh * var(--lift, 0) + var(--bar));
+      bottom: calc(23svh + var(--bar));
     }
     /* 上下を背景へ溶かす。枠ごと溶かすと、右へ長くした景色が切れる */
     .world .wide {
@@ -282,6 +287,7 @@
     }
     /* 名札は線を引かず、家の下に並べる */
     .marks {
+      translate: none;
       left: 20px;
       right: 20px;
       bottom: calc(122px + var(--bar));
@@ -339,6 +345,7 @@
     /* 正方形に近い画面でも、開いた屋根の上の端が画面に収まる大きさにする */
     & {
       --w: min(178vw, 112svh);
+      --pan: 0px;
     }
     .world {
       bottom: calc(24svh + var(--bar));
@@ -349,11 +356,8 @@
   }
   /* 小さなスマホ。言葉が増える場面では、家を上へ寄せる */
   @media (max-width: 760px) and (max-height: 720px) {
-    .world {
-      transition: bottom 0.7s;
-    }
-    &:not(.shut) .world {
-      bottom: calc(43svh + var(--bar));
+    & {
+      --pan: -20svh;
     }
     .tour .ui-swatches {
       gap: 3px;
