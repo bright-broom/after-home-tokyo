@@ -139,8 +139,8 @@ function NewsAndRecruit() {
       <div>
         <h2 className="big">採用情報</h2>
         <Photo
-          name="i-paper"
-          alt="壁紙を張る職人の後ろ姿"
+          name="n-sales"
+          alt="屋根の太陽光パネルを指しながら、家の前でご夫婦に説明する営業の担当者"
           widths={[700, 1300]}
           sizes="(max-width: 760px) 90vw, 40vw"
           avif

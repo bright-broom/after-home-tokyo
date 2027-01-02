@@ -122,7 +122,8 @@
 .last img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  /* 足元と屋根の両方が入るよう、写真のままの比にする */
+  aspect-ratio: 3 / 2;
   margin-bottom: 20px;
   object-fit: cover;
 }
