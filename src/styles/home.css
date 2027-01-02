@@ -146,48 +146,134 @@
   gap: 24px 5vw;
   margin-bottom: clamp(56px, 7vw, 128px);
 }
+.about ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 40px);
+}
+.about li picture {
+  order: -1;
+}
 .about li {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  align-items: center;
-  gap: 24px 5vw;
-}
-.about li + li {
-  margin-top: clamp(40px, 4vw, 76px);
+  align-content: start;
+  gap: 18px;
 }
 .about h3 {
-  font-size: clamp(19px, 1.7vw, 32px);
-  font-weight: 300;
+  font-size: clamp(17px, 1.4vw, 25px);
+  font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0.04em;
 }
 .about li p {
-  max-width: 28em;
-  margin: 14px 0 8px;
+  margin: 6px 0 4px;
   color: var(--sub);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.85;
 }
 .about li img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 @media (max-width: 760px) {
-  .about > div,
-  .about li {
+  .about > div {
     grid-template-columns: 1fr;
   }
-  .about li picture {
-    order: -1;
-  }
-  .about li + li {
-    margin-top: 48px;
+  /* スマホでは横に送って読む。次があると分かるよう、隣を少し見せる */
+  .about ul {
+    grid-template-columns: repeat(3, 78vw);
+    margin: 0 calc(var(--x) * -1);
+    padding: 0 var(--x);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--x);
+    scrollbar-width: none;
   }
   .about li {
-    gap: 16px;
+    scroll-snap-align: start;
   }
-  .about li p {
-    margin: 6px 0 4px;
+}
+/* 右から左へ流れる工事の一覧。画面の端から端まで使う */
+.flowing {
+  padding-top: clamp(64px, 7vw, 128px);
+}
+.flowing > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: clamp(24px, 2.6vw, 48px);
+  padding: 0 var(--x);
+}
+.moves {
+  display: flex;
+  gap: 8px;
+}
+.moves button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+}
+.moves button[data-hovered] {
+  border-color: var(--ink);
+}
+.moves svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.flowing ul {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.flowing ul::-webkit-scrollbar {
+  display: none;
+}
+/* 間隔を li の中に含める。全体の幅がちょうど2回分になり、つなぎ目がずれない */
+.flowing li {
+  flex: none;
+  box-sizing: border-box;
+  width: 36vw;
+  padding-left: clamp(14px, 1.6vw, 30px);
+}
+.flowing a {
+  display: block;
+  text-decoration: none;
+}
+.flowing img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.flowing h3 {
+  margin-top: 18px;
+  font-size: clamp(19px, 1.7vw, 30px);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+.flowing p {
+  margin-top: 4px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.flowing a:hover h3 {
+  text-decoration: underline 1px;
+  text-underline-offset: 7px;
+}
+@media (max-width: 760px) {
+  .flowing li {
+    width: 78vw;
   }
 }

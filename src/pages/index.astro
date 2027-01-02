@@ -1,9 +1,13 @@
 ---
 import Base from '@/layouts/Base.astro';
 import { HomePage } from '@/features/home/HomePage';
+import { ServiceFlow } from '@/features/home/ServiceFlow';
+import { serviceSlides } from '@/features/home/servicePictures';
 import { PhotoHouse } from '@/features/home/PhotoHouse';
 import { houseUrl } from '@/components/house/houseUrl';
 import { landscape, portrait } from '@/lib/screen';
+
+const slides = await serviceSlides();
 ---
 
 <Base overlay>
@@ -23,5 +27,6 @@ import { landscape, portrait } from '@/lib/screen';
   ))}
   <HomePage>
     <PhotoHouse slot="house" client:load />
+    <ServiceFlow slot="services" client:idle slides={slides} />
   </HomePage>
 </Base>

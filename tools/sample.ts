@@ -63,13 +63,14 @@ const image = (file: string) => {
   return `./img/${name}`;
 };
 
-// トップの家の写真。AVIF は、同じ名前の WebP に置き換える
-const webp = Object.fromEntries(
-  globSync('dist/_astro/*.webp').map((file) => [plain(file), `/_astro/${basename(file)}`]),
-);
+// AVIF は、同じ写真の WebP に置き換える。大きさ違いがあれば、いちばん大きいもの
+const stem = (file: string) => basename(file).split('.')[0];
+const webp: Record<string, string> = {};
+for (const file of globSync('dist/_astro/*.webp').toSorted((a, b) => statSync(a).size - statSync(b).size))
+  webp[stem(file)] = `/_astro/${basename(file)}`;
 const photos = (code: string) =>
   code.replace(/\/_astro\/[\w.-]+\.(?:avif|webp|jpg)/g, (file) =>
-    image(webp[plain(file).replace('.avif', '.webp')] ?? file),
+    image(file.endsWith('.avif') ? (webp[stem(file)] ?? file) : file),
   );
 
 const inline = (css: string) =>
@@ -87,7 +88,6 @@ const convert = (html: string, path: string) =>
   html
     .replace(/<link[^>]*rel="(stylesheet|modulepreload|canonical|sitemap|icon|preload)"[^>]*>/g, '')
     .replace(/<script type="application\/ld[\s\S]*?<\/script>/g, '')
-    .replace(/<source type="image\/avif" srcset="[^"]* \d+w[^>]*>/gi, '')
     // 大きさ違いの写真は、幅1600に近い1枚に絞る
     .replace(/srcset="([^"]+ \d+w[^"]*)"( sizes="[^"]*")?/gi, (_, list: string) => {
       const choices = list.split(', ').map((item) => item.split(' '));

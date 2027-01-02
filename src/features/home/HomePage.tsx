@@ -1,11 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { CardGrid } from '@/components/CardGrid';
 import { ExternalLink } from '@/components/ExternalLink';
 import { Photo } from '@/components/Photo';
 import { flow } from '@/data/flow';
 import { strengths, troubles } from '@/data/home';
 import { news } from '@/data/news';
-import { services } from '@/data/services';
 import { NewsList } from '@/features/news/NewsList';
 import { LENGTH } from './journey';
 
@@ -18,7 +16,7 @@ function GrandEntrance({ house }: { house: ReactNode }) {
   );
 }
 
-/** 何の会社で、何が強みなのか。入口のすぐ下で伝える */
+/** 何の会社で、何が強みなのか。3つを横に並べ、縦に長くしない */
 function About() {
   return (
     <section className="about">
@@ -48,28 +46,10 @@ function About() {
                 </ExternalLink>
               )}
             </div>
-            <Photo name={photo} alt={alt} widths={[700, 1100, 1700]} sizes="(max-width: 760px) 100vw, 58vw" avif />
+            <Photo name={photo} alt={alt} widths={[700, 1100]} sizes="(max-width: 760px) 78vw, 31vw" avif />
           </li>
         ))}
       </ul>
-    </section>
-  );
-}
-
-function Services() {
-  return (
-    <section className="jobs" aria-labelledby="jobs">
-      <div>
-        <h2 className="big" id="jobs">
-          承っている工事
-        </h2>
-        <p>
-          <a className="text" href="/business/">
-            法人・土地のご相談はこちら
-          </a>
-        </p>
-      </div>
-      <CardGrid cards={services} />
     </section>
   );
 }
@@ -158,13 +138,13 @@ function NewsAndRecruit() {
   );
 }
 
-/** house は入口の家 */
-export function HomePage({ house }: { house?: ReactNode }) {
+/** house は入口の家、services は横に流れる工事の一覧 */
+export function HomePage({ house, services }: { house?: ReactNode; services?: ReactNode }) {
   return (
     <>
       <GrandEntrance house={house} />
+      {services}
       <About />
-      <Services />
       <Troubles />
       <FlowSummary />
       <NewsAndRecruit />
